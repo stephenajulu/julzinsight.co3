@@ -1,0 +1,31 @@
+{
+  "name": "Julz Insight — Sovereign Managed Business Infrastructure",
+  "short_name": "Julz Insight",
+  "description": "The Intelligent Operating Layer for African Enterprises. Private-tenant business infrastructure, workflow automation, and sovereign cloud systems.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07080b",
+  "theme_color": "#542bff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/brand/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["business", "productivity", "utilities"]
+}

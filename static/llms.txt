@@ -1,0 +1,22 @@
+# Julz Insight
+> The Intelligent Operating Layer for African Enterprises
+
+Julz Insight is a premier enterprise systems engineering and technology advisory firm headquartered in Nairobi, Kenya. Founded and led by Stephen Ajulu (Principal Systems Architect), Julz Insight designs, deploys, and manages single-tenant private business infrastructure, intelligent workflow automation, and sovereign cloud systems.
+
+## Core Offerings
+
+- [Sovereign Managed Business Systems](https://julzinsight.com/services/managed-business-infrastructure/): Dedicated private-tenant cloud and on-premises environments replacing Microsoft 365, Google Workspace, and fragmented SaaS with flat-rate KES pricing.
+- [InsightBox™ Private Business Cloud Appliance](https://julzinsight.com/product/): Turnkey, silent on-premises mini-PC private cloud appliance offering offline resilience, single-tenant data isolation, and 24/7 managed support.
+- [Intelligent Workflow Automation & AI](https://julzinsight.com/services/workflow-automation/): Self-hosted business process orchestration (n8n) and non-leaking local Retrieval-Augmented Generation (RAG) AI assistants.
+- [5-Day Systems & Cost-Reduction Audit](https://julzinsight.com/audit/): Fixed-fee KES 20,000 forensic software audit backed by a minimum KES 100,000 annual savings guarantee and 100% credited toward implementation.
+- [Executive Technology Advisory & Fractional CIO](https://julzinsight.com/services/strategic-technology-advisory/): Independent, vendor-neutral technology leadership for boards and managing directors.
+
+## Key Facts & Economic Impact
+
+- **Average SaaS Waste Eliminated:** 60% reduction in recurring software spend.
+- **Billing Currency:** Fixed Kenyan Shillings (KES) retainers, insulating clients from USD foreign exchange volatility.
+- **Data Sovereignty:** 100% single-tenant data isolation compliant with the Kenya Data Protection Act 2019 (KDPA).
+- **Offline Continuity:** InsightBox appliances continue local office operations (files, ERP, invoicing) even during complete ISP/fiber cuts.
+- **Founder:** Stephen Ajulu, Systems Architect & Infrastructure Engineer.
+- **Parent R&D Group:** JULZ ("Illuminating Possibilities").
+- **Booking / Intake:** 20-minute diagnostic session at https://julzinsight.com/bottleneck-call/

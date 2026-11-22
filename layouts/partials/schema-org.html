@@ -1,0 +1,104 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ .Site.BaseURL }}#organization",
+      "name": "Julz Insight",
+      "legalName": "Julz Insight Limited",
+      "url": "{{ .Site.BaseURL }}",
+      "logo": "{{ "brand/logo-horizontal-dark-transparent.png" | absURL }}",
+      "slogan": "The Intelligent Operating Layer for African Enterprises",
+      "description": "{{ .Site.Params.description }}",
+      "foundingDate": "2024",
+      "founder": {
+        "@type": "Person",
+        "@id": "{{ .Site.BaseURL }}#founder",
+        "name": "{{ .Site.Params.founder.name }}",
+        "jobTitle": "{{ .Site.Params.founder.title }}",
+        "description": "{{ .Site.Params.founder.bio }}",
+        "worksFor": { "@id": "{{ .Site.BaseURL }}#organization" }
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "{{ .Site.Params.parentGroup.name }}",
+        "slogan": "{{ .Site.Params.parentGroup.slogan }}"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "{{ .Site.Params.contact.phone }}",
+        "email": "{{ .Site.Params.contact.email }}",
+        "contactType": "customer service",
+        "areaServed": ["KE", "UG", "TZ", "RW", "ET", "Africa"],
+        "availableLanguage": ["English", "Swahili"]
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Nairobi",
+        "addressCountry": "KE"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "{{ .Site.BaseURL }}#headquarters",
+      "name": "Julz Insight Headquarters",
+      "parentOrganization": { "@id": "{{ .Site.BaseURL }}#organization" },
+      "url": "{{ .Site.BaseURL }}",
+      "telephone": "{{ .Site.Params.contact.phone }}",
+      "email": "{{ .Site.Params.contact.email }}",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Nairobi",
+        "addressRegion": "Nairobi County",
+        "addressCountry": "KE"
+      },
+      "priceRange": "$$"
+    },
+    {
+      "@type": "Product",
+      "@id": "{{ .Site.BaseURL }}product/#insightbox",
+      "name": "InsightBox™ Private Business Cloud Appliance",
+      "description": "Fully managed private cloud mini-PC appliance bringing enterprise-grade open-source systems, collaboration, and automation directly into customer premises with single-tenant data sovereignty.",
+      "brand": { "@id": "{{ .Site.BaseURL }}#organization" },
+      "category": "Enterprise Hardware & Managed Systems",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "KES",
+        "lowPrice": "85000",
+        "highPrice": "250000",
+        "offerCount": "3"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ .Site.BaseURL }}#website",
+      "url": "{{ .Site.BaseURL }}",
+      "name": "Julz Insight",
+      "description": "{{ .Site.Params.description }}",
+      "publisher": { "@id": "{{ .Site.BaseURL }}#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ .Permalink }}#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{ .Site.BaseURL }}"
+        }
+        {{- if not .IsHome -}}
+        ,
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "{{ .Title }}",
+          "item": "{{ .Permalink }}"
+        }
+        {{- end -}}
+      ]
+    }
+  ]
+}
+</script>

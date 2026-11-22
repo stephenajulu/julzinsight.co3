@@ -1,0 +1,57 @@
+{{ define "main" }}
+<article class="section" style="padding-top: clamp(3rem, 6vw, 5rem);">
+  <div class="container" style="max-width: 900px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--text-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--text-muted);">Home</a>
+      <span> / </span>
+      <a href="{{ "case-studies/" | relURL }}" style="color: var(--text-muted);">Case Studies</a>
+      <span> / </span>
+      <span style="color: var(--brand-light);">{{ .Title }}</span>
+    </nav>
+
+    <header style="margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-hairline);">
+      <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap;">
+        <span class="label-mono">{{ or .Params.sector "ENTERPRISE TRANSFORMATION" }}</span>
+        {{- if .Params.roi_metric -}}
+          <span class="mono-tag" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">
+            {{ .Params.roi_metric }}
+          </span>
+        {{- end -}}
+      </div>
+      <h1 style="margin-bottom: 1rem;">{{ .Title }}</h1>
+      <p style="font-size: 1.2rem; color: var(--text-body); line-height: 1.6;">
+        {{ .Description }}
+      </p>
+
+      <!-- Key Metrics Strip -->
+      {{- if .Params.metrics -}}
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 2rem; padding: 1.5rem; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-md);">
+          {{- range .Params.metrics -}}
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); display: block;">{{ .label }}</span>
+              <strong style="font-family: var(--font-mono); font-size: 1.35rem; color: var(--brand-light);">{{ .value }}</strong>
+            </div>
+          {{- end -}}
+        </div>
+      {{- end -}}
+    </header>
+
+    <div class="page-content" style="font-size: 1.05rem; line-height: 1.8; color: var(--text-body);">
+      {{ .Content }}
+    </div>
+
+    <!-- CTA Box -->
+    <div style="margin-top: 4.5rem; padding: 2.5rem; background: var(--bg-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-md);">
+      <span class="label-mono">SIMILAR TRANSFORMATION</span>
+      <h3 style="margin-top: 6px; margin-bottom: 8px;">Achieve These Results for Your Business</h3>
+      <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        Speak directly with Principal Systems Architect Stephen Ajulu to diagnose your operational friction and estimate your 3-year savings.
+      </p>
+      <button type="button" class="btn btn-primary" data-open-booking>
+        Schedule 20-Minute Bottleneck Call
+      </button>
+    </div>
+  </div>
+</article>
+{{ end }}

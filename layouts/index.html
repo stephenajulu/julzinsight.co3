@@ -1,0 +1,677 @@
+{{ define "main" }}
+{{- partial "rail.html" . -}}
+
+<!-- SECTION 1: HERO & ROI ENGINE -->
+<section id="hero" data-sec="START" class="hero-section">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div style="margin-bottom: 1.25rem;">
+          <span class="label-mono">{{ .Site.Params.tagline }}</span>
+        </div>
+        <h1>Eliminate the USD Per-Seat Software Tax.</h1>
+        <p class="hero-lead">
+          {{ .Site.Params.description }}
+        </p>
+
+        <div class="hero-cta-group">
+          <button type="button" class="btn btn-primary" data-open-booking>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Book 20-Min Bottleneck Call</span>
+          </button>
+          <a href="{{ "audit/" | relURL }}" class="btn btn-outline">
+            <span>Explore 5-Day Audit Guarantee</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-proof-bar">
+          <div class="proof-item">
+            <svg class="proof-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Single-Tenant Data Isolation</span>
+          </div>
+          <div class="proof-item">
+            <svg class="proof-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Fixed Predictable KES Billing</span>
+          </div>
+          <div class="proof-item">
+            <svg class="proof-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>24/7 Managed Operations</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Interactive ROI & SaaS Waste Calculator -->
+      <div>
+        <div class="roi-widget-card" role="region" aria-label="Interactive Software Waste & ROI Calculator">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+            <div>
+              <span class="label-mono">REAL-TIME FINANCIAL MODEL</span>
+              <h3 style="font-size: 1.35rem; margin-top: 6px;">SaaS Waste Calculator</h3>
+            </div>
+            <button type="button" id="roi-currency-toggle" class="btn btn-outline" style="font-size: 0.72rem; padding: 4px 10px;">
+              Switch to USD ($)
+            </button>
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-label-row">
+              <label for="roi-team-slider" style="font-size: 0.85rem; color: var(--text-muted);">
+                Operational Team Size:
+              </label>
+              <span id="roi-team-val" class="slider-current-val">25 Team Members</span>
+            </div>
+            <input type="range" id="roi-team-slider" class="roi-range-slider" min="5" max="150" value="25" step="1" aria-label="Team Size Slider">
+            <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-dim); margin-top: 6px; font-family: var(--font-mono);">
+              <span>5 USERS</span>
+              <span>50 USERS</span>
+              <span>100 USERS</span>
+              <span>150+ USERS</span>
+            </div>
+          </div>
+
+          <div class="roi-results-grid">
+            <div class="roi-result-metric">
+              <span class="roi-metric-sub">Estimated Annual SaaS Spend (M365 + Sprawl)</span>
+              <span id="metric-saas-spend" class="roi-metric-waste">KES 1,950,000</span>
+            </div>
+            <div class="roi-result-metric">
+              <span class="roi-metric-sub">Julz Insight Managed Suite (Flat Retainer)</span>
+              <span id="metric-julz-cost" style="font-family: var(--font-mono); font-size: 1.35rem; color: var(--text-high);">KES 576,000</span>
+            </div>
+            <div class="roi-result-metric" style="grid-column: 1 / -1; border-top: 1px solid var(--border-hairline); padding-top: 12px; margin-top: 4px;">
+              <span class="roi-metric-sub" style="color: var(--brand-light); font-weight: 600;">Net Annual Cash Saved:</span>
+              <span id="metric-savings-annual" class="roi-metric-big">KES 1,374,000</span>
+              <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+                Projected 3-Year Reinvestable Capital: <strong id="metric-savings-3yr" style="color: #10b981;">KES 4,122,000</strong>
+              </span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" style="width: 100%;" data-open-booking>
+            Validate Your Exact Savings with Stephen
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fact Strip (Sysfacts Style) -->
+    <div class="fact-strip">
+      {{- range hugo.Data.site.stats -}}
+        <div class="fact-card">
+          <span class="fact-value">{{ .value }}</span>
+          <span class="fact-label">{{ .label }}</span>
+        </div>
+      {{- end -}}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: THE PROBLEM & ECONOMIC COMPARISON -->
+<section id="economics" data-sec="ECONOMICS" class="section">
+  <div class="container">
+    <div style="max-width: 780px; margin-bottom: 3.5rem;">
+      <span class="label-mono">THE PROBLEM WE SOLVE</span>
+      <h2 style="margin-top: 8px;">Signs Your Organisation Has Outgrown Generic Tools.</h2>
+      <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 12px;">
+        Most businesses don’t have a software problem—they have an architectural coordination breakdown. When tools multiply, clarity disappears and USD licensing balloons.
+      </p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 4rem;">
+      <div class="card-elevated">
+        <div class="card-top">
+          <span class="card-number">01</span>
+          <span class="mono-tag">DATA SPRAWL</span>
+        </div>
+        <div>
+          <h3 style="margin-bottom: 8px;">Information Trapped in Silos</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            Files scattered across personal WhatsApp chats, loose Dropbox links, and disconnected desktop drives. One resignation can freeze an entire department's history.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-elevated">
+        <div class="card-top">
+          <span class="card-number">02</span>
+          <span class="mono-tag">CURRENCY RISK</span>
+        </div>
+        <div>
+          <h3 style="margin-bottom: 8px;">The USD Per-Seat Tax</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            Hiring 20 staff should not trigger 20 new escalating USD subscriptions. In East Africa, foreign currency devaluation hits your technology budget twice over.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-elevated">
+        <div class="card-top">
+          <span class="card-number">03</span>
+          <span class="mono-tag">APPROVAL FRICTION</span>
+        </div>
+        <div>
+          <h3 style="margin-bottom: 8px;">Manual Chasing & Delays</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            Requisitions, invoice matching, leave requests, and payments rely on manual follow-ups, phone calls, and paper signatures instead of automated deterministic workflows.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison Table: Multi-Tenant SaaS vs Julz Insight Sovereign Cloud -->
+    <div style="max-width: 900px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <span class="label-mono">ARCHITECTURAL PARADIGM SHIFT</span>
+        <h3 style="margin-top: 6px;">Multi-Tenant SaaS vs. Julz Sovereign Infrastructure</h3>
+      </div>
+      <div class="table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col">Multi-Tenant Public Cloud (M365 / Google / SaaS)</th>
+              <th scope="col">Julz Insight Sovereign Platform</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pricing Model</strong></td>
+              <td>Per-user/month in USD ($15–$30/seat). Penalizes hiring.</td>
+              <td><strong>Flat predictable KES managed retainer. Zero per-user penalties.</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Data Sovereignty</strong></td>
+              <td>Data shared in multi-tenant foreign clusters. Vendor lock-in.</td>
+              <td><strong>Dedicated single-tenant private cloud or on-prem appliance. 100% yours.</strong></td>
+            </tr>
+            <tr>
+              <td><strong>AI Privacy</strong></td>
+              <td>Confidential docs may train public LLMs or leak across tenants.</td>
+              <td><strong>Non-leaking private AI (RAG) hosted inside your private perimeter.</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Offline Resilience</strong></td>
+              <td>Zero office connectivity if local fiber drops.</td>
+              <td><strong>InsightBox™ keeps local office operations live during internet outages.</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Integration</strong></td>
+              <td>Fragmented logins, fragile Zapier glue, duplicate data entry.</td>
+              <td><strong>Single Sign-On (SSO) with unified database and native automations.</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: THE THREE PILLARS & 9-PILLAR ARCHITECTURE -->
+<section id="pillars" data-sec="PILLARS" class="section" style="background: var(--bg-surface);">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3.5rem;">
+      <div style="max-width: 700px;">
+        <span class="label-mono">COMPLETE SERVICE CATALOGUE</span>
+        <h2 style="margin-top: 8px;">Three Core Pillars. Nine Enterprise Components.</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 10px;">
+          From strategic discovery to hardware deployment and 24/7 managed support—we build the operational foundation that scales.
+        </p>
+      </div>
+      <a href="{{ "services/" | relURL }}" class="btn btn-outline">
+        <span>View Full Service Architecture</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- The 3 Pillars -->
+    <div class="grid-3" style="margin-bottom: 4rem;">
+      <!-- Pillar 1 -->
+      <div class="card-elevated" style="border-top: 3px solid var(--brand);">
+        <div>
+          <div class="card-top">
+            <span class="label-mono" style="font-size: 0.72rem;">PILLAR 01 · PRIMARY</span>
+            <span class="mono-tag">SYSTEMS</span>
+          </div>
+          <h3 style="margin-bottom: 10px;">Sovereign Managed Business Systems</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            Dedicated, fully hosted single-tenant enterprise operating suite (*InsightOS*). Centralizes identity, document collaboration, ERP, CRM, and credentials on private sovereign cloud nodes or hybrid InsightBox appliances.
+          </p>
+          <ul class="feature-list" style="margin: 1.25rem 0;">
+            <li class="feature-list-item">
+              <span class="check-icon">✓</span>
+              <span>Core Workplace (1–20 Users) — KES 22,000/mo</span>
+            </li>
+            <li class="feature-list-item">
+              <span class="check-icon">✓</span>
+              <span>Growth Operations (10–100 Users) — KES 48,000/mo</span>
+            </li>
+            <li class="feature-list-item">
+              <span class="check-icon">✓</span>
+              <span>Enterprise Intelligence (50+ Users) — Custom Quote</span>
+            </li>
+          </ul>
+        </div>
+        <a href="{{ "services/managed-business-infrastructure/" | relURL }}" class="btn btn-outline" style="width: 100%; margin-top: 1rem;">
+          Explore InsightOS Tiers
+        </a>
+      </div>
+
+      <!-- Pillar 2 -->
+      <div class="card-elevated" style="border-top: 3px solid #10b981;">
+        <div>
+          <div class="card-top">
+            <span class="label-mono" style="font-size: 0.72rem;">PILLAR 02 · ORCHESTRATION</span>
+            <span class="mono-tag" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">AUTOMATION</span>
+          </div>
+          <h3 style="margin-bottom: 10px;">Intelligent Workflow Automation & AI</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            Eliminate repetitive tasks, automate multi-step approvals, synchronize data, and deploy non-leaking private AI assistants connected to your internal SOPs and documents.
+          </p>
+          <ul class="feature-list" style="margin: 1.25rem 0;">
+            <li class="feature-list-item">
+              <span class="check-icon" style="color: #34d399;">✓</span>
+              <span>Departmental Sprints (Up to 3 workflows) — KES 8,500/mo</span>
+            </li>
+            <li class="feature-list-item">
+              <span class="check-icon" style="color: #34d399;">✓</span>
+              <span>Operations Auto-Pilot (8+ workflows) — KES 15,000/mo</span>
+            </li>
+            <li class="feature-list-item">
+              <span class="check-icon" style="color: #34d399;">✓</span>
+              <span>Private Enterprise RAG (Zero Data Leaks)</span>
+            </li>
+          </ul>
+        </div>
+        <a href="{{ "services/workflow-automation/" | relURL }}" class="btn btn-outline" style="width: 100%; margin-top: 1rem;">
+          Explore Automation Sprints
+        </a>
+      </div>
+
+      <!-- Pillar 3 -->
+      <div class="card-elevated" style="border-top: 3px solid #38bdf8;">
+        <div>
+          <div class="card-top">
+            <span class="label-mono" style="font-size: 0.72rem;">PILLAR 03 · GOVERNANCE</span>
+            <span class="mono-tag" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">ADVISORY</span>
+          </div>
+          <h3 style="margin-bottom: 10px;">Executive Technology Advisory & Fractional CIO</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            Vendor-neutral strategic technology leadership. We assess vendor proposals, eliminate IT waste, architect transformation roadmaps, and sit with leadership to protect your balance sheet.
+          </p>
+          <ul class="feature-list" style="margin: 1.25rem 0;">
+            <li class="feature-list-item">
+              <span class="check-icon" style="color: #38bdf8;">✓</span>
+              <span>5-Day Systems & Cost Audit — KES 20,000 (Guaranteed)</span>
+            </li>
+            <li class="feature-list-item">
+              <span class="check-icon" style="color: #38bdf8;">✓</span>
+              <span>Pre-Procurement Due Diligence — KES 45,000</span>
+            </li>
+            <li class="feature-list-item">
+              <span class="check-icon" style="color: #38bdf8;">✓</span>
+              <span>Fractional CIO Retainer — KES 35,000/mo</span>
+            </li>
+          </ul>
+        </div>
+        <a href="{{ "services/strategic-technology-advisory/" | relURL }}" class="btn btn-outline" style="width: 100%; margin-top: 1rem;">
+          Explore Advisory Services
+        </a>
+      </div>
+    </div>
+
+    <!-- The 9-Pillar Stack Sub-Grid -->
+    <div>
+      <div style="margin-bottom: 1.75rem;">
+        <span class="label-mono">THE NINE-PILLAR OPERATING ARCHITECTURE</span>
+        <h3 style="margin-top: 4px;">What Powers Your Sovereign Environment</h3>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;">
+        {{- range hugo.Data.stack.pillars -}}
+          <div style="background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); padding: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--brand-light);">PILLAR {{ .number }}</span>
+              <span style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-dim);">ENTERPRISE GRADE</span>
+            </div>
+            <h4 style="font-size: 1rem; margin-bottom: 6px;">{{ .title }}</h4>
+            <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;">
+              {{ .description }}
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+              {{- range .tools -}}
+                <span style="font-family: var(--font-mono); font-size: 0.65rem; background: var(--bg-canvas); border: 1px solid var(--border-hairline); padding: 2px 6px; border-radius: 2px; color: var(--text-body);">{{ . }}</span>
+              {{- end -}}
+            </div>
+          </div>
+        {{- end -}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: THE HARDWARE APPLIANCE — INSIGHTBOX™ -->
+<section id="insightbox" data-sec="INSIGHTBOX" class="section">
+  <div class="container">
+    <div class="appliance-showcase">
+      <div>
+        <span class="label-mono">PHYSICAL CLOUD APPLIANCE</span>
+        <h2 style="margin-top: 8px;">InsightBox™ Private Business Cloud</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 12px; line-height: 1.6;">
+          Enterprise infrastructure on your premises without the enterprise complexity. Delivered as a turnkey, silent mini-PC appliance running your identity, documents, ERP, and automation with 24/7 Julz Insight managed support.
+        </p>
+
+        <div style="display: flex; gap: 8px; margin: 1.5rem 0; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary is-active" data-model-target="core">InsightBox™ Core</button>
+          <button type="button" class="btn btn-outline" data-model-target="operations">InsightBox™ Operations</button>
+          <button type="button" class="btn btn-outline" data-model-target="enterprise">InsightBox™ Enterprise</button>
+        </div>
+
+        <!-- Spec Tab 1: Core -->
+        <div data-model-spec="core" style="background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <strong style="color: var(--brand-light);">Core Workplace Model</strong>
+            <span class="mono-tag">Up to 25 Users</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+            Designed for professional practices, law firms, and boutique agencies needing absolute document privacy and offline access.
+          </p>
+          <div style="font-family: var(--font-mono); font-size: 0.78rem; display: flex; flex-direction: column; gap: 6px; color: var(--text-body);">
+            <div><strong>CHASSIS:</strong> Ultra-Compact Fanless Aluminum NUC</div>
+            <div><strong>MEMORY:</strong> 16GB Low-Power DDR5 ECC-equivalent</div>
+            <div><strong>STORAGE:</strong> 1TB NVMe Gen4 + Local Snapshot Mirror</div>
+            <div><strong>NETWORKING:</strong> Dual 2.5GbE LAN + WireGuard Private Mesh</div>
+            <div><strong>STACK:</strong> Authentik SSO, Nextcloud Digital HQ, NetBird, Vaultwarden</div>
+          </div>
+        </div>
+
+        <!-- Spec Tab 2: Operations -->
+        <div data-model-spec="operations" style="display: none; background: var(--bg-canvas); border: 1px solid var(--brand-border); border-radius: var(--radius-md); padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <strong style="color: var(--brand-light);">Operations High-Capacity Model</strong>
+            <span class="card-badge-popular">Most Popular · Up to 100 Users</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+            High-throughput appliance designed for SMEs, distributors, and multi-department businesses running ERPNext and workflow automation.
+          </p>
+          <div style="font-family: var(--font-mono); font-size: 0.78rem; display: flex; flex-direction: column; gap: 6px; color: var(--text-body);">
+            <div><strong>CHASSIS:</strong> Industrial High-Airflow Micro-Tower</div>
+            <div><strong>MEMORY:</strong> 32GB High-Speed DDR5</div>
+            <div><strong>STORAGE:</strong> 2TB NVMe Raid-1 Mirror + Dedicated Backup SSD</div>
+            <div><strong>NETWORKING:</strong> Dual 2.5GbE + 10GbE SFP+ High-Speed Uplink</div>
+            <div><strong>STACK:</strong> ERPNext, Authentik, Mattermost, Nextcloud, n8n Automation Engine</div>
+          </div>
+        </div>
+
+        <!-- Spec Tab 3: Enterprise -->
+        <div data-model-spec="enterprise" style="display: none; background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <strong style="color: var(--brand-light);">Enterprise Cluster Node</strong>
+            <span class="mono-tag">50 – 300+ Users</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+            Rackmount fault-tolerant node with dedicated neural accelerator for local private AI / RAG query processing without external API leaks.
+          </p>
+          <div style="font-family: var(--font-mono); font-size: 0.78rem; display: flex; flex-direction: column; gap: 6px; color: var(--text-body);">
+            <div><strong>CHASSIS:</strong> 1U Short-Depth Rackmount / Dual Clustered Node</div>
+            <div><strong>MEMORY:</strong> 64GB - 128GB ECC Registered Server Memory</div>
+            <div><strong>STORAGE:</strong> 4TB - 16TB Enterprise ZFS NVMe Mirror + Cold Vault</div>
+            <div><strong>AI ENGINE:</strong> Local Non-Leaking LLM Inference Engine (Ollama/vLLM)</div>
+            <div><strong>STACK:</strong> Complete 9-Pillar Sovereign Architecture + Federated Search</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.75rem;">
+          <a href="{{ "product/" | relURL }}" class="btn btn-primary">
+            <span>Explore InsightBox Hardware Specifications</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Appliance Hardware Visual Render -->
+      <div class="appliance-render-box">
+        <span class="appliance-badge-chip">MANAGED BY JULZ INSIGHT</span>
+        <div class="appliance-hardware-visual">
+          <div class="appliance-led-bar">
+            <span class="led-dot pulsing" title="Node Online"></span>
+            <span class="led-dot" style="background: #3b82f6; box-shadow: 0 0 6px #3b82f6;" title="WireGuard VPN Mesh Active"></span>
+            <span class="led-dot" style="background: var(--brand-light); box-shadow: 0 0 6px var(--brand-light);" title="SSO Authentik Guard Active"></span>
+          </div>
+          <div style="text-align: center;">
+            <img src="{{ "brand/logo-horizontal-dark-transparent.webp" | relURL }}" 
+                 alt="Julz Insight" 
+                 style="height: 22px; width: auto; opacity: 0.9;">
+            <div class="appliance-engraving" style="margin-top: 8px;">INSIGHTBOX™ V1</div>
+          </div>
+          <div style="width: 100%; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.55rem; color: var(--text-dim); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px;">
+            <span>SINGLE-TENANT</span>
+            <span>24/7 MANAGED</span>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem; text-align: center;">
+          <span class="label-mono" style="font-size: 0.7rem;">OFFLINE CONTINUITY MODE: ACTIVE</span>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; max-width: 320px;">
+            Continues serving local documents, files, and ERP database even during complete external fiber outages.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: THE GUARANTEED 5-DAY SYSTEMS AUDIT -->
+<section id="audit" data-sec="AUDIT" class="section" style="background: var(--bg-surface);">
+  <div class="container">
+    <div style="background: linear-gradient(135deg, rgba(84, 43, 255, 0.12) 0%, rgba(7, 8, 11, 0.9) 100%); border: 1px solid var(--brand-border); border-radius: var(--radius-lg); padding: clamp(2rem, 5vw, 4rem); position: relative; overflow: hidden;">
+      <div style="position: absolute; top: 0; right: 0; padding: 1.5rem;">
+        <span class="mono-tag" style="background: var(--brand); color: #fff; border: none; font-size: 0.75rem;">100% RISK-REVERSAL</span>
+      </div>
+
+      <div style="max-width: 800px;">
+        <span class="label-mono">THE FLAGSHIP ENTRY DIAGNOSTIC</span>
+        <h2 style="margin-top: 8px;">The 5-Day Systems & Cost-Reduction Audit</h2>
+        <p style="font-size: 1.15rem; color: var(--text-body); margin: 1.25rem 0; line-height: 1.6;">
+          We guarantee we will identify at least <strong>KES 100,000 in annual recurring software and operational savings</strong> for your organisation—in 5 days—or you pay nothing.
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin: 2.5rem 0;">
+        <div style="background: rgba(7, 8, 11, 0.6); border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); padding: 1.5rem;">
+          <strong style="color: var(--text-high); display: block; margin-bottom: 6px;">1. Spend Forensics</strong>
+          <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+            Line-by-line audit of your current software subscriptions, hidden per-seat tiers, cloud hosting fees, and duplicate tools.
+          </p>
+        </div>
+        <div style="background: rgba(7, 8, 11, 0.6); border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); padding: 1.5rem;">
+          <strong style="color: var(--text-high); display: block; margin-bottom: 6px;">2. Future-State Architecture</strong>
+          <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+            A complete system design blueprint showing exactly how to consolidate files, ERP, CRM, and approvals under one private-tenant environment.
+          </p>
+        </div>
+        <div style="background: rgba(7, 8, 11, 0.6); border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); padding: 1.5rem;">
+          <strong style="color: var(--text-high); display: block; margin-bottom: 6px;">3. 3-Year TCO Financial Model</strong>
+          <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+            Executive-ready financial forecast comparing current multi-tenant SaaS burn vs. sovereign managed infrastructure.
+          </p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; border-top: 1px solid var(--border-hairline); padding-top: 1.75rem;">
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--text-high);">
+            KES 20,000 <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 400;">(One-Time · 100% Credited Toward Setup)</span>
+          </div>
+          <span style="font-size: 0.82rem; color: var(--brand-light);">
+            Backed by our KES 100,000 Minimum Annual Savings Guarantee.
+          </span>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="{{ "audit/" | relURL }}" class="btn btn-primary">
+            Request 5-Day Audit
+          </a>
+          <button type="button" class="btn btn-outline" data-open-booking>
+            Book 20-Min Qualification Call
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: CASE STUDIES & VERIFIED PROOF -->
+<section id="proof" data-sec="PROOF" class="section">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3.5rem;">
+      <div style="max-width: 700px;">
+        <span class="label-mono">TRANSFORMATION ARCHIVES</span>
+        <h2 style="margin-top: 8px;">Documented Enterprise Results.</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 10px;">
+          How East African firms replaced fragmented tools with private sovereign infrastructure.
+        </p>
+      </div>
+      <a href="{{ "case-studies/" | relURL }}" class="btn btn-outline">
+        <span>View All Case Studies</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="grid-3">
+      <!-- Case 1 -->
+      <div class="card-elevated">
+        <div>
+          <div class="card-top">
+            <span class="label-mono">LEGAL SECTOR</span>
+            <span class="mono-tag">KES 1.8M SAVED / YR</span>
+          </div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Commercial Law Firm Document Governance</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">
+            A 35-lawyer firm in Upper Hill, Nairobi was burning KES 2.6M annually on Microsoft 365 E3 licenses while still leaking confidential briefs across WhatsApp.
+          </p>
+          <div style="background: var(--bg-canvas); border-left: 2px solid var(--brand); padding: 8px 12px; font-size: 0.8rem; margin-bottom: 1.25rem;">
+            <strong>Solution:</strong> Deployed InsightOS Core on sovereign private node with Authentik MFA, encrypted document vaults, and digital signatures.
+          </div>
+        </div>
+        <a href="{{ "case-studies/legal-practice-document-governance/" | relURL }}" class="nav-link" style="font-size: 0.85rem; color: var(--brand-light);">
+          Read Case Study &rarr;
+        </a>
+      </div>
+
+      <!-- Case 2 -->
+      <div class="card-elevated">
+        <div>
+          <div class="card-top">
+            <span class="label-mono">DISTRIBUTION & FLEET</span>
+            <span class="mono-tag">4 DAYS &rarr; 15 MINS</span>
+          </div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Regional Logistics SME ERP & Automation</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">
+            Fast-moving FMCG distributor with 4 branches in Mombasa, Nairobi, and Nakuru crippled by duplicate QuickBooks entries and stock discrepancies.
+          </p>
+          <div style="background: var(--bg-canvas); border-left: 2px solid #10b981; padding: 8px 12px; font-size: 0.8rem; margin-bottom: 1.25rem;">
+            <strong>Solution:</strong> InsightOS Growth Operations featuring ERPNext + n8n automated dispatch notifications and real-time inventory sync.
+          </div>
+        </div>
+        <a href="{{ "case-studies/logistics-fleet-erp-automation/" | relURL }}" class="nav-link" style="font-size: 0.85rem; color: #10b981;">
+          Read Case Study &rarr;
+        </a>
+      </div>
+
+      <!-- Case 3 -->
+      <div class="card-elevated">
+        <div>
+          <div class="card-top">
+            <span class="label-mono">HEALTHCARE</span>
+            <span class="mono-tag">100% DATA SOVEREIGNTY</span>
+          </div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Diagnostic Network Patient Records Sovereignty</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">
+            Specialist medical group needed compliance with Kenya Data Protection Act 2019 without exposing medical records to foreign cloud servers.
+          </p>
+          <div style="background: var(--bg-canvas); border-left: 2px solid #38bdf8; padding: 8px 12px; font-size: 0.8rem; margin-bottom: 1.25rem;">
+            <strong>Solution:</strong> On-premises InsightBox™ appliance with offline emergency access and private non-leaking diagnostic SOP assistant.
+          </div>
+        </div>
+        <a href="{{ "case-studies/healthcare-clinic-sovereignty/" | relURL }}" class="nav-link" style="font-size: 0.85rem; color: #38bdf8;">
+          Read Case Study &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: FREQUENTLY ASKED QUESTIONS -->
+<section id="faq" data-sec="FAQ" class="section" style="background: var(--bg-surface);">
+  <div class="container" style="max-width: 900px;">
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <span class="label-mono">OBJECTION HANDLING & ARCHITECTURAL CLARITY</span>
+      <h2 style="margin-top: 8px;">Frequently Asked Questions</h2>
+      <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 10px;">
+        Everything you need to know about sovereign migration, KES billing, hardware ownership, and data privacy.
+      </p>
+    </div>
+
+    <div class="faq-accordion">
+      {{- range hugo.Data.faqs.categories -}}
+        <div style="margin-top: 1.5rem; margin-bottom: 0.75rem;">
+          <span class="label-mono" style="font-size: 0.72rem;">{{ .category }}</span>
+        </div>
+        {{- range .items -}}
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>{{ .q }}</span>
+              <span class="faq-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="faq-content">
+              <p>{{ .a }}</p>
+            </div>
+          </div>
+        {{- end -}}
+      {{- end -}}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: FOUNDER NOTE & BOTTLENECK BOOKING -->
+<section id="contact" data-sec="CONTACT" class="section">
+  <div class="container">
+    <div style="background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: 1fr; gap: 3rem;">
+      <div style="display: grid; grid-template-columns: 1fr; gap: 2rem;">
+        <div>
+          <span class="label-mono">ENGINEERING COMMAND & ADVISORY</span>
+          <h2 style="margin-top: 8px;">Let's Diagnose Your Operational Bottlenecks.</h2>
+          <p style="color: var(--text-body); font-size: 1.05rem; margin-top: 12px; line-height: 1.6;">
+            Every engagement starts with a direct diagnostic session with our founder, <strong>Stephen Ajulu</strong>. No sales reps reading scripts. We evaluate your actual software licenses, operational workflows, and data bottlenecks to give you immediate, actionable clarity.
+          </p>
+
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 1.5rem; margin: 1.75rem 0;">
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 12px;">
+              <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--brand-dim); border: 1px solid var(--brand-border); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; color: var(--brand-light);">
+                SA
+              </div>
+              <div>
+                <strong style="color: var(--text-high); display: block;">Stephen Ajulu</strong>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Founder & Principal Systems Architect</span>
+              </div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+              "Our mission at Julz Insight is to build Africa's most resilient organisations. We believe your business data belongs on dedicated sovereign infrastructure you control—not trapped inside multi-tenant SaaS silos that tax every employee you hire."
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <button type="button" class="btn btn-primary" data-open-booking>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span>Schedule 20-Min Bottleneck Call</span>
+            </button>
+            <a href="mailto:{{ .Site.Params.contact.email }}" class="btn btn-outline">
+              <span>Direct Email: {{ .Site.Params.contact.email }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ end }}

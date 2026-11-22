@@ -1,0 +1,75 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-entry-grid">
+      <!-- Col 1: Brand & Ethos -->
+      <div>
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem;">
+          <img src="{{ "brand/logo-horizontal-dark-transparent.webp" | relURL }}" 
+               alt="Julz Insight" 
+               style="height: 28px; width: auto;">
+        </div>
+        <p style="font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.5rem; color: var(--text-muted);">
+          {{ hugo.Data.site.footer.summary }}
+        </p>
+        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); display: flex; flex-direction: column; gap: 4px;">
+          <span>HEADQUARTERS: {{ hugo.Data.site.footer.headquarters.city }}</span>
+          <span>REACH: {{ hugo.Data.site.footer.headquarters.region }}</span>
+          <span style="color: var(--brand-light);">PARENT: {{ hugo.Data.site.footer.headquarters.parent }}</span>
+        </div>
+      </div>
+
+      <!-- Col 2: Sovereign Infrastructure -->
+      <div>
+        <h4 class="footer-col-title">Sovereign Systems</h4>
+        <ul class="footer-nav-list">
+          {{- range hugo.Data.site.footer.links_infrastructure -}}
+            <li><a href="{{ .url | relURL }}">{{ .label }}</a></li>
+          {{- end -}}
+        </ul>
+      </div>
+
+      <!-- Col 3: Workflow Automation -->
+      <div>
+        <h4 class="footer-col-title">Automation & AI</h4>
+        <ul class="footer-nav-list">
+          {{- range hugo.Data.site.footer.links_automation -}}
+            <li><a href="{{ .url | relURL }}">{{ .label }}</a></li>
+          {{- end -}}
+        </ul>
+      </div>
+
+      <!-- Col 4: Advisory & Governance -->
+      <div>
+        <h4 class="footer-col-title">Advisory & Audit</h4>
+        <ul class="footer-nav-list">
+          {{- range hugo.Data.site.footer.links_advisory -}}
+            <li><a href="{{ .url | relURL }}">{{ .label }}</a></li>
+          {{- end -}}
+        </ul>
+      </div>
+
+      <!-- Col 5: Company & Transparency -->
+      <div>
+        <h4 class="footer-col-title">Company & Trust</h4>
+        <ul class="footer-nav-list">
+          {{- range hugo.Data.site.footer.links_company -}}
+            <li><a href="{{ .url | relURL }}">{{ .label }}</a></li>
+          {{- end -}}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div>
+        &copy; {{ now.Format "2006" }} Julz Insight Limited. All rights reserved. Single-tenant data isolation guaranteed.
+      </div>
+      <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+        <span class="label-mono" style="font-size: 0.7rem;">SYSTEMS: 99.98% OPERATIONAL</span>
+        <span style="color: var(--text-dim);">·</span>
+        <span>WCAG 2.2 AA / AAA Compliant</span>
+        <span style="color: var(--text-dim);">·</span>
+        <a href="{{ "bottleneck-call/" | relURL }}" style="color: var(--brand-light);">Direct Architect Intake</a>
+      </div>
+    </div>
+  </div>
+</footer>

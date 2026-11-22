@@ -1,0 +1,37 @@
+pillars:
+  - number: "01"
+    title: "Unified Identity & Single Sign-On (SSO)"
+    tools: ["Authentik", "Keycloak", "LDAP"]
+    description: "Centralized employee access control with multi-factor authentication (MFA), role-based permissions, and single sign-on across all organizational tools."
+  - number: "02"
+    title: "Digital HQ (Files, Knowledge & Collaboration)"
+    tools: ["Nextcloud Enterprise", "Outline", "OnlyOffice"]
+    description: "Private cloud file repository, real-time spreadsheet/document collaboration, team calendars, and centralized company documentation."
+  - number: "03"
+    title: "Command Center (ERP, Accounting, Inventory & CRM)"
+    tools: ["ERPNext", "Odoo Community"]
+    description: "End-to-end accounting, invoicing, procurement, inventory management, payroll, sales pipeline, and multi-branch operations."
+  - number: "04"
+    title: "Communications Hub"
+    tools: ["Mattermost", "Chatwoot", "Zammad"]
+    description: "Private internal team messaging, departmental channels, shared email inboxes, and omnichannel customer communication."
+  - number: "05"
+    title: "Credential Vault & Access Governance"
+    tools: ["Vaultwarden / Passbolt", "Infisical"]
+    description: "Role-based password and secret sharing, access auditing, encrypted key vaults, and credential revocation."
+  - number: "06"
+    title: "Workflow Intelligence & Business Automation"
+    tools: ["n8n", "Windmill", "Temporal"]
+    description: "Automated task execution, multi-system synchronization, approval routing, operational triggers, and zero-code workflow orchestration."
+  - number: "07"
+    title: "Knowledge Intelligence & Enterprise Search"
+    tools: ["Paperless-NGX", "Meilisearch", "Qdrant"]
+    description: "OCR document scanning, automatic indexing of contracts and invoices, institutional memory preservation, and instant semantic search."
+  - number: "08"
+    title: "Business Intelligence & Executive Dashboards"
+    tools: ["Metabase", "Apache Superset"]
+    description: "Real-time executive dashboards, cashflow monitoring, sales conversion analytics, and operational KPI reporting."
+  - number: "09"
+    title: "Platform Operations, Monitoring & Backups"
+    tools: ["Proxmox VE", "Docker", "Netdata", "BorgBackup / Restic"]
+    description: "Containerized workload orchestration, 24/7 uptime monitoring, off-site encrypted backup replication, and automated disaster recovery."

@@ -1,0 +1,24 @@
+# Hugo
+public/
+resources/_gen/
+.hugo_build.lock
+hugo_stats.json
+
+# Reference Folders
+anodeenergy-template/
+sysfacts-website/
+swarm_knowledge_graph.sqlite
+.aether_fast_cache.json
+scratch/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node / Scratch
+node_modules/
+*.log
+.system_generated/
+.agent/
+.agents/
+

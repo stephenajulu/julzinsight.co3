@@ -1,0 +1,47 @@
+baseURL: "https://julzinsight.com/"
+title: "Julz Insight — Sovereign Managed Business Infrastructure"
+languageCode: "en-us"
+enableRobotsTXT: true
+relativeURLs: true
+
+taxonomies:
+  category: categories
+  tag: tags
+
+build:
+  writeStats: true
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  tableOfContents:
+    startLevel: 2
+    endLevel: 4
+    ordered: false
+
+params:
+  siteName: "Julz Insight"
+  tagline: "The Intelligent Operating Layer for African Enterprises"
+  subtagline: "AI-Ready Sovereign Managed Business Infrastructure & Systems"
+  description: "Julz Insight designs, deploys, and manages private-tenant business systems, workflow automation, and sovereign cloud infrastructure for ambitious organisations across Africa and beyond."
+  brandColor: "#542bff"
+  brandColorDark: "#431ecc"
+  brandColorLight: "#7c55ff"
+  founder:
+    name: "Stephen Ajulu"
+    title: "Founder & Principal Systems Architect"
+    bio: "Multidisciplinary Systems Architect, Enterprise Infrastructure Engineer, and Cybersecurity Practitioner based in Nairobi, Kenya. Stephen founded Julz Insight to bring institutional-grade digital sovereignty and predictable economics to East African enterprises."
+  contact:
+    email: "advisory@julzinsight.com"
+    phone: "+254 712 345 678"
+    location: "Nairobi Metropolitan Area, Kenya"
+    operatingHours: "Mon – Fri: 8:00 AM – 6:00 PM EAT"
+    bookingUrl: "/bottleneck-call/"
+  parentGroup:
+    name: "JULZ"
+    slogan: "Illuminating Possibilities"
+  social:
+    linkedin: "https://linkedin.com/company/julzinsight"
+    x: "https://x.com/julzinsight"
+    github: "https://github.com/julzinsight"

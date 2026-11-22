@@ -1,0 +1,125 @@
+{{ define "main" }}
+<article class="section" style="padding-top: clamp(3rem, 6vw, 5rem);">
+  <div class="container" style="max-width: 960px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--text-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--text-muted);">Home</a>
+      <span> / </span>
+      <span style="color: var(--brand-light);">5-Day Systems & Cost Audit</span>
+    </nav>
+
+    <header style="margin-bottom: 3.5rem;">
+      <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px;">
+        <span class="label-mono">GUARANTEED ENTRY DIAGNOSTIC</span>
+        <span class="mono-tag" style="background: var(--brand); color: #fff; border: none;">KES 100K GUARANTEE</span>
+      </div>
+      <h1 style="margin-bottom: 1.25rem;">The 5-Day Systems & Cost-Reduction Audit</h1>
+      <p style="font-size: 1.25rem; color: var(--text-body); line-height: 1.6; max-width: 820px;">
+        A forensic diagnostic of your software licenses, cloud servers, and operational bottlenecks. We guarantee we will find at least <strong>KES 100,000 in annualized software or operational waste</strong> in 5 days—or you pay nothing.
+      </p>
+
+      <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; padding: 1.75rem; background: var(--bg-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-md);">
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); display: block;">FIXED INVESTMENT</span>
+          <strong style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--text-high);">KES 20,000</strong>
+        </div>
+        <div style="border-left: 1px solid var(--border-hairline); padding-left: 1.5rem;">
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); display: block;">RISK REVERSAL</span>
+          <strong style="font-family: var(--font-mono); font-size: 1.15rem; color: #10b981;">100% Credited Toward Setup</strong>
+        </div>
+        <div style="border-left: 1px solid var(--border-hairline); padding-left: 1.5rem;">
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); display: block;">DELIVERY WINDOW</span>
+          <strong style="font-family: var(--font-mono); font-size: 1.15rem; color: var(--brand-light);">5 Business Days</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- The 4 Core Deliverables -->
+    <div style="margin-bottom: 4rem;">
+      <span class="label-mono">EXECUTIVE DELIVERABLES</span>
+      <h2 style="margin-top: 8px; margin-bottom: 2rem;">What You Receive in 5 Days</h2>
+      <div class="grid-3">
+        <div class="card-elevated">
+          <span class="card-number">01</span>
+          <h3 style="margin: 10px 0 8px 0; font-size: 1.15rem;">Spend Forensic Report</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">
+            Line-by-line review of your credit card and bank statements for software, cloud hosting, email tiers, and duplicate SaaS subscriptions.
+          </p>
+        </div>
+        <div class="card-elevated">
+          <span class="card-number">02</span>
+          <h3 style="margin: 10px 0 8px 0; font-size: 1.15rem;">Future-State Blueprint</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">
+            Exact architectural blueprint showing how files, ERP, CRM, and approvals integrate under a single-tenant sovereign platform.
+          </p>
+        </div>
+        <div class="card-elevated">
+          <span class="card-number">03</span>
+          <h3 style="margin: 10px 0 8px 0; font-size: 1.15rem;">3-Year TCO Financial Model</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">
+            Comparative financial spreadsheet detailing projected 3-year cash flow savings, ROI timeline, and payback period.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Editorial Content -->
+    <div class="page-content" style="font-size: 1.05rem; line-height: 1.8; color: var(--text-body);">
+      {{ .Content }}
+    </div>
+
+    <!-- Direct Intake Form -->
+    <div style="margin-top: 4.5rem; padding: 2.5rem; background: var(--bg-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-md);">
+      <span class="label-mono">INITIATE AUDIT ENGAGEMENT</span>
+      <h2 style="margin-top: 6px; margin-bottom: 8px;">Claim Your Risk-Free 5-Day Audit</h2>
+      <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 2rem;">
+        Submit your details below to schedule your 20-minute qualification kickoff with Stephen Ajulu.
+      </p>
+
+      <form action="https://formspree.io/f/advisory@julzinsight.com" method="POST">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+          <div class="form-group">
+            <label for="audit-name" class="form-label">Full Name & Title *</label>
+            <input type="text" id="audit-name" name="name" required class="form-input" placeholder="e.g. Stephen Kariuki, CEO">
+          </div>
+          <div class="form-group">
+            <label for="audit-org" class="form-label">Company Name *</label>
+            <input type="text" id="audit-org" name="organization" required class="form-input" placeholder="e.g. Apex Health Services">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+          <div class="form-group">
+            <label for="audit-email" class="form-label">Work Email *</label>
+            <input type="email" id="audit-email" name="email" required class="form-input" placeholder="name@company.co.ke">
+          </div>
+          <div class="form-group">
+            <label for="audit-phone" class="form-label">WhatsApp / Phone *</label>
+            <input type="tel" id="audit-phone" name="phone" required class="form-input" placeholder="+254 7...">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="audit-team" class="form-label">Approximate Number of Computer Users in Your Organization *</label>
+          <select id="audit-team" name="team_size" required class="form-select">
+            <option value="1-10">1 – 10 Employees</option>
+            <option value="11-25" selected>11 – 25 Employees</option>
+            <option value="26-50">26 – 50 Employees</option>
+            <option value="51-100">51 – 100 Employees</option>
+            <option value="100+">100+ Employees</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="audit-tools" class="form-label">Current Software Tools in Use (Optional)</label>
+          <textarea id="audit-tools" name="current_tools" rows="2" class="form-textarea" placeholder="e.g. Microsoft 365, Dropbox, QuickBooks, WhatsApp groups, Excel sheets..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.9rem; font-size: 1rem; margin-top: 1rem;">
+          Request 5-Day Audit Kickoff (KES 20,000 · 100% Credited)
+        </button>
+      </form>
+    </div>
+  </div>
+</article>
+{{ end }}

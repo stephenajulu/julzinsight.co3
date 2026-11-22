@@ -1,0 +1,49 @@
+# Julz Insight — Comprehensive Context & Systems Architecture Manual
+> AI-Ready Sovereign Managed Business Infrastructure, Workflow Automation & Strategic Technology Advisory
+> Headquarters: Nairobi, Kenya | Parent R&D Group: JULZ | Founder: Stephen Ajulu
+
+## 1. Executive Summary & Brand Identity
+Julz Insight is the Intelligent Operating Layer for African Enterprises. The firm replaces fragmented software subscriptions, disconnected spreadsheets, and manual processes with unified private-tenant business infrastructure, automated workflows, and executive technology advisory.
+
+### Primary Tagline
+The Intelligent Operating Layer for African Enterprises.
+
+### Core Value Proposition
+- Operational Visibility & Control
+- Digital Sovereignty & Regulatory Compliance (KDPA 2019)
+- Business Process Automation & Efficiency
+- Non-Leaking Private AI Foundation (Local RAG)
+- Predictable Economics at Scale (Flat-rate KES billing, zero per-seat taxes)
+
+## 2. Core Service Pillars & Pricing (KES & USD)
+
+### Pillar 1: Sovereign Managed Business Systems (InsightOS)
+An all-in-one, fully hosted and managed enterprise software environment deployed on dedicated single-tenant infrastructure or hybrid InsightBox appliances.
+- **Insight Core Workplace:** KES 85,000 setup / KES 22,000 monthly managed service ($650 setup / $170/mo). Designed for 1–20 users. Includes Authentik SSO with MFA, Nextcloud Digital HQ, WireGuard/NetBird VPN, 24/7 monitoring, and automated encrypted off-site backups.
+- **Insight Growth Operations:** KES 185,000 setup / KES 48,000 monthly managed service ($1,420 setup / $370/mo). Designed for 10–100 users. Adds ERPNext (accounting, inventory, procurement, CRM), Mattermost War Room messaging, Vaultwarden credential security, and n8n workflow automation.
+- **Insight Enterprise Intelligence:** From KES 250,000 setup / Custom monthly quote from KES 85,000/mo ($1,920 setup / $650+/mo). Designed for 50–300+ users. Adds federated knowledge search, Metabase executive analytics, customer engagement helpdesk, and private non-leaking RAG AI assistants.
+
+### Flagship Product: InsightBox™ Private Cloud Appliance
+Turnkey, whisper-quiet mini-PC private cloud appliance deployed inside client premises:
+- **InsightBox Core:** Fanless Aluminum NUC, 16GB DDR5, 1TB NVMe, dual 2.5GbE LAN, WireGuard mesh.
+- **InsightBox Operations:** Micro-Tower, 32GB DDR5, 2TB NVMe Raid-1 Mirror + dedicated backup SSD, dual 2.5GbE + 10GbE SFP+.
+- **InsightBox Enterprise:** 1U Rackmount or dual clustered node, 64GB–128GB ECC RAM, 4TB–16TB ZFS NVMe Mirror, local neural AI inference accelerator.
+- **Key Feature:** Offline Continuity Mode allows file editing, document OCR, ERP inventory updates, and billing to continue uninterrupted during internet fiber outages.
+
+### Pillar 2: Intelligent Workflow Automation & AI Readiness
+Self-hosted automation pipelines running 24/7 without per-task SaaS fees:
+- **Departmental Sprint:** KES 45,000 setup / KES 8,500 monthly retainer. Automates up to 3 core workflows (e.g., lead intake, invoice generation, leave approvals).
+- **Operations Auto-Pilot:** KES 95,000 setup / KES 15,000 monthly retainer. Automates up to 8 cross-departmental workflows (e.g., multi-branch inventory sync, client onboarding, PO approvals).
+- **Private Non-Leaking RAG:** From KES 150,000 setup. Connects private enterprise data (Nextcloud, Paperless-NGX, ERPNext) to local AI models with zero data leakage to public third parties.
+
+### Pillar 3: Executive Technology Advisory & Fractional CIO
+- **5-Day Systems & Cost-Reduction Audit:** KES 20,000 fixed fee. 100% credited toward implementation within 30 days. Backed by a KES 100,000 annualized savings guarantee (or refund). Includes spend forensics, target architecture blueprint, 3-year TCO financial model, and a 45-minute executive presentation.
+- **Pre-Procurement Due Diligence:** KES 45,000. Independent validation of software/hardware vendor proposals and lock-in risks before capital deployment.
+- **Fractional CIO Retainer:** KES 35,000/month (3-month renewable retainer). Monthly executive reviews, IT budget optimization, vendor contract negotiations, and cybersecurity governance.
+
+## 3. Leadership & Headquarters
+- **Founder & Principal Systems Architect:** Stephen Ajulu
+- **Bio:** Multidisciplinary Systems Architect, Enterprise Infrastructure Engineer, and Cybersecurity Practitioner based in Nairobi, Kenya. Experienced in national-scale digital repositories, enterprise SSO, and high-availability Linux/container infrastructure.
+- **Headquarters:** Nairobi Metropolitan Area, Kenya.
+- **Contact:** advisory@julzinsight.com | +254 712 345 678
+- **Direct Scheduling:** https://julzinsight.com/bottleneck-call/

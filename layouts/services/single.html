@@ -1,0 +1,105 @@
+{{ define "main" }}
+<article class="section" style="padding-top: clamp(3rem, 6vw, 5rem);">
+  <div class="container" style="max-width: 960px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--text-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--text-muted);">Home</a>
+      <span> / </span>
+      <a href="{{ "services/" | relURL }}" style="color: var(--text-muted);">Services</a>
+      <span> / </span>
+      <span style="color: var(--brand-light);">{{ .Title }}</span>
+    </nav>
+
+    <header style="margin-bottom: 3.5rem;">
+      <span class="label-mono">{{ or .Params.hero_eyebrow "MANAGED SERVICE PILLAR" }}</span>
+      <h1 style="margin-top: 10px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
+      <p style="font-size: 1.2rem; color: var(--text-body); line-height: 1.6; max-width: 820px;">
+        {{ .Description }}
+      </p>
+
+      {{- if or .Params.price_setup .Params.price_monthly -}}
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; padding: 1.5rem; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-md);">
+          {{- if .Params.price_setup -}}
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); display: block;">SETUP & MIGRATION</span>
+              <strong style="font-family: var(--font-mono); font-size: 1.35rem; color: var(--text-high);">{{ .Params.price_setup }}</strong>
+            </div>
+          {{- end -}}
+          {{- if .Params.price_monthly -}}
+            <div style="border-left: 1px solid var(--border-hairline); padding-left: 1.5rem;">
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); display: block;">MANAGED RETAINER</span>
+              <strong style="font-family: var(--font-mono); font-size: 1.35rem; color: var(--brand-light);">{{ .Params.price_monthly }}</strong>
+            </div>
+          {{- end -}}
+          {{- if .Params.duration -}}
+            <div style="border-left: 1px solid var(--border-hairline); padding-left: 1.5rem;">
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); display: block;">DEPLOYMENT TIMELINE</span>
+              <strong style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--text-body);">{{ .Params.duration }}</strong>
+            </div>
+          {{- end -}}
+        </div>
+      {{- end -}}
+    </header>
+
+    <div class="page-content" style="font-size: 1.05rem; line-height: 1.8; color: var(--text-body);">
+      {{ .Content }}
+    </div>
+
+    <!-- Tier Breakdown from Pricing Data if on Managed Infrastructure page -->
+    {{- if in .RelPermalink "managed-business-infrastructure" -}}
+      <div style="margin-top: 4rem;">
+        <span class="label-mono">SERVICE TIERS</span>
+        <h2 style="margin-top: 8px; margin-bottom: 2rem;">Available Deployment Packages</h2>
+        <div class="grid-3">
+          {{- range hugo.Data.pricing.managed_services -}}
+            <div class="card-elevated" id="{{ .id }}" {{ if .popular }}style="border-color: var(--brand-border); box-shadow: 0 0 25px rgba(84, 43, 255, 0.15);"{{ end }}>
+              <div>
+                <div class="card-top">
+                  <span class="label-mono" style="font-size: 0.7rem;">{{ .id | upper }}</span>
+                  {{- if .popular -}}<span class="card-badge-popular">POPULAR</span>{{- end -}}
+                </div>
+                <h3 style="font-size: 1.3rem; margin-bottom: 6px;">{{ .name }}</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                  {{ .tagline }}
+                </p>
+                <div style="background: var(--bg-canvas); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline); margin-bottom: 1.25rem;">
+                  <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim);">ONE-TIME SETUP:</div>
+                  <strong style="font-family: var(--font-mono); font-size: 1.15rem; color: var(--text-high);">{{ .price_kes_setup }}</strong>
+                  <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); margin-top: 6px;">MONTHLY RETAINER:</div>
+                  <strong style="font-family: var(--font-mono); font-size: 1.15rem; color: var(--brand-light);">{{ .price_kes_monthly }}</strong>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 1rem;">
+                  <strong>Target:</strong> {{ .target_audience }}
+                </div>
+                <ul class="feature-list" style="margin: 1rem 0;">
+                  {{- range .core_features -}}
+                    <li class="feature-list-item" style="font-size: 0.82rem;">
+                      <span class="check-icon">✓</span>
+                      <span>{{ . }}</span>
+                    </li>
+                  {{- end -}}
+                </ul>
+              </div>
+              <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" data-open-booking>
+                Choose {{ .name }}
+              </button>
+            </div>
+          {{- end -}}
+        </div>
+      </div>
+    {{- end -}}
+
+    <!-- CTA Box -->
+    <div style="margin-top: 4.5rem; padding: 2.5rem; background: var(--bg-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-md);">
+      <span class="label-mono">ARCHITECTURE CONSULTATION</span>
+      <h3 style="margin-top: 6px; margin-bottom: 8px;">Plan Your System Transition with Stephen</h3>
+      <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        Speak directly with Principal Systems Architect Stephen Ajulu in a 20-minute diagnostic session to scope your exact user count, file migration requirements, and guaranteed savings.
+      </p>
+      <button type="button" class="btn btn-primary" data-open-booking>
+        Schedule 20-Minute Bottleneck Call
+      </button>
+    </div>
+  </div>
+</article>
+{{ end }}

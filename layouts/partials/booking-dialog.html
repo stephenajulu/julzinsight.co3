@@ -1,0 +1,59 @@
+<dialog id="booking-modal" class="booking-modal" aria-labelledby="modal-title" aria-modal="true">
+  <div class="modal-header">
+    <div>
+      <span class="label-mono">20-MINUTE EXECUTIVE DISCOVERY</span>
+      <h3 id="modal-title" style="font-size: 1.25rem; margin-top: 4px;">Book a Systems & Bottleneck Diagnostic Call</h3>
+    </div>
+    <button type="button" class="modal-close-btn" data-close-booking aria-label="Close dialog">✕</button>
+  </div>
+
+  <div class="modal-body">
+    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+      Direct diagnostic conversation with <strong>Stephen Ajulu</strong>, Principal Systems Architect. We will review your software sprawl, estimate 12–36 month savings, and evaluate qualification for our guaranteed 5-Day Audit.
+    </p>
+
+    <form action="https://formspree.io/f/advisory@julzinsight.com" method="POST" id="intake-form">
+      <div class="form-group">
+        <label for="intake-name" class="form-label">Full Name & Role / Title *</label>
+        <input type="text" id="intake-name" name="name" required class="form-input" placeholder="e.g. John Doe, Managing Director">
+      </div>
+
+      <div class="form-group">
+        <label for="intake-org" class="form-label">Company Name & Website *</label>
+        <input type="text" id="intake-org" name="organization" required class="form-input" placeholder="e.g. Acme Logistics, acmelogistics.co.ke">
+      </div>
+
+      <div class="form-group">
+        <label for="intake-phone" class="form-label">WhatsApp / Direct Mobile Number *</label>
+        <input type="tel" id="intake-phone" name="phone" required class="form-input" placeholder="e.g. +254 712 345 678 (for calendar invite confirmation)">
+      </div>
+
+      <div class="form-group">
+        <label for="intake-team-size" class="form-label">How many staff use computers / smartphones in daily operations? *</label>
+        <select id="intake-team-size" name="team_size" required class="form-select">
+          <option value="1-5">1 – 5 Employees</option>
+          <option value="6-15" selected>6 – 15 Employees</option>
+          <option value="16-50">16 – 50 Employees</option>
+          <option value="50+">50+ Employees</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="intake-bottleneck" class="form-label">What is your #1 operational or software frustration right now? *</label>
+        <textarea id="intake-bottleneck" name="frustration" rows="3" required class="form-textarea" placeholder="e.g. Lost files on WhatsApp, high Microsoft per-seat bills, manual approvals, lack of inventory visibility..."></textarea>
+      </div>
+
+      <div style="display: flex; gap: 12px; margin-top: 1.5rem;">
+        <button type="submit" class="btn btn-primary" style="flex: 1;">
+          Schedule Diagnostic Call
+        </button>
+        <button type="button" class="btn btn-outline" data-close-booking>
+          Cancel
+        </button>
+      </div>
+      <p style="font-size: 0.72rem; color: var(--text-dim); margin-top: 10px; text-align: center;">
+        Zero spam. Strictly an engineering diagnostic session, not a high-pressure sales pitch.
+      </p>
+    </form>
+  </div>
+</dialog>

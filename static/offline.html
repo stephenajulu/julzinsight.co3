@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline | Julz Insight</title>
+  <meta name="description" content="Julz Insight offline fallback page. If using InsightBox, your local systems remain accessible.">
+  <link rel="canonical" href="https://julzinsight.com/offline.html">
+  <style>
+    body {
+      background: #07080b;
+      color: #f3f4f8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .card {
+      max-width: 500px;
+      background: #12151f;
+      border: 1px solid rgba(84, 43, 255, 0.3);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 0.75rem; color: #ffffff; }
+    p { color: #838ca3; line-height: 1.6; margin-bottom: 1.5rem; }
+    .btn {
+      display: inline-block;
+      background: #542bff;
+      color: #ffffff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.75rem;
+      background: rgba(84, 43, 255, 0.15);
+      color: #7a55ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">OFFLINE CONTINUITY</span>
+    <h1>You are currently offline</h1>
+    <p>
+      Your internet connection appears to be unavailable. If you are operating inside an office equipped with an <strong>InsightBox™ Appliance</strong>, your local documents and ERP remain accessible via your local office network.
+    </p>
+    <a href="/" class="btn" onclick="window.location.reload(); return false;">Retry Connection</a>
+  </div>
+</body>
+</html>

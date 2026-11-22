@@ -1,0 +1,78 @@
+# CloudCannon Configuration for Julz Insight
+# Git-based headless and visual CMS configuration
+
+source: ""
+output: "public"
+
+collections_config:
+  pages:
+    path: "content"
+    glob: "*.md"
+    url: "/[slug]/"
+    output: true
+    icon: "wysiwyg"
+    subpath: ""
+  services:
+    path: "content/services"
+    glob: "**/*.md"
+    url: "/services/[slug]/"
+    output: true
+    icon: "layers"
+    schemas:
+      default:
+        path: ".cloudcannon/schemas/service.md"
+  case_studies:
+    path: "content/case-studies"
+    glob: "**/*.md"
+    url: "/case-studies/[slug]/"
+    output: true
+    icon: "verified_user"
+    schemas:
+      default:
+        path: ".cloudcannon/schemas/case-study.md"
+  insights:
+    path: "content/insights"
+    glob: "**/*.md"
+    url: "/insights/[slug]/"
+    output: true
+    icon: "article"
+    schemas:
+      default:
+        path: ".cloudcannon/schemas/insight.md"
+
+data_config:
+  site:
+    path: "data/site.yaml"
+  pricing:
+    path: "data/pricing.yaml"
+  stack:
+    path: "data/stack.yaml"
+  faqs:
+    path: "data/faqs.yaml"
+
+_inputs:
+  title:
+    type: text
+    comment: "The main page or entry headline."
+  description:
+    type: textarea
+    comment: "Meta description for SEO and GEO/AEO cards (140-160 characters)."
+  hero_eyebrow:
+    type: text
+    comment: "Small uppercase category tag above the main heading."
+  cta_text:
+    type: text
+  cta_url:
+    type: text
+  price_setup:
+    type: text
+  price_monthly:
+    type: text
+  duration:
+    type: text
+  deliverables:
+    type: array
+  outcomes:
+    type: array
+  client_type:
+    type: text

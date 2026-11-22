@@ -1,0 +1,56 @@
+{{ define "main" }}
+<article class="section" style="padding-top: clamp(3rem, 6vw, 5rem);">
+  <div class="container" style="max-width: 860px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--text-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--text-muted);">Home</a>
+      {{- if .Parent }}
+        <span> / </span>
+        <a href="{{ .Parent.Permalink }}" style="color: var(--text-muted);">{{ .Parent.Title }}</a>
+      {{- end }}
+      <span> / </span>
+      <span style="color: var(--brand-light);">{{ .Title }}</span>
+    </nav>
+
+    <header style="margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-hairline);">
+      {{- if .Params.hero_eyebrow -}}
+        <span class="label-mono">{{ .Params.hero_eyebrow }}</span>
+      {{- else -}}
+        <span class="label-mono">JULZ INSIGHT KNOWLEDGE</span>
+      {{- end -}}
+      <h1 style="margin-top: 10px; margin-bottom: 1rem;">{{ .Title }}</h1>
+      {{- if .Description -}}
+        <p style="font-size: 1.2rem; color: var(--text-body); line-height: 1.6;">
+          {{ .Description }}
+        </p>
+      {{- end -}}
+      {{- if .Date -}}
+        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); margin-top: 1rem;">
+          PUBLISHED: {{ .Date.Format "January 2, 2006" }} · AUTHOR: {{ or .Params.author .Site.Params.founder.name }}
+        </div>
+      {{- end -}}
+    </header>
+
+    <div class="page-content" style="font-size: 1.05rem; line-height: 1.8; color: var(--text-body);">
+      {{ .Content }}
+    </div>
+
+    <!-- Bottom Action Card -->
+    <div style="margin-top: 4rem; padding: 2.5rem; background: var(--bg-surface); border: 1px solid var(--brand-border); border-radius: var(--radius-md);">
+      <span class="label-mono">NEXT STRATEGIC STEP</span>
+      <h3 style="margin-top: 6px; margin-bottom: 8px;">Ready to Audit Your Business Systems?</h3>
+      <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        Speak directly with Principal Systems Architect Stephen Ajulu in a 20-minute diagnostic session, or explore our guaranteed 5-Day Systems & Cost-Reduction Audit.
+      </p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" data-open-booking>
+          Book 20-Min Bottleneck Call
+        </button>
+        <a href="{{ "audit/" | relURL }}" class="btn btn-outline">
+          Explore 5-Day Audit
+        </a>
+      </div>
+    </div>
+  </div>
+</article>
+{{ end }}
