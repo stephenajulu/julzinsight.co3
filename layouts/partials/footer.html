@@ -8,13 +8,13 @@
                alt="Julz Insight" 
                style="height: 28px; width: auto;">
         </div>
-        <p style="font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.5rem; color: var(--text-muted);">
+        <p style="font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.5rem; color: var(--dark-muted);">
           {{ hugo.Data.site.footer.summary }}
         </p>
-        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); display: flex; flex-direction: column; gap: 4px;">
+        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: rgba(255,255,255,0.45); display: flex; flex-direction: column; gap: 4px;">
           <span>HEADQUARTERS: {{ hugo.Data.site.footer.headquarters.city }}</span>
           <span>REACH: {{ hugo.Data.site.footer.headquarters.region }}</span>
-          <span style="color: var(--brand-light);">PARENT: {{ hugo.Data.site.footer.headquarters.parent }}</span>
+          <span style="color: #9d85ff;">PARENT: {{ hugo.Data.site.footer.headquarters.parent }}</span>
         </div>
       </div>
 
@@ -65,10 +65,10 @@
       </div>
       <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
         <span class="label-mono" style="font-size: 0.7rem;">SYSTEMS: 99.98% OPERATIONAL</span>
-        <span style="color: var(--text-dim);">·</span>
+        <span style="color: rgba(255,255,255,0.3);">·</span>
         <span>WCAG 2.2 AA / AAA Compliant</span>
-        <span style="color: var(--text-dim);">·</span>
-        <a href="{{ "bottleneck-call/" | relURL }}" style="color: var(--brand-light);">Direct Architect Intake</a>
+        <span style="color: rgba(255,255,255,0.3);">·</span>
+        <a href="{{ "bottleneck-call/" | relURL }}" style="color: #9d85ff;">Direct Architect Intake</a>
       </div>
     </div>
   </div>

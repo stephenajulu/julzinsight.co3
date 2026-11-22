@@ -1,25 +1,25 @@
 {{ define "main" }}
-<section class="section" style="padding-top: clamp(3rem, 6vw, 5rem);">
+<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
   <div class="container">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--text-dim);">
-      <a href="{{ .Site.BaseURL }}" style="color: var(--text-muted);">Home</a>
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
       <span> / </span>
-      <span style="color: var(--brand-light);">{{ .Title }}</span>
+      <span style="color: var(--brand);">{{ .Title }}</span>
     </nav>
 
-    <header style="max-width: 800px; margin-bottom: 3.5rem;">
+    <header style="max-width: 820px; margin-bottom: 3.5rem;">
       <span class="label-mono">{{ or .Params.hero_eyebrow "JULZ INSIGHT ARCHIVE" }}</span>
-      <h1 style="margin-top: 8px; margin-bottom: 1rem;">{{ .Title }}</h1>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
       {{- if .Description -}}
-        <p style="font-size: 1.2rem; color: var(--text-body); line-height: 1.6;">
+        <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65;">
           {{ .Description }}
         </p>
       {{- end -}}
     </header>
 
     {{- if .Content -}}
-      <div style="margin-bottom: 3rem; font-size: 1.05rem; line-height: 1.8; color: var(--text-body); max-width: 860px;">
+      <div style="margin-bottom: 3rem; font-size: 1.05rem; line-height: 1.8; color: var(--ink-secondary); max-width: 860px;">
         {{ .Content }}
       </div>
     {{- end -}}
@@ -35,18 +35,18 @@
               {{- end -}}
             </div>
             <h3 style="font-size: 1.25rem; margin-bottom: 8px;">
-              <a href="{{ .Permalink }}">{{ .Title }}</a>
+              <a href="{{ .Permalink }}" style="color: var(--ink);">{{ .Title }}</a>
             </h3>
-            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">
+            <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
               {{ .Description }}
             </p>
           </div>
-          <div style="margin-top: 1.5rem; pt-3; border-top: 1px solid var(--border-hairline); display: flex; justify-content: space-between; align-items: center;">
-            <a href="{{ .Permalink }}" class="nav-link" style="font-size: 0.85rem; color: var(--brand-light); font-weight: 600;">
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+            <a href="{{ .Permalink }}" class="nav-link" style="font-size: 0.85rem; color: var(--brand); font-weight: 600;">
               View Details &rarr;
             </a>
             {{- if .Params.price_kes -}}
-              <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-high);">{{ .Params.price_kes }}</span>
+              <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink); font-weight: 600;">{{ .Params.price_kes }}</span>
             {{- end -}}
           </div>
         </article>
