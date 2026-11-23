@@ -6,6 +6,7 @@ author: "Stephen Ajulu"
 hero_eyebrow: "CLOUD ECONOMICS"
 category: "FINANCIAL STRATEGY"
 badge: "ESSAY"
+image: "/images/insights/usd-per-seat-tax.svg"
 ---
 
 For the past decade, enterprise software vendors convinced businesses that "renting everything in the cloud" was cheaper than owning infrastructure. But for growing companies across Kenya, Nigeria, South Africa, and Egypt, that promise has curdled into a compounding financial penalty.

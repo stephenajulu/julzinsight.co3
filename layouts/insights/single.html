@@ -1,0 +1,89 @@
+{{ define "main" }}
+<article class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+  <div class="container" style="max-width: 860px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 2rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <span> / </span>
+      <a href="{{ "insights/" | relURL }}" style="color: var(--ink-muted);">Insights</a>
+      <span> / </span>
+      <span style="color: var(--brand);">{{ .Title }}</span>
+    </nav>
+
+    <!-- Header -->
+    <header style="margin-bottom: 2.5rem;">
+      <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap;">
+        <span class="label-mono">{{ or .Params.hero_eyebrow "SYSTEMS ARCHITECTURE" }}</span>
+        {{- if .Params.badge -}}
+          <span class="mono-tag">{{ .Params.badge }}</span>
+        {{- end -}}
+      </div>
+
+      <h1 style="font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.2; margin-bottom: 1.25rem;">
+        {{ .Title }}
+      </h1>
+
+      {{- if .Description -}}
+        <p style="font-size: 1.15rem; color: var(--ink-secondary); line-height: 1.65; margin-bottom: 1.5rem;">
+          {{ .Description }}
+        </p>
+      {{- end -}}
+
+      <!-- Meta Bar -->
+      <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-dim);">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;">SA</div>
+          <span style="color: var(--ink); font-weight: 600;">{{ or .Params.author "Stephen Ajulu" }}</span>
+        </div>
+        <span>·</span>
+        <span>{{ .Date.Format "January 2, 2006" }}</span>
+        <span>·</span>
+        <span>{{ .ReadingTime }} min read</span>
+      </div>
+    </header>
+
+    <!-- Featured Image -->
+    {{- if .Params.image -}}
+      <figure style="margin: 0 0 3rem 0; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); background: #0f1115;">
+        <img src="{{ .Params.image | relURL }}" 
+             alt="{{ .Title }}" 
+             style="width: 100%; height: auto; display: block; aspect-ratio: 16/9; object-fit: cover;"
+             loading="eager" 
+             decoding="sync">
+      </figure>
+    {{- end -}}
+
+    <!-- Article Content -->
+    <div class="prose" style="font-size: 1.05rem; line-height: 1.85; color: var(--ink); margin-bottom: 4rem;">
+      {{ .Content }}
+    </div>
+
+    <!-- Author & Advisory Callout Card -->
+    <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 2rem; border-radius: var(--radius-sm); margin-bottom: 3.5rem;">
+      <div style="display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap;">
+        <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 700; flex-shrink: 0;">SA</div>
+        <div style="flex: 1; min-width: 250px;">
+          <span class="label-mono" style="color: var(--brand);">ABOUT THE ARCHITECT</span>
+          <h3 style="font-size: 1.25rem; margin: 4px 0 8px 0;">Stephen Ajulu</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.6; margin-bottom: 1.25rem;">
+            Founder and Principal Systems Architect at Julz Insight. Stephen engineers sovereign business infrastructure, intelligent workflow automations, and privacy-first enterprise systems for forward-thinking African organizations.
+          </p>
+          <button type="button" class="btn btn-primary" data-open-booking style="font-size: 0.88rem; padding: 0.65rem 1.25rem;">
+            Schedule Strategy Call with Stephen
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back to Insights Navigation -->
+    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+      <a href="{{ "insights/" | relURL }}" class="btn btn-outline">
+        &larr; View All Insights
+      </a>
+      <a href="#top" class="nav-link" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-dim);">
+        Back to top &uarr;
+      </a>
+    </div>
+  </div>
+</article>
+{{ end }}

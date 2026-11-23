@@ -1,0 +1,43 @@
+<!-- ==========================================================================
+     SECTION 12: DIRECT LIVE CALENDAR EMBED (Cal.com Minimal Strategic Booking)
+     ========================================================================== -->
+<section id="book-strategy-call" data-sec="BOOKING" class="section" style="background: #ffffff; border-bottom: 1px solid var(--border);">
+  <div class="container" style="max-width: 960px;">
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <span class="label-mono" style="color: var(--brand);">DIRECT ARCHITECT ACCESS</span>
+      <h2 style="margin-top: 8px;">Schedule a Strategy Call with Stephen Ajulu.</h2>
+      <p style="color: var(--ink-secondary); font-size: 1.05rem; margin-top: 10px; text-wrap: balance; max-width: 720px; margin-left: auto; margin-right: auto;">
+        Select an open 20-minute session directly on the calendar below. We will analyze your active software spend, assess your data sovereignty requirements, and outline your sovereign architecture roadmap.
+      </p>
+    </div>
+
+    <!-- Styled Cal.com Embed Container -->
+    <div style="background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: clamp(1rem, 2.5vw, 2rem); box-shadow: 0 4px 20px rgba(17,19,23,0.04);">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim); flex-wrap: wrap; gap: 0.5rem;">
+        <span style="color: var(--ink); font-weight: 600;">SESSION: 20-MIN ARCHITECTURAL DIAGNOSTIC</span>
+        <span style="color: #059669;">● DIRECT WITH STEPHEN AJULU</span>
+      </div>
+
+      <!-- Cal inline embed code begins -->
+      <div style="width:100%;height:100%;min-height:680px;overflow:auto;border-radius:var(--radius-xs);background:#ffffff;border:1px solid var(--border);" id="my-cal-inline-discovery-strategy-call-with-stephen"></div>
+      <script type="text/javascript">
+        (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", "discovery-strategy-call-with-stephen", {origin:"https://app.cal.com"});
+
+        Cal.ns["discovery-strategy-call-with-stephen"]("inline", {
+          elementOrSelector:"#my-cal-inline-discovery-strategy-call-with-stephen",
+          config: {"layout":"month_view"},
+          calLink: "stephenajulu/discovery-strategy-call-with-stephen",
+        });
+
+        Cal.ns["discovery-strategy-call-with-stephen"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+      </script>
+      <!-- Cal inline embed code ends -->
+
+      <div style="margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--ink-muted); flex-wrap: wrap; gap: 0.75rem;">
+        <span>Prefer a quick form instead? <a href="{{ "contact/" | relURL }}" style="color: var(--brand); font-weight: 600;">Fill out our 2-minute diagnostic form &rarr;</a></span>
+        <span style="font-family: var(--font-mono); font-size: 0.75rem;">Timezone: Africa/Nairobi (EAT)</span>
+      </div>
+    </div>
+  </div>
+</section>

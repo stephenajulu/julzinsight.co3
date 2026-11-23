@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad-2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1d" />
+      <stop offset="100%" stop-color="#141829" />
+    </linearGradient>
+    <linearGradient id="brand-mesh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#542bff" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <pattern id="grid-pattern-2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg-grad-2)" />
+  <rect width="800" height="450" fill="url(#grid-pattern-2)" />
+
+  <!-- Category Badge -->
+  <rect x="50" y="40" width="165" height="24" rx="4" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.4)" stroke-width="1" />
+  <text x="60" y="56" fill="#93c5fd" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">HYBRID ARCHITECTURE</text>
+  <text x="235" y="56" fill="#64748b" font-family="monospace" font-size="11">LOCAL-FIRST RESILIENCE VS. FIBER CUTS</text>
+
+  <!-- Architecture Diagram Container -->
+  <rect x="50" y="80" width="700" height="290" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+  <!-- Left: Client Office Local Network (LAN) -->
+  <rect x="80" y="110" width="260" height="230" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+  <rect x="95" y="125" width="230" height="26" rx="4" fill="rgba(84,43,255,0.2)" stroke="#542bff" stroke-width="1" />
+  <text x="105" y="142" fill="#c4b5fd" font-family="monospace" font-size="11" font-weight="700">LOCAL OFFICE LAN (NAIROBI HQ)</text>
+
+  <!-- Local InsightBox Node -->
+  <rect x="105" y="170" width="210" height="75" rx="6" fill="#111317" stroke="#10b981" stroke-width="1.5" />
+  <circle cx="125" cy="190" r="4" fill="#10b981" />
+  <text x="135" y="193" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">INSIGHTBOX™ APPLIANCE</text>
+  <text x="125" y="212" fill="#94a3b8" font-family="monospace" font-size="9.5">Local ERP · Files · KMS · Auth</text>
+  <text x="125" y="228" fill="#10b981" font-family="monospace" font-size="9">● 100% OPERATIONAL OFFLINE</text>
+
+  <!-- Local Staff Laptops -->
+  <rect x="105" y="260" width="95" height="60" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" />
+  <text x="115" y="282" fill="#e2e8f0" font-family="sans-serif" font-size="10" font-weight="600">Workstation A</text>
+  <text x="115" y="298" fill="#64748b" font-family="monospace" font-size="8.5">Direct 1Gbps LAN</text>
+  <text x="115" y="310" fill="#10b981" font-family="monospace" font-size="8">✓ Active</text>
+
+  <rect x="220" y="260" width="95" height="60" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" />
+  <text x="230" y="282" fill="#e2e8f0" font-family="sans-serif" font-size="10" font-weight="600">Workstation B</text>
+  <text x="230" y="298" fill="#64748b" font-family="monospace" font-size="8.5">Direct 1Gbps LAN</text>
+  <text x="230" y="310" fill="#10b981" font-family="monospace" font-size="8">✓ Active</text>
+
+  <!-- Center: Fiber Internet Disruption Indicator -->
+  <line x1="340" y1="210" x2="460" y2="210" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4" />
+  <circle cx="400" cy="210" r="18" fill="#1f1416" stroke="#ef4444" stroke-width="1.5" />
+  <text x="394" y="215" fill="#ef4444" font-family="sans-serif" font-size="14" font-weight="700">⚡</text>
+  <text x="360" y="245" fill="#fca5a5" font-family="monospace" font-size="9" font-weight="700">REGIONAL FIBER CUT</text>
+  <text x="355" y="258" fill="#94a3b8" font-family="monospace" font-size="8.5">External ISP Down</text>
+
+  <!-- Right: Offsite Sovereign Cloud Node -->
+  <rect x="460" y="110" width="260" height="230" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+  <rect x="475" y="125" width="230" height="26" rx="4" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="1" />
+  <text x="485" y="142" fill="#6ee7b7" font-family="monospace" font-size="11" font-weight="700">OFFSITE SOVEREIGN CLOUD</text>
+
+  <!-- Cloud Vault Details -->
+  <rect x="480" y="170" width="220" height="150" rx="6" fill="#111317" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+  <text x="495" y="195" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">SECONDARY ENCRYPTED VAULT</text>
+  <text x="495" y="215" fill="#94a3b8" font-family="monospace" font-size="9.5">Nightly Delta Snapshots (Borg/Restic)</text>
+  <text x="495" y="235" fill="#94a3b8" font-family="monospace" font-size="9.5">256-bit AES End-to-End Encryption</text>
+  <text x="495" y="255" fill="#94a3b8" font-family="monospace" font-size="9.5">Auto-Resync When Link Restores</text>
+  <rect x="495" y="275" width="190" height="26" rx="4" fill="rgba(84,43,255,0.3)" />
+  <text x="505" y="292" fill="#c4b5fd" font-family="monospace" font-size="9.5" font-weight="700">99% MANAGED SYSTEM UPTIME</text>
+
+  <!-- Footer Stat -->
+  <text x="50" y="405" fill="#94a3b8" font-family="sans-serif" font-size="13">
+    <tspan font-weight="700" fill="#ffffff">Zero-Downtime Guarantee:</tspan> Your office files, transactions, and staff work seamlessly through nationwide internet outages.
+  </text>
+  <rect x="635" y="388" width="115" height="26" rx="4" fill="#10b981" />
+  <text x="645" y="405" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">100% OFFLINE OK</text>
+</svg>

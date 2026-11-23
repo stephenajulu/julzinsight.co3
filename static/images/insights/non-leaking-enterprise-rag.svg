@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad-3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e0f17" />
+      <stop offset="100%" stop-color="#16152b" />
+    </linearGradient>
+    <linearGradient id="purple-ai" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#542bff" />
+    </linearGradient>
+    <pattern id="grid-pattern-3" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg-grad-3)" />
+  <rect width="800" height="450" fill="url(#grid-pattern-3)" />
+
+  <!-- Category Badge -->
+  <rect x="50" y="40" width="150" height="24" rx="4" fill="rgba(124,58,237,0.2)" stroke="rgba(124,58,237,0.5)" stroke-width="1" />
+  <text x="60" y="56" fill="#c084fc" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">ENTERPRISE AI & RAG</text>
+  <text x="220" y="56" fill="#64748b" font-family="monospace" font-size="11">LOCAL EMBEDDINGS · ZERO EXTERNAL DATA LEAKS</text>
+
+  <!-- Main Security Boundary -->
+  <rect x="50" y="80" width="700" height="290" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+  <!-- Isolation Perimeter -->
+  <rect x="70" y="100" width="460" height="250" rx="6" fill="rgba(84,43,255,0.04)" stroke="#542bff" stroke-width="1.5" stroke-dasharray="6,4" />
+  <rect x="85" y="112" width="230" height="22" rx="3" fill="#542bff" />
+  <text x="95" y="127" fill="#ffffff" font-family="monospace" font-size="10" font-weight="700">PRIVATE SOVEREIGN ENCLAVE</text>
+
+  <!-- Node 1: Company Documents Vault -->
+  <rect x="90" y="150" width="125" height="180" rx="5" fill="#111317" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+  <text x="100" y="172" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">Internal Files</text>
+  <text x="100" y="195" fill="#94a3b8" font-family="monospace" font-size="8.5">📁 Audited Ledgers</text>
+  <text x="100" y="215" fill="#94a3b8" font-family="monospace" font-size="8.5">📁 Supplier Contracts</text>
+  <text x="100" y="235" fill="#94a3b8" font-family="monospace" font-size="8.5">📁 Internal SOPs</text>
+  <text x="100" y="255" fill="#94a3b8" font-family="monospace" font-size="8.5">📁 Client Invoices</text>
+  <rect x="98" y="285" width="110" height="22" rx="3" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="0.8" />
+  <text x="105" y="300" fill="#6ee7b7" font-family="monospace" font-size="8">100% Encrypted</text>
+
+  <!-- Arrow to Vector Index -->
+  <line x1="215" y1="230" x2="250" y2="230" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="220" y="220" fill="#a78bfa" font-family="monospace" font-size="8.5">OCR</text>
+
+  <!-- Node 2: Vector Embedding & Search -->
+  <rect x="250" y="150" width="130" height="180" rx="5" fill="#111317" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+  <text x="260" y="172" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">Local Vector DB</text>
+  <text x="260" y="195" fill="#94a3b8" font-family="monospace" font-size="8.5">Dense Embeddings</text>
+  <text x="260" y="215" fill="#94a3b8" font-family="monospace" font-size="8.5">Semantic Chunks</text>
+  <text x="260" y="235" fill="#94a3b8" font-family="monospace" font-size="8.5">Hybrid Keyword OCR</text>
+  <rect x="258" y="285" width="114" height="22" rx="3" fill="rgba(84,43,255,0.2)" stroke="#542bff" stroke-width="0.8" />
+  <text x="265" y="300" fill="#c4b5fd" font-family="monospace" font-size="8">Sub-Second RAG</text>
+
+  <!-- Arrow to Local LLM -->
+  <line x1="380" y1="230" x2="410" y2="230" stroke="#7c3aed" stroke-width="2" />
+
+  <!-- Node 3: Private AI Assistant Engine -->
+  <rect x="410" y="150" width="105" height="180" rx="5" fill="#111317" stroke="#10b981" stroke-width="1.5" />
+  <text x="420" y="172" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">Private AI</text>
+  <text x="420" y="195" fill="#94a3b8" font-family="monospace" font-size="8.5">Local Inference</text>
+  <text x="420" y="215" fill="#94a3b8" font-family="monospace" font-size="8.5">Zero Training</text>
+  <text x="420" y="235" fill="#94a3b8" font-family="monospace" font-size="8.5">Role Scoped</text>
+  <rect x="418" y="285" width="90" height="22" rx="3" fill="rgba(16,185,129,0.2)" />
+  <text x="425" y="300" fill="#10b981" font-family="monospace" font-size="8">Air-Gapped</text>
+
+  <!-- Right: Public Cloud / Web (BLOCKED) -->
+  <rect x="560" y="120" width="170" height="210" rx="6" fill="#1a1215" stroke="#ef4444" stroke-width="1.5" />
+  <rect x="575" y="135" width="140" height="22" rx="3" fill="#ef4444" />
+  <text x="585" y="150" fill="#ffffff" font-family="monospace" font-size="10" font-weight="700">PUBLIC WEB / LLMS</text>
+  <text x="575" y="180" fill="#fca5a5" font-family="sans-serif" font-size="10.5">Commercial Public APIs</text>
+  <text x="575" y="200" fill="#94a3b8" font-family="sans-serif" font-size="9">Consumer Chatbots</text>
+  <text x="575" y="220" fill="#94a3b8" font-family="sans-serif" font-size="9">Public Training Corpora</text>
+
+  <rect x="575" y="255" width="140" height="50" rx="4" fill="rgba(239,68,68,0.2)" stroke="#ef4444" stroke-width="1" />
+  <text x="585" y="275" fill="#ef4444" font-family="monospace" font-size="9" font-weight="700">⛔ EGRESS BLOCKED</text>
+  <text x="585" y="292" fill="#fca5a5" font-family="monospace" font-size="8">Zero Data Leakage</text>
+
+  <!-- Footer Stat -->
+  <text x="50" y="405" fill="#94a3b8" font-family="sans-serif" font-size="13">
+    <tspan font-weight="700" fill="#ffffff">Legal & Privacy Compliance:</tspan> 100% compliant with Kenya Data Protection Act 2019 and global privacy mandates.
+  </text>
+  <rect x="635" y="388" width="115" height="26" rx="4" fill="#542bff" />
+  <text x="647" y="405" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">KDPA SAFE</text>
+</svg>

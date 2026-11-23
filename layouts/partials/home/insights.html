@@ -1,0 +1,61 @@
+<!-- ==========================================================================
+     SECTION 11: LATEST INSIGHTS & ESSAYS (3 Latest Architectural Essays)
+     ========================================================================== -->
+<section id="insights" data-sec="INSIGHTS" class="section" style="background: var(--surface-alt);">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3.5rem;">
+      <div style="max-width: 700px;">
+        <span class="label-mono" style="color: var(--brand);">THOUGHT LEADERSHIP & ESSAYS</span>
+        <h2 style="margin-top: 8px;">Engineering Perspectives for African Enterprise Leaders.</h2>
+        <p style="color: var(--ink-secondary); font-size: 1.05rem; margin-top: 10px;">
+          Architectural analyses, financial models, and infrastructure strategies by Principal Systems Architect Stephen Ajulu.
+        </p>
+      </div>
+      <a href="{{ "insights/" | relURL }}" class="btn btn-outline">
+        <span>Explore All Insights</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Symmetrical 3-Card Insights Grid -->
+    <div class="grid-3" style="align-items: stretch;">
+      {{ $latest_insights := where site.RegularPages "Section" "insights" | first 3 }}
+      {{ range $latest_insights }}
+        <article class="card-elevated" style="display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 0;">
+          {{ if .Params.image }}
+            <a href="{{ .Permalink }}" style="display: block; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #0f1115; border-bottom: 1px solid var(--border);">
+              <img src="{{ .Params.image | relURL }}" 
+                   alt="{{ .Title }}" 
+                   style="width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-medium);"
+                   loading="lazy" 
+                   decoding="async">
+            </a>
+          {{ end }}
+          <div style="padding: 1.75rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="card-top" style="margin-bottom: 10px;">
+                <span class="label-mono" style="font-size: 0.7rem;">{{ or .Params.category "INSIGHT" }}</span>
+                {{ if .Params.badge }}
+                  <span class="mono-tag">{{ .Params.badge }}</span>
+                {{ end }}
+              </div>
+              <h3 style="font-size: 1.25rem; margin-bottom: 10px; line-height: 1.35;">
+                <a href="{{ .Permalink }}" style="color: var(--ink);">{{ .Title }}</a>
+              </h3>
+              <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
+                {{ .Description }}
+              </p>
+            </div>
+            
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-family: var(--font-mono); color: var(--ink-dim);">
+              <span>{{ .ReadingTime }} min read · {{ .Date.Format "Jan 2, 2006" }}</span>
+              <a href="{{ .Permalink }}" class="nav-link" style="font-size: 0.85rem; color: var(--brand); font-weight: 600; padding: 0;">
+                Read Essay &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+      {{ end }}
+    </div>
+  </div>
+</section>

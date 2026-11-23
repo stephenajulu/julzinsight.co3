@@ -1,0 +1,27 @@
+title: "The Zero-Downtime Migration Roadmap"
+subtitle: "How We Move Your Business from Chaos to Sovereignty in 4 Steps (7 Weeks)."
+description: "The primary concern of enterprise leaders during technology transitions is operational disruption. Our engineered 7-week deployment methodology runs completely in parallel so your business never stops running."
+steps:
+  - number: "01"
+    timeline: "STEP 01 · WEEK 1"
+    title: "Forensic Audit & Architecture Scoping"
+    description: "We audit existing software bills, cloud hosting tiers, user licenses, and departmental workflows. We quantify recurring seat waste and deliver your target sovereign infrastructure blueprint."
+    deliverable: "DELIVERABLE: Spend Forensic Report & Migration Blueprint"
+
+  - number: "02"
+    timeline: "STEP 02 · WEEKS 2–4"
+    title: "Private Node Provisioning & Core Setup"
+    description: "We provision your dedicated private cloud instance or configure your InsightBox hardware appliance in an isolated sandbox. Single sign-on and core pillars are staged without touching live operations."
+    deliverable: "DELIVERABLE: Hardened Private Node & Security Baseline"
+
+  - number: "03"
+    timeline: "STEP 03 · WEEKS 5–6"
+    title: "Parallel Staging, Integration & UAT"
+    description: "We execute non-disruptive background data migration, integrate existing email domains, configure workflow rules, and validate permissions. Department heads test everything safely in parallel."
+    deliverable: "DELIVERABLE: Validated User Acceptance & Migration Sign-Off"
+
+  - number: "04"
+    timeline: "STEP 04 · WEEK 7 & ONGOING"
+    title: "Weekend Cutover, Onboarding & 99% SLA"
+    description: "Final delta synchronization executes over a scheduled weekend window with zero data loss. Staff launch Monday with guided onboarding, backed by proactive 24/7 monitoring and offsite backups."
+    deliverable: "DELIVERABLE: Production Launch & 99% Managed Uptime SLA"

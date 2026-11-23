@@ -1,0 +1,63 @@
+<!-- ==========================================================================
+     SECTION 6: HOW WE MIGRATE YOU (Zero Downtime Roadmap - 4 Steps / 7 Weeks)
+     ========================================================================== -->
+<section id="roadmap" data-sec="ROADMAP" class="section" style="background: var(--surface-alt);">
+  <div class="container">
+    {{ $roadmap := hugo.Data.roadmap }}
+    <div style="max-width: 820px; margin-bottom: 3.5rem;">
+      <span class="label-mono">THE ZERO-DOWNTIME ROADMAP</span>
+      <h2 style="margin-top: 8px;">{{ or $roadmap.subtitle "How We Move Your Business from Chaos to Sovereignty in 4 Steps (7 Weeks)." }}</h2>
+      <p style="color: var(--ink-secondary); font-size: 1.1rem; margin-top: 12px; line-height: 1.65;">
+        {{ or $roadmap.description "The primary concern of enterprise leaders during technology transitions is operational disruption. Our engineered 7-week deployment methodology runs completely in parallel so your business never stops running." }}
+      </p>
+    </div>
+
+    <!-- Symmetrical 4-Card Deployment Grid (7-Week Architecture) -->
+    <div class="roadmap-grid">
+      {{ range $roadmap.steps }}
+        <div class="roadmap-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="roadmap-step-pill">{{ .timeline }}</span>
+            <h3 style="font-size: 1.2rem; margin-bottom: 8px;">{{ .title }}</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
+              {{ .description }}
+            </p>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--brand); margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 8px;">
+            {{ .deliverable }}
+          </div>
+        </div>
+      {{ end }}
+    </div>
+
+    <!-- 5 Trust Anchors (99% System-Wide SLA) -->
+    <div style="margin-top: 4rem;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <span class="label-mono">ENTERPRISE RISK MITIGATION</span>
+        <h3 style="margin-top: 6px;">Contractual Assurances & Governance</h3>
+      </div>
+      <div class="trust-anchor-grid">
+        <div class="trust-anchor-item">
+          <h4>1. Fixed KES Billing</h4>
+          <p>No foreign currency volatility or exchange rate inflation shocks hitting your balance sheet.</p>
+        </div>
+        <div class="trust-anchor-item">
+          <h4>2. Absolute Ownership</h4>
+          <p>Built on sovereign, non-proprietary enterprise formats. You retain 100% legal ownership of your data.</p>
+        </div>
+        <div class="trust-anchor-item">
+          <h4>3. Dedicated Architect</h4>
+          <p>Direct messaging & phone escalation to senior systems engineers—not an outsourced overseas call queue.</p>
+        </div>
+        <div class="trust-anchor-item">
+          <h4>4. Offline Resilience</h4>
+          <p>Your office stays productive even during complete nationwide fiber internet blackouts.</p>
+        </div>
+        <div class="trust-anchor-item">
+          <h4>5. Contractual Guarantees</h4>
+          <p>Backed by our 99% uptime SLA and our KES 100,000 minimum annual savings guarantee.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

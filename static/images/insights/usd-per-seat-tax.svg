@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1115" />
+      <stop offset="100%" stop-color="#181a20" />
+    </linearGradient>
+    <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#542bff" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <linearGradient id="red-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#f87171" />
+    </linearGradient>
+    <linearGradient id="green-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg-grad-1)" />
+  <rect width="800" height="450" fill="url(#grid-pattern)" />
+
+  <!-- Top Decorative Label -->
+  <rect x="50" y="40" width="140" height="24" rx="4" fill="rgba(84,43,255,0.15)" stroke="rgba(84,43,255,0.4)" stroke-width="1" />
+  <text x="60" y="56" fill="#a78bfa" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">CLOUD ECONOMICS</text>
+  <text x="210" y="56" fill="#64748b" font-family="monospace" font-size="11">FX INFLATION VS. SOVEREIGN STABILITY</text>
+
+  <!-- Main Chart Area -->
+  <rect x="50" y="80" width="700" height="290" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+  <!-- Grid Lines -->
+  <line x1="120" y1="120" x2="700" y2="120" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4,4" />
+  <line x1="120" y1="180" x2="700" y2="180" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4,4" />
+  <line x1="120" y1="240" x2="700" y2="240" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4,4" />
+  <line x1="120" y1="300" x2="700" y2="300" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+
+  <!-- Y Axis Labels -->
+  <text x="60" y="124" fill="#64748b" font-family="monospace" font-size="10">KES 4.5M</text>
+  <text x="60" y="184" fill="#64748b" font-family="monospace" font-size="10">KES 3.0M</text>
+  <text x="60" y="244" fill="#64748b" font-family="monospace" font-size="10">KES 1.5M</text>
+  <text x="60" y="304" fill="#64748b" font-family="monospace" font-size="10">KES 0.0M</text>
+
+  <!-- X Axis Labels -->
+  <text x="140" y="325" fill="#64748b" font-family="monospace" font-size="10">YEAR 1 (15 Staff)</text>
+  <text x="320" y="325" fill="#64748b" font-family="monospace" font-size="10">YEAR 2 (35 Staff)</text>
+  <text x="500" y="325" fill="#64748b" font-family="monospace" font-size="10">YEAR 3 (65 Staff)</text>
+  <text x="640" y="325" fill="#64748b" font-family="monospace" font-size="10">YEAR 4 (100+ Staff)</text>
+
+  <!-- Escalating USD Curve (Red) -->
+  <path d="M 140 260 C 240 245, 340 210, 420 180 C 500 150, 600 110, 680 95" fill="none" stroke="url(#red-grad)" stroke-width="3" stroke-linecap="round" />
+  <circle cx="140" cy="260" r="4" fill="#ef4444" />
+  <circle cx="340" cy="220" r="4" fill="#ef4444" />
+  <circle cx="500" cy="150" r="4" fill="#ef4444" />
+  <circle cx="680" cy="95" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+
+  <!-- USD Callout Tag -->
+  <rect x="520" y="80" width="150" height="26" rx="4" fill="rgba(239,68,68,0.2)" stroke="#ef4444" stroke-width="1" />
+  <text x="530" y="97" fill="#fca5a5" font-family="monospace" font-size="10" font-weight="700">USD SaaS Burn (Per-Seat)</text>
+
+  <!-- Flat Sovereign Curve (Green) -->
+  <path d="M 140 255 L 680 255" fill="none" stroke="url(#green-grad)" stroke-width="3.5" stroke-linecap="round" />
+  <circle cx="140" cy="255" r="4" fill="#10b981" />
+  <circle cx="340" cy="255" r="4" fill="#10b981" />
+  <circle cx="500" cy="255" r="4" fill="#10b981" />
+  <circle cx="680" cy="255" r="5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
+
+  <!-- Sovereign Callout Tag -->
+  <rect x="490" y="270" width="180" height="26" rx="4" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="1" />
+  <text x="500" y="287" fill="#6ee7b7" font-family="monospace" font-size="10" font-weight="700">Julz Insight Sovereign KES</text>
+
+  <!-- Capital Saved Shading -->
+  <path d="M 140 260 C 240 245, 340 210, 420 180 C 500 150, 600 110, 680 95 L 680 255 L 140 255 Z" fill="rgba(16,185,129,0.06)" />
+
+  <!-- Footer Stat -->
+  <text x="50" y="405" fill="#94a3b8" font-family="sans-serif" font-size="13">
+    <tspan font-weight="700" fill="#ffffff">The Sovereign Retainer Advantage:</tspan> Adding 50 team members costs KES 0 in additional software seat fees.
+  </text>
+  <rect x="620" y="388" width="130" height="26" rx="4" fill="#542bff" />
+  <text x="635" y="405" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">60% CASH SAVED</text>
+</svg>

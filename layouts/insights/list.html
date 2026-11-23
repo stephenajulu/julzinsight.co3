@@ -1,0 +1,92 @@
+{{ define "main" }}
+<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <span> / </span>
+      <span style="color: var(--brand);">{{ .Title }}</span>
+    </nav>
+
+    <header style="max-width: 820px; margin-bottom: 3.5rem;">
+      <span class="label-mono">{{ or .Params.hero_eyebrow "THOUGHT LEADERSHIP & ESSAYS" }}</span>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
+      {{- if .Description -}}
+        <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65;">
+          {{ .Description }}
+        </p>
+      {{- end -}}
+    </header>
+
+    {{- if .Content -}}
+      <div style="margin-bottom: 3rem; font-size: 1.05rem; line-height: 1.8; color: var(--ink-secondary); max-width: 860px;">
+        {{ .Content }}
+      </div>
+    {{- end -}}
+
+    {{/* Pagination query */}}
+    {{ $pages := where .Pages "Section" "insights" }}
+    {{ $paginator := .Paginate $pages 6 }}
+
+    <div class="grid-3" style="align-items: stretch;">
+      {{- range $paginator.Pages -}}
+        <article class="card-elevated" style="display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 0;">
+          {{- if .Params.image -}}
+            <a href="{{ .Permalink }}" style="display: block; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #0f1115; border-bottom: 1px solid var(--border);">
+              <img src="{{ .Params.image | relURL }}" 
+                   alt="{{ .Title }}" 
+                   style="width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-medium);"
+                   loading="lazy" 
+                   decoding="async">
+            </a>
+          {{- end -}}
+          <div style="padding: 1.75rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="card-top" style="margin-bottom: 10px;">
+                <span class="label-mono" style="font-size: 0.7rem;">{{ or .Params.category "INSIGHT" }}</span>
+                {{- if .Params.badge -}}
+                  <span class="mono-tag">{{ .Params.badge }}</span>
+                {{- end -}}
+              </div>
+              <h3 style="font-size: 1.25rem; margin-bottom: 10px; line-height: 1.35;">
+                <a href="{{ .Permalink }}" style="color: var(--ink);">{{ .Title }}</a>
+              </h3>
+              <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
+                {{ .Description }}
+              </p>
+            </div>
+            
+            <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-family: var(--font-mono); color: var(--ink-dim);">
+              <span>{{ .ReadingTime }} min read · {{ .Date.Format "Jan 2, 2006" }}</span>
+              <a href="{{ .Permalink }}" class="nav-link" style="font-size: 0.85rem; color: var(--brand); font-weight: 600; padding: 0;">
+                Read Article &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+      {{- end -}}
+    </div>
+
+    <!-- Pagination Controls -->
+    {{- if gt $paginator.TotalPages 1 -}}
+      <nav aria-label="Pagination Navigation" style="margin-top: 3.5rem; display: flex; justify-content: center; align-items: center; gap: 0.75rem;">
+        {{- if $paginator.HasPrev -}}
+          <a href="{{ $paginator.Prev.URL }}" class="btn btn-outline" style="padding: 0.6rem 1.25rem; font-size: 0.85rem;">
+            &larr; Previous Page
+          </a>
+        {{- end -}}
+
+        <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-secondary); padding: 0 0.5rem;">
+          Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}
+        </span>
+
+        {{- if $paginator.HasNext -}}
+          <a href="{{ $paginator.Next.URL }}" class="btn btn-outline" style="padding: 0.6rem 1.25rem; font-size: 0.85rem;">
+            Next Page &rarr;
+          </a>
+        {{- end -}}
+      </nav>
+    {{- end -}}
+  </div>
+</section>
+{{ end }}

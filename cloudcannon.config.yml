@@ -49,8 +49,13 @@ data_config:
     path: "data/stack.yaml"
   faqs:
     path: "data/faqs.yaml"
+  roadmap:
+    path: "data/roadmap.yaml"
 
 _inputs:
+  image:
+    type: image
+    comment: "Featured article banner or preview image."
   title:
     type: text
     comment: "The main page or entry headline."

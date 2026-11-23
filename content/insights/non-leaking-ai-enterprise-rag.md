@@ -6,6 +6,7 @@ author: "Stephen Ajulu"
 hero_eyebrow: "ARTIFICIAL INTELLIGENCE"
 category: "SECURITY & AI"
 badge: "RESEARCH"
+image: "/images/insights/non-leaking-enterprise-rag.svg"
 ---
 
 Every chief executive and operations director recognizes the transformative potential of Artificial Intelligence. Teams want instant answers to complex queries: *"What was our gross margin on agricultural packaging in Q3 2025?"* or *"Summarize clause 14 of our standard distributor agreement."*

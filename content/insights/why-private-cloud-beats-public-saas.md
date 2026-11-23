@@ -6,6 +6,7 @@ author: "Stephen Ajulu"
 hero_eyebrow: "SYSTEMS ARCHITECTURE"
 category: "INFRASTRUCTURE"
 badge: "TECHNICAL"
+image: "/images/insights/private-cloud-continuity.svg"
 ---
 
 When Silicon Valley tech giants design software architectures, they assume an environment of 99.999% gigabit fiber availability, low-latency regional data centers, and stable currency regimes.
