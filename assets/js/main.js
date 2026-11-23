@@ -184,7 +184,31 @@
     });
   });
 
-  // 7. Native Booking Modal Controller
+  // 7. Generic Platform Tour Tabs
+  const tabButtons = document.querySelectorAll('[data-tab-target]');
+  const tabPanels = document.querySelectorAll('[data-tab-panel]');
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab-target');
+      tabButtons.forEach((b) => {
+        b.classList.remove('is-active', 'btn-primary');
+        b.classList.add('btn-outline');
+      });
+      btn.classList.add('is-active', 'btn-primary');
+      btn.classList.remove('btn-outline');
+
+      tabPanels.forEach((panel) => {
+        if (panel.getAttribute('data-tab-panel') === target) {
+          panel.style.display = 'block';
+        } else {
+          panel.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // 8. Native Booking Modal Controller
   const modal = document.getElementById('booking-modal');
   const openButtons = document.querySelectorAll('[data-open-booking]');
   const closeButtons = document.querySelectorAll('[data-close-booking]');

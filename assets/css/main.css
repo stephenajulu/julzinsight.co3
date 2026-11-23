@@ -1087,6 +1087,178 @@ dialog.booking-modal::backdrop {
   box-shadow: 0 0 0 2px var(--brand-dim);
 }
 
+/* ==========================================================================
+   Trust & Conversion Components (Roadmap, Before/After, Founder Memo)
+   ========================================================================== */
+
+/* 4-Step Zero-Downtime Roadmap */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  position: relative;
+}
+
+.roadmap-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 1.75rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 16px rgba(17, 19, 23, 0.03);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.roadmap-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-border);
+}
+
+.roadmap-step-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--brand);
+  background: var(--brand-subtle);
+  border: 1px solid var(--brand-border);
+  padding: 3px 8px;
+  display: inline-block;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-xs);
+}
+
+/* Why Businesses Choose Us Trust Grid */
+.trust-anchor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.trust-anchor-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  border-radius: var(--radius-xs);
+}
+
+.trust-anchor-item h4 {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.trust-anchor-item p {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Before and After Contrast Cards */
+.before-after-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+}
+
+@media (max-width: 768px) {
+  .before-after-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.before-card {
+  background: #fff8f8;
+  border: 1px solid #fed7d7;
+  padding: 1.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.after-card {
+  background: #f6fdf9;
+  border: 1px solid #bbf7d0;
+  padding: 1.75rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Founder Memo Block */
+.founder-memo-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  padding: clamp(2rem, 5vw, 3.5rem);
+  box-shadow: 0 10px 30px rgba(17, 19, 23, 0.04);
+}
+
+.founder-profile-lockup {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.founder-avatar-initials {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Mobile Sticky Conversion Action Bar */
+.mobile-sticky-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-sticky-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(17, 19, 23, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0.75rem 1rem;
+    z-index: 999;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .mobile-sticky-info {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .mobile-sticky-info span {
+    display: block;
+    color: #a3bffa;
+    font-size: 0.65rem;
+  }
+}
+
 /* View Transitions */
 @view-transition {
   navigation: auto;
