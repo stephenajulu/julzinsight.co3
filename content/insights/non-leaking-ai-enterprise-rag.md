@@ -20,7 +20,7 @@ Under the Kenya Data Protection Act 2019 and international privacy standards, tr
 At Julz Insight, we implement **Private Retrieval-Augmented Generation (RAG)** hosted entirely within your single-tenant infrastructure. 
 
 Here is how our private AI perimeter operates:
-1. **Document Ingestion & OCR:** Incoming contracts, invoices, SOPs, and board minutes are ingested and indexed via self-hosted Paperless-NGX and private vector databases (Qdrant/Meilisearch).
+1. **Document Ingestion & OCR:** Incoming contracts, invoices, SOPs, and board minutes are ingested and indexed via sovereign document processing engines and isolated private vector databases.
 2. **Local Embedding Models:** High-dimensional vector embeddings are generated locally on your sovereign node—no text ever leaves your private network.
 3. **Dedicated Local Inference:** Queries are processed by open-weights enterprise models (such as Llama 3 or Mistral) running either on dedicated sovereign cloud GPUs or directly on local neural accelerators within the InsightBox Enterprise appliance.
 4. **Zero External API Leaks:** Not a single byte of your company's intellectual property, financial figures, or customer correspondence is ever transmitted to public commercial AI vendors or used to train external models.

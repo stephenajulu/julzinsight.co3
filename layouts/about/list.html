@@ -1,0 +1,111 @@
+{{ define "main" }}
+<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+  <div class="container" style="max-width: 960px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <span> / </span>
+      <span style="color: var(--brand);">About</span>
+    </nav>
+
+    <header style="margin-bottom: 3.5rem;">
+      <span class="label-mono">THE SOVEREIGN OPERATING LAYER</span>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">About Julz Insight</h1>
+      <p style="font-size: 1.25rem; color: var(--ink-secondary); line-height: 1.65; max-width: 820px; text-wrap: balance;">
+        We engineer single-tenant business infrastructure, workflow automation, and sovereign cloud architectures that decouple African balance sheets from foreign SaaS monopolies.
+      </p>
+    </header>
+
+    <!-- Stephen Ajulu Executive Memo -->
+    <div style="margin-bottom: 4rem;">
+      {{ partial "home/founder.html" . }}
+    </div>
+
+    <!-- Core Values & Manifesto Grid -->
+    <div style="margin-bottom: 4rem;">
+      <span class="label-mono">THE DIGITAL SOVEREIGNTY MANIFESTO</span>
+      <h2 style="margin-top: 8px; margin-bottom: 2rem;">Our Engineering Principles</h2>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div class="card-elevated">
+          <div class="card-top">
+            <span class="label-mono">PRINCIPLE 01</span>
+            <span class="mono-tag">SOVEREIGNTY</span>
+          </div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Digital Data Sovereignty</h3>
+          <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
+            Your company's financial records, customer data, and operational knowledge belong on dedicated infrastructure you control—never trapped inside shared multi-tenant foreign cloud silos.
+          </p>
+        </div>
+
+        <div class="card-elevated">
+          <div class="card-top">
+            <span class="label-mono">PRINCIPLE 02</span>
+            <span class="mono-tag">ECONOMICS</span>
+          </div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Predictable Economics</h3>
+          <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
+            Growth should never be penalized. Hiring 20 new team members should cost KES 0 in additional software seat fees. We bill on flat, transparent local currency retainers.
+          </p>
+        </div>
+
+        <div class="card-elevated">
+          <div class="card-top">
+            <span class="label-mono">PRINCIPLE 03</span>
+            <span class="mono-tag">SIMPLICITY</span>
+          </div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Architectural Simplicity</h3>
+          <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
+            One unified login, one integrated database layer, and zero fragmented messaging or spreadsheet chaos. Single pane of glass visibility across all departments.
+          </p>
+        </div>
+
+        <div class="card-elevated">
+          <div class="card-top">
+            <span class="label-mono">PRINCIPLE 04</span>
+            <span class="mono-tag">RESILIENCE</span>
+          </div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Engineered Resilience</h3>
+          <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
+            Automated offsite encrypted backups, proactive 24/7 uptime monitoring, and offline continuity through regional fiber cuts. Backed by our 99% managed uptime SLA.
+          </p>
+        </div>
+
+        <div class="card-elevated">
+          <div class="card-top">
+            <span class="label-mono">PRINCIPLE 05</span>
+            <span class="mono-tag">ACCOUNTABILITY</span>
+          </div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Outcome Over Hype</h3>
+          <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
+            Every system we deploy must measurably save billable time, reduce direct software costs, or eliminate operational risk within 120 days.
+          </p>
+        </div>
+
+        <div class="card-elevated" style="border-top: 2px solid var(--brand);">
+          <div class="card-top">
+            <span class="label-mono">PARENT GROUP</span>
+            <span class="mono-tag" style="background: var(--brand-subtle); color: var(--brand);">JULZ R&D</span>
+          </div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">A Division of JULZ</h3>
+          <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
+            Julz Insight is the enterprise systems division of JULZ (*"Illuminating Possibilities"*), an independent research, design, and engineering laboratory creating impactful systems.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direct Strategy Booking CTA -->
+    <div style="background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 3rem; text-align: center;">
+      <span class="label-mono" style="color: var(--brand);">DIRECT LEADERSHIP INQUIRY</span>
+      <h2 style="margin: 8px 0 12px 0;">Partner Directly with Stephen Ajulu</h2>
+      <p style="color: var(--ink-secondary); font-size: 1.05rem; max-width: 650px; margin: 0 auto 2rem auto;">
+        Discuss your organization's infrastructure requirements, audit vendor software contracts, and explore sovereign single-tenant deployments.
+      </p>
+      <button type="button" class="btn btn-primary" data-open-booking style="padding: 0.95rem 2rem;">
+        Schedule 20-Min Strategy Call
+      </button>
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,166 @@
+{{ define "main" }}
+<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <span> / </span>
+      <span style="color: var(--brand);">Software Tax Assessment</span>
+    </nav>
+
+    <header style="max-width: 860px; margin-bottom: 3.5rem;">
+      <span class="label-mono">FINANCIAL FORENSIC MODEL</span>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">The Foreign Software Tax Calculator</h1>
+      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65; text-wrap: balance;">
+        Quantify how much capital your company bleeds every year to foreign USD per-seat subscriptions, currency depreciation, and unmanaged tool sprawl.
+      </p>
+    </header>
+
+    <!-- Interactive Calculator Card -->
+    <div style="max-width: 920px; margin: 0 auto; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 12px 36px rgba(17,19,23,0.06); border-radius: var(--radius-sm); padding: clamp(2rem, 5vw, 3.5rem); margin-bottom: 4rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span class="label-mono" style="color: var(--brand);">CALCULATION ENGINE</span>
+          <h2 style="font-size: 1.4rem; margin-top: 4px;">SaaS Spend vs. Sovereign Retainer</h2>
+        </div>
+        <button type="button" id="calc-currency-toggle" class="btn btn-outline" style="font-size: 0.8rem; padding: 6px 14px;">
+          Switch to USD ($)
+        </button>
+      </div>
+
+      <!-- Controls Grid -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+        <!-- Slider 1: Team Size -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px;">
+            <label for="calc-users" style="font-size: 0.95rem; font-weight: 600; color: var(--ink);">
+              Active Team Members:
+            </label>
+            <span id="calc-users-val" style="font-family: var(--font-mono); font-size: 1.2rem; font-weight: 700; color: var(--brand);">25 Users</span>
+          </div>
+          <input type="range" id="calc-users" min="5" max="200" value="25" step="1" style="width: 100%; accent-color: var(--brand); cursor: pointer;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--ink-dim); font-family: var(--font-mono); margin-top: 6px;">
+            <span>5 USERS</span>
+            <span>50 USERS</span>
+            <span>100 USERS</span>
+            <span>200+ USERS</span>
+          </div>
+        </div>
+
+        <!-- Slider 2: Average Monthly SaaS Spend per User -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px;">
+            <label for="calc-spend-per-user" style="font-size: 0.95rem; font-weight: 600; color: var(--ink);">
+              Monthly SaaS / User:
+            </label>
+            <span id="calc-spend-val" style="font-family: var(--font-mono); font-size: 1.2rem; font-weight: 700; color: var(--ink);">KES 6,500 ($50)</span>
+          </div>
+          <input type="range" id="calc-spend-per-user" min="3000" max="15000" value="6500" step="500" style="width: 100%; accent-color: var(--brand); cursor: pointer;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--ink-dim); font-family: var(--font-mono); margin-top: 6px;">
+            <span>KES 3K (Basic)</span>
+            <span>KES 6.5K (Standard)</span>
+            <span>KES 15K (Heavy)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Display Grid -->
+      <div style="background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-xs); padding: 2rem; margin-bottom: 2.5rem;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: #dc2626; display: block; margin-bottom: 4px;">CURRENT ESTIMATED ANNUAL SAAS BURN</span>
+            <div id="res-saas-spend" style="font-family: var(--font-mono); font-size: 2rem; font-weight: 700; color: #dc2626;">KES 1,950,000</div>
+            <span style="font-size: 0.75rem; color: var(--ink-muted);">Includes compounding per-seat fees & foreign exchange risk</span>
+          </div>
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-dim); display: block; margin-bottom: 4px;">JULZ INSIGHT SOVEREIGN MANAGED RETAINER</span>
+            <div id="res-julz-spend" style="font-family: var(--font-mono); font-size: 2rem; font-weight: 700; color: var(--ink);">KES 576,000</div>
+            <span style="font-size: 0.75rem; color: #059669; font-weight: 600;">Fixed flat KES billing · Zero per-seat charges</span>
+          </div>
+        </div>
+
+        <div style="border-top: 1px solid var(--border); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--brand); font-weight: 700;">NET ANNUAL CAPITAL SAVED & RETAINED</span>
+            <div id="res-net-savings" style="font-family: var(--font-mono); font-size: 2.4rem; font-weight: 800; color: #059669; line-height: 1.1; margin: 4px 0;">KES 1,374,000</div>
+            <span style="font-size: 0.85rem; color: var(--ink-secondary);">Projected 3-Year Reinvestable Capital: <strong id="res-3yr-savings" style="color: var(--ink);">KES 4,122,000</strong></span>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-booking style="padding: 0.95rem 1.75rem;">
+            Validate with 5-Day Audit
+          </button>
+        </div>
+      </div>
+
+      <!-- Scoping Advisory Note -->
+      <div style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5; border-top: 1px solid var(--border); padding-top: 1.25rem;">
+        * <strong>Assumptions & Modeling Methodology:</strong> Calculations assume an average of $50 / KES 6,500 per seat/month across office suites, shared storage, CRM/ERP seats, chat tools, and integration tools. Julz Insight retainers reflect our standard single-tenant managed tiers (Core KES 22K/mo, Growth KES 48K/mo, Enterprise KES 85K/mo). Book a 20-minute strategy call for an audited spend forensic tailored to your firm.
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const usersSlider = document.getElementById('calc-users');
+  const spendSlider = document.getElementById('calc-spend-per-user');
+  const usersVal = document.getElementById('calc-users-val');
+  const spendVal = document.getElementById('calc-spend-val');
+  const currencyToggle = document.getElementById('calc-currency-toggle');
+
+  const resSaas = document.getElementById('res-saas-spend');
+  const resJulz = document.getElementById('res-julz-spend');
+  const resNet = document.getElementById('res-net-savings');
+  const res3Yr = document.getElementById('res-3yr-savings');
+
+  let currency = 'KES';
+  const USD_RATE = 130.0;
+
+  function fmt(kes) {
+    if (currency === 'USD') {
+      return '$' + Math.round(kes / USD_RATE).toLocaleString();
+    }
+    return 'KES ' + Math.round(kes).toLocaleString();
+  }
+
+  function recalculate() {
+    if (!usersSlider || !spendSlider) return;
+    const users = parseInt(usersSlider.value, 10);
+    const spendPerUser = parseInt(spendSlider.value, 10);
+
+    usersVal.textContent = users + ' Users';
+    spendVal.textContent = fmt(spendPerUser) + (currency === 'USD' ? '/mo' : ' ($' + Math.round(spendPerUser / USD_RATE) + ')');
+
+    const annualSaaS = users * spendPerUser * 12;
+
+    // Julz Insight Tier Tiers
+    let annualJulz = 264000; // Core (1-15 users)
+    if (users > 15 && users <= 50) {
+      annualJulz = 576000; // Growth (16-50 users)
+    } else if (users > 50) {
+      annualJulz = 1020000; // Enterprise (51+ users)
+    }
+
+    const netSavings = Math.max(annualSaaS - annualJulz, 150000);
+    const threeYearSavings = netSavings * 3;
+
+    resSaas.textContent = fmt(annualSaaS);
+    resJulz.textContent = fmt(annualJulz);
+    resNet.textContent = fmt(netSavings);
+    res3Yr.textContent = fmt(threeYearSavings);
+  }
+
+  if (usersSlider) usersSlider.addEventListener('input', recalculate);
+  if (spendSlider) spendSlider.addEventListener('input', recalculate);
+
+  if (currencyToggle) {
+    currencyToggle.addEventListener('click', function() {
+      currency = currency === 'KES' ? 'USD' : 'KES';
+      currencyToggle.textContent = 'Switch to ' + (currency === 'KES' ? 'USD ($)' : 'KES');
+      recalculate();
+    });
+  }
+
+  recalculate();
+})();
+</script>
+{{ end }}

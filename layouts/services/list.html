@@ -1,0 +1,128 @@
+{{ define "main" }}
+<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+  <div class="container" style="max-width: 1080px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <span> / </span>
+      <span style="color: var(--brand);">Services</span>
+    </nav>
+
+    <header style="max-width: 860px; margin-bottom: 3.5rem;">
+      <span class="label-mono">{{ or .Params.hero_eyebrow "SOVEREIGN OPERATING CAPABILITIES" }}</span>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
+      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65;">
+        {{ .Description }}
+      </p>
+    </header>
+
+    <!-- Strategic Architecture Context -->
+    <div style="background: #ffffff; border: 1px solid var(--border); padding: 2.25rem; margin-bottom: 3.5rem; box-shadow: 0 4px 20px rgba(17,19,23,0.03);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+        <div>
+          <span class="label-mono" style="color: var(--brand);">THE POSITIONING</span>
+          <h3 style="margin-top: 6px; margin-bottom: 8px; font-size: 1.25rem;">Beyond Generic Resellers & MSPs</h3>
+          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.65; margin: 0;">
+            Julz Insight does not resell per-user licenses or offer generic desktop troubleshooting. We engineer, deploy, and manage dedicated, single-tenant enterprise operating infrastructure designed to eliminate foreign software taxes and give leadership total data ownership.
+          </p>
+        </div>
+        <div>
+          <span class="label-mono" style="color: var(--brand);">THE ECONOMICS</span>
+          <h3 style="margin-top: 6px; margin-bottom: 8px; font-size: 1.25rem;">Predictable Flat-Rate KES Billing</h3>
+          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.65; margin: 0;">
+            All engagements are billed in fixed Kenyan Shillings with zero per-seat fees. Growing your headcount from 20 to 100 staff costs KES 0 extra in software licensing.
+          </p>
+        </div>
+        <div>
+          <span class="label-mono" style="color: var(--brand);">THE GUARANTEE</span>
+          <h3 style="margin-top: 6px; margin-bottom: 8px; font-size: 1.25rem;">99% Uptime & Savings Assurance</h3>
+          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.65; margin: 0;">
+            Every deployment operates under a strict 99% uptime SLA backed by 24/7 proactive synthetic health monitoring, daily off-site encrypted backups, and our minimum KES 100,000 annualized savings guarantee.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Three Core Service Pillars -->
+    <div style="display: flex; flex-direction: column; gap: 2.5rem; margin-bottom: 4.5rem;">
+      {{- range .Pages -}}
+        <article class="card-elevated" style="padding: 2.5rem; border: 1px solid var(--border); background: #ffffff; box-shadow: 0 6px 24px rgba(17,19,23,0.04); display: grid; grid-template-columns: 1fr 320px; gap: 2.5rem; align-items: start;">
+          <div>
+            <div class="card-top" style="margin-bottom: 0.75rem;">
+              <span class="label-mono" style="color: var(--brand); font-size: 0.72rem;">{{ or .Params.hero_eyebrow .Params.category }}</span>
+              {{- if .Params.badge -}}
+                <span class="mono-tag" style="background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.7rem; padding: 2px 8px;">{{ .Params.badge }}</span>
+              {{- end -}}
+            </div>
+            <h2 style="font-size: 1.6rem; margin-bottom: 10px;">
+              <a href="{{ .Permalink }}" style="color: var(--ink); text-decoration: none;">{{ .Title }}</a>
+            </h2>
+            <p style="font-size: 1.05rem; color: var(--ink-secondary); line-height: 1.7; margin-bottom: 1.5rem;">
+              {{ .Description }}
+            </p>
+
+            <a href="{{ .Permalink }}" class="btn btn-outline" style="font-size: 0.85rem; padding: 0.65rem 1.25rem; font-weight: 600;">
+              Explore Architecture & Full Scope &rarr;
+            </a>
+          </div>
+
+          <!-- Economics & Specifications Box -->
+          <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.75rem;">
+            {{- if .Params.price_setup -}}
+              <div style="margin-bottom: 1rem;">
+                <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block; text-transform: uppercase;">ONE-TIME IMPLEMENTATION</span>
+                <strong style="font-family: var(--font-mono); font-size: 1.25rem; color: var(--ink);">{{ .Params.price_setup }}</strong>
+              </div>
+            {{- end -}}
+
+            {{- if .Params.price_monthly -}}
+              <div style="margin-bottom: 1rem; border-top: 1px solid var(--border); padding-top: 0.85rem;">
+                <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block; text-transform: uppercase;">MONTHLY MANAGED RETAINER</span>
+                <strong style="font-family: var(--font-mono); font-size: 1.25rem; color: var(--brand);">{{ .Params.price_monthly }}</strong>
+              </div>
+            {{- end -}}
+
+            {{- if .Params.duration -}}
+              <div style="border-top: 1px solid var(--border); padding-top: 0.85rem; margin-bottom: 1.25rem;">
+                <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block; text-transform: uppercase;">DEPLOYMENT TIMELINE</span>
+                <span style="font-family: var(--font-mono); font-size: 0.88rem; color: var(--ink-secondary); font-weight: 600;">{{ .Params.duration }}</span>
+              </div>
+            {{- end -}}
+
+            <button type="button" class="btn btn-primary" style="width: 100%; font-size: 0.85rem; padding: 0.75rem;" data-open-booking>
+              Scope Deployment
+            </button>
+          </div>
+        </article>
+      {{- end -}}
+    </div>
+
+    <!-- Consultation CTA -->
+    <div style="padding: 2.75rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(17,19,23,0.05); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
+      <div>
+        <span class="label-mono" style="color: var(--brand);">EXECUTIVE ARCHITECTURE CONSULTATION</span>
+        <h3 style="margin-top: 8px; margin-bottom: 8px;">Schedule a 20-Minute Strategy Session with Stephen</h3>
+        <p style="font-size: 0.95rem; color: var(--ink-muted); margin: 0; line-height: 1.6; max-width: 640px;">
+          Review your firm's active software subscriptions, determine whether a Sovereign Cloud Node or on-premises InsightBox appliance fits your operational model, and receive an exact fixed KES migration quote.
+        </p>
+      </div>
+      <div style="flex-shrink: 0;">
+        <button type="button" class="btn btn-primary" data-open-booking style="white-space: nowrap; padding: 0.95rem 1.75rem;">
+          Book Strategy Call with Stephen
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@media (max-width: 900px) {
+  article[style*="grid-template-columns: 1fr 320px"] {
+    grid-template-columns: 1fr !important;
+  }
+  div[style*="grid-template-columns: 1fr auto"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+{{ end }}

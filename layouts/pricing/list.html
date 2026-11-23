@@ -1,0 +1,123 @@
+{{ define "main" }}
+<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <span> / </span>
+      <span style="color: var(--brand);">Pricing</span>
+    </nav>
+
+    <header style="max-width: 860px; margin-bottom: 3.5rem;">
+      <span class="label-mono">PREDICTABLE MANAGED ECONOMICS</span>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">Transparent Investment Framework</h1>
+      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65; text-wrap: balance;">
+        Zero USD per-seat licensing penalties. Flat monthly retainers billed in Kenya Shillings. Predictable balance sheets for African enterprises.
+      </p>
+    </header>
+
+    <!-- 3-Tier Pricing Snapshot -->
+    {{ partial "home/pricing-matrix.html" . }}
+
+    <!-- Detailed Line-by-Line Feature Comparison Table -->
+    <div style="margin-top: 5rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(17,19,23,0.04); border-radius: var(--radius-sm); overflow: hidden;">
+      <div style="padding: 2rem 2.5rem; border-bottom: 1px solid var(--border); background: var(--surface-alt);">
+        <span class="label-mono" style="color: var(--brand);">CAPABILITY BREAKDOWN</span>
+        <h2 style="font-size: 1.5rem; margin-top: 4px;">Comprehensive Capability Comparison</h2>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border); background: #fafafa;">
+              <th style="padding: 1.25rem 2rem; width: 40%; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-dim);">CAPABILITY / ARCHITECTURE</th>
+              <th style="padding: 1.25rem 1.5rem; width: 20%; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink);">CORE WORKPLACE</th>
+              <th style="padding: 1.25rem 1.5rem; width: 20%; font-family: var(--font-mono); font-size: 0.8rem; color: var(--brand);">GROWTH OPERATIONS</th>
+              <th style="padding: 1.25rem 1.5rem; width: 20%; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink);">ENTERPRISE AI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 1rem 2rem;"><strong>Recommended Team Size</strong></td>
+              <td style="padding: 1rem 1.5rem; color: var(--ink-secondary);">1–20 Users</td>
+              <td style="padding: 1rem 1.5rem; color: var(--brand); font-weight: 600;">10–100 Users</td>
+              <td style="padding: 1rem 1.5rem; color: var(--ink-secondary);">50–300+ Users</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border); background: #fafafa;">
+              <td style="padding: 1rem 2rem;"><strong>Single Sign-On (SSO) with MFA</strong></td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Included</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Included</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Included</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 1rem 2rem;"><strong>Private Cloud Files & Collaboration</strong></td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Unlimited Storage</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Unlimited Storage</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Unlimited Storage</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border); background: #fafafa;">
+              <td style="padding: 1rem 2rem;"><strong>Business Email Domain Integration</strong></td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Seamless Link</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Seamless Link</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Seamless Link</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 1rem 2rem;"><strong>Document OCR & Scanned Search</strong></td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Included</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Included</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Included</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border); background: #fafafa;">
+              <td style="padding: 1rem 2rem;"><strong>Enterprise ERP (Finance, Invoices, HR, Stock)</strong></td>
+              <td style="padding: 1rem 1.5rem; color: var(--ink-dim);">—</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Full Multi-Branch ERP</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Custom ERP Workflows</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 1rem 2rem;"><strong>Internal War Rooms & Team Chat</strong></td>
+              <td style="padding: 1rem 1.5rem; color: var(--ink-dim);">—</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Included</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Included</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border); background: #fafafa;">
+              <td style="padding: 1rem 2rem;"><strong>Customer Support Omnichannel Desk</strong></td>
+              <td style="padding: 1rem 1.5rem; color: var(--ink-dim);">—</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Included</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Included</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 1rem 2rem;"><strong>Workflow Automation Engine</strong></td>
+              <td style="padding: 1rem 1.5rem; color: var(--ink-dim);">—</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Up to 8 Workflows</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Unlimited Workflows</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border); background: #fafafa;">
+              <td style="padding: 1rem 2rem;"><strong>Private Sovereign AI (RAG)</strong></td>
+              <td style="padding: 1rem 1.5rem; color: var(--ink-dim);">—</td>
+              <td style="padding: 1rem 1.5rem; color: var(--ink-dim);">—</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Air-Gapped Private LLM</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 1rem 2rem;"><strong>InsightBox™ On-Premises Mini-PC</strong></td>
+              <td style="padding: 1rem 1.5rem; color: var(--ink-dim);">Optional Add-On</td>
+              <td style="padding: 1rem 1.5rem; color: var(--ink-dim);">Optional Add-On</td>
+              <td style="padding: 1rem 1.5rem; color: #059669;">✓ Included or Dedicated</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border); background: #fafafa;">
+              <td style="padding: 1rem 2rem;"><strong>Uptime SLA Commitment</strong></td>
+              <td style="padding: 1rem 1.5rem; font-family: var(--font-mono); font-size: 0.85rem;">99% Uptime</td>
+              <td style="padding: 1rem 1.5rem; font-family: var(--font-mono); font-size: 0.85rem; color: var(--brand); font-weight: 600;">99% Priority Uptime</td>
+              <td style="padding: 1rem 1.5rem; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;">99% Contractual SLA</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- The 5-Day Audit Memo Offer -->
+    <div style="margin-top: 5rem;">
+      {{ partial "home/audit-memo.html" . }}
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,121 @@
+{{ define "main" }}
+<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <span> / </span>
+      <span style="color: var(--brand);">Architecture</span>
+    </nav>
+
+    <header style="max-width: 860px; margin-bottom: 3.5rem;">
+      <span class="label-mono">ENGINEERED FOR SOVEREIGNTY & RESILIENCE</span>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">Sovereign Systems Architecture</h1>
+      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65; text-wrap: balance;">
+        How Julz Insight designs, secures, and maintains dedicated enterprise operating environments that decouple African balance sheets from foreign SaaS monopolies.
+      </p>
+    </header>
+
+    <!-- Visual Architecture Topology Diagram -->
+    <div style="background: #ffffff; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(17,19,23,0.05); border-radius: var(--radius-sm); padding: clamp(1.5rem, 4vw, 3rem); margin-bottom: 4rem;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span class="label-mono" style="color: var(--brand);">SYSTEM TOPOLOGY BLUEPRINT</span>
+          <h2 style="font-size: 1.5rem; margin-top: 4px;">Single-Tenant Sovereign Architecture</h2>
+        </div>
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; background: var(--surface-alt); padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border);">
+          STATUS: 99% MANAGED SLA
+        </span>
+      </div>
+
+      <!-- Topology Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+        <!-- Layer 1: Access -->
+        <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-xs);">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span class="label-mono" style="font-size: 0.7rem;">LAYER 01</span>
+            <span class="mono-tag">SECURITY</span>
+          </div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Identity & Access Governance</h3>
+          <p style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 12px;">
+            Centralized biometric Single Sign-On (SSO), Multi-Factor Authentication (MFA), and role-based access control (RBAC). One click revokes all access upon employee departure.
+          </p>
+          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim);">
+            ✓ Zero-Trust · Single Pane of Glass
+          </div>
+        </div>
+
+        <!-- Layer 2: Core Pillars -->
+        <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-xs); border-top: 2px solid var(--brand);">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span class="label-mono" style="font-size: 0.7rem;">LAYER 02</span>
+            <span class="mono-tag" style="background: var(--brand); color: #fff;">OPERATIONS</span>
+          </div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Managed Business Pillars</h3>
+          <p style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 12px;">
+            Encrypted file collaboration, multi-branch ERP, finance, internal war rooms, customer desk, living SOPs, and OCR indexing. Linked to your existing business email domain.
+          </p>
+          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--brand);">
+            ✓ 7 Core Pillars · Zero Per-Seat Fees
+          </div>
+        </div>
+
+        <!-- Layer 3: Automation & AI -->
+        <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-xs);">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span class="label-mono" style="font-size: 0.7rem;">LAYER 03</span>
+            <span class="mono-tag">INTELLIGENCE</span>
+          </div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Workflow Engine & Private AI</h3>
+          <p style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 12px;">
+            Deterministic approval workflows via mobile messaging and email. Sovereign natural-language AI queries across historical contracts with zero data egress to public LLMs.
+          </p>
+          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #059669;">
+            ✓ Air-Gapped AI · Kenya DPA Safe
+          </div>
+        </div>
+      </div>
+
+      <!-- Deployment Topologies (Cloud Node vs On-Premises Appliance) -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; border-top: 1px solid var(--border); padding-top: 2rem;">
+        <div>
+          <span class="label-mono" style="color: var(--brand);">DEPLOYMENT MODE A</span>
+          <h3 style="font-size: 1.25rem; margin: 4px 0 8px 0;">Dedicated Sovereign Cloud Node</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6;">
+            Hosted on single-tenant virtualized nodes located in tier-3 African data centers. Isolated kernel, dedicated static IP, and unmetered gigabit bandwidth for distributed teams.
+          </p>
+        </div>
+        <div>
+          <span class="label-mono" style="color: #059669;">DEPLOYMENT MODE B</span>
+          <h3 style="font-size: 1.25rem; margin: 4px 0 8px 0;">On-Premises InsightBox™ Appliance</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6;">
+            Ultra-compact mini-PC appliance installed directly in your office. Operates seamlessly on local LAN during nationwide fiber cable cuts, syncing nightly to secondary offsite vaults.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The 4-Step Zero-Downtime Deployment Roadmap -->
+    {{ partial "home/roadmap.html" . }}
+
+    <!-- Interactive Tabs Showcase -->
+    <div style="margin-top: 4rem;">
+      {{ partial "home/interactive-tabs.html" . }}
+    </div>
+
+    <!-- Direct Strategic CTA -->
+    <div style="background: var(--dark-void); color: #ffffff; padding: 3rem; border-radius: var(--radius-sm); margin-top: 4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+      <div style="max-width: 600px;">
+        <span class="label-mono" style="color: var(--brand-light);">READY FOR SOVEREIGN INFRASTRUCTURE?</span>
+        <h2 style="color: #ffffff; font-size: 1.75rem; margin: 8px 0 12px 0;">Request a Custom Architecture Blueprint.</h2>
+        <p style="color: var(--dark-text-muted); font-size: 0.95rem; line-height: 1.6;">
+          Stephen Ajulu will review your active software dependencies, map your data topology, and deliver a fixed-price sovereign roadmap.
+        </p>
+      </div>
+      <button type="button" class="btn btn-primary" data-open-booking style="padding: 0.95rem 2rem; font-size: 1rem; background: #ffffff; color: #111317; border-color: #ffffff;">
+        Schedule Architecture Review
+      </button>
+    </div>
+  </div>
+</section>
+{{ end }}

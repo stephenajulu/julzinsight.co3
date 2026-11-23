@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
-  <div class="container" style="max-width: 1040px;">
+  <div class="container" style="max-width: 1080px;">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
       <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
@@ -8,118 +8,151 @@
       <span style="color: var(--brand);">InsightBox™ Appliance</span>
     </nav>
 
+    <!-- Header -->
     <header style="margin-bottom: 3.5rem;">
-      <span class="label-mono">TURNKEY PRIVATE BUSINESS CLOUD</span>
-      <h1 style="margin-top: 10px; margin-bottom: 1.25rem;">InsightBox™ Appliance</h1>
-      <p style="font-size: 1.25rem; color: var(--ink-secondary); line-height: 1.65; max-width: 820px;">
-        Bringing enterprise infrastructure on-premises without the enterprise complexity. A dedicated, silent, high-performance business cloud mini-PC engineered, deployed, secured, and 24/7 supported by Julz Insight.
+      <span class="label-mono">MANAGED ON-PREMISES BUSINESS CLOUD</span>
+      <h1 style="margin-top: 10px; margin-bottom: 1.25rem;">InsightBox™ Hardware Appliance</h1>
+      <p style="font-size: 1.25rem; color: var(--ink-secondary); line-height: 1.65; max-width: 860px; text-wrap: balance;">
+        Enterprise-grade computing power in an ultra-compact, silent mini-PC. Built on Minisforum AI X1-class architecture with custom CNC-machined titanium aluminum chassis and laser-engraved insignia—deployed, secured, and supported 24/7 by Julz Insight.
       </p>
     </header>
 
-    <!-- Interactive Hardware Tear-Down & Spec Viewer -->
-    <div class="appliance-showcase" style="margin-bottom: 4rem;">
+    <!-- Hero Appliance Showcase Grid (55% Visual, 45% Text) -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 5rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 12px 36px rgba(17,19,23,0.05); border-radius: var(--radius-sm); padding: clamp(2rem, 4vw, 3.5rem);">
       <div>
-        <span class="label-mono">HARDWARE & DEPLOYMENT SPECS</span>
-        <h2 style="margin-top: 8px;">Built for Sovereignty & Zero Downtime</h2>
-        <p style="color: var(--ink-muted); font-size: 0.95rem; margin-top: 10px; line-height: 1.65;">
-          InsightBox eliminates the risks of foreign multi-tenant clouds and fiber cuts. If your ISP goes down, local file collaboration, ERP inventory updates, and digital document workflows continue uninterrupted inside your office.
+        <span class="label-mono" style="color: var(--brand);">PHYSICAL DATA SOVEREIGNTY</span>
+        <h2 style="font-size: 1.8rem; margin: 8px 0 12px 0;">Your Private Cloud Stays in Your Office.</h2>
+        <p style="color: var(--ink-muted); font-size: 0.95rem; line-height: 1.65; margin-bottom: 1.5rem;">
+          InsightBox eliminates the risks of foreign multi-tenant clouds and regional fiber disruptions. When local ISP lines fail, your team continues accessing company files, updating ERP inventory, and managing tasks seamlessly over the office LAN.
         </p>
 
-        <ul class="feature-list" style="margin: 1.5rem 0;">
+        <ul class="feature-list" style="margin-bottom: 2rem; font-size: 0.88rem;">
           <li class="feature-list-item">
             <span class="check-icon">✓</span>
-            <div><strong>Offline Continuity:</strong> Critical business workflows remain fully operational during internet cuts.</div>
+            <div><strong>100% Offline Continuity:</strong> Core office workflows run locally during complete internet cuts.</div>
           </li>
           <li class="feature-list-item">
             <span class="check-icon">✓</span>
-            <div><strong>Single-Tenant Isolation:</strong> Your databases, accounting, and confidential briefs never leave your hardware.</div>
+            <div><strong>Physical Data Custody:</strong> Sensitive ledgers and files never leave your physical premises.</div>
           </li>
           <li class="feature-list-item">
             <span class="check-icon">✓</span>
-            <div><strong>Automated Remote Offsite Vault:</strong> Nightly encrypted snapshots replicated to secondary off-site sovereign node.</div>
+            <div><strong>Automated Remote Offsite Vault:</strong> Nightly encrypted delta snapshots replicate to secondary sovereign cloud nodes.</div>
           </li>
           <li class="feature-list-item">
             <span class="check-icon">✓</span>
-            <div><strong>24/7 Remote Management:</strong> Julz Insight handles kernel patching, security audits, and container health.</div>
+            <div><strong>24/7 Managed Operations:</strong> Julz Insight handles kernel patching, security audits, and container health.</div>
           </li>
         </ul>
 
-        <button type="button" class="btn btn-primary" data-open-booking>
+        <button type="button" class="btn btn-primary" data-open-booking style="padding: 0.85rem 1.75rem;">
           Request InsightBox Deployment Quote
         </button>
       </div>
 
-      <div class="appliance-render-box">
-        <span class="appliance-badge-chip">LOCAL CLOUD NODE</span>
-        <div class="appliance-hardware-visual">
-          <div class="appliance-led-bar">
-            <span class="led-dot" style="background: #10b981;" title="Node Online"></span>
-            <span class="led-dot" style="background: #3b82f6;" title="WireGuard Mesh Connected"></span>
-            <span class="led-dot" style="background: var(--brand);" title="SSO Authentik Guard Active"></span>
+      <!-- Hero Product Photo (Front Angle) -->
+      <div style="border-radius: var(--radius-xs); overflow: hidden; border: 1px solid var(--border); background: #0f1115; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+        <img src="{{ "images/product/insightbox-front-angle.png" | relURL }}" 
+             alt="InsightBox Enterprise Mini-PC Appliance" 
+             style="width: 100%; height: auto; display: block; object-fit: cover;"
+             loading="eager" 
+             decoding="sync">
+      </div>
+    </div>
+
+    <!-- Symmetrical 2-Column Hardware Engineering Detail Gallery -->
+    <div style="margin-bottom: 5rem;">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <span class="label-mono">PRECISION HARDWARE ENGINEERING</span>
+        <h2 style="margin-top: 8px;">Designed for Enterprise Reliability & Silent Office Operation</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <!-- Card 1: Top-Down Engraved View -->
+        <div class="card-elevated" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+          <div style="background: #0f1115; border-bottom: 1px solid var(--border); aspect-ratio: 16/10; overflow: hidden;">
+            <img src="{{ "images/product/insightbox-top-down.png" | relURL }}" 
+                 alt="InsightBox Laser-Engraved Aluminum Top Plate" 
+                 style="width: 100%; height: 100%; object-fit: cover;"
+                 loading="lazy" 
+                 decoding="async">
           </div>
-          <div style="text-align: center;">
-            <img src="{{ "brand/logo-horizontal-light-transparent.webp" | relURL }}" 
-                 alt="Julz Insight" 
-                 style="height: 22px; width: auto; opacity: 0.9;">
-            <div class="appliance-engraving" style="margin-top: 8px;">INSIGHTBOX™ APPLIANCE</div>
+          <div style="padding: 1.75rem; flex: 1;">
+            <span class="label-mono" style="color: var(--brand); font-size: 0.72rem;">CHASSIS CRAFTSMANSHIP</span>
+            <h3 style="font-size: 1.25rem; margin: 4px 0 8px 0;">CNC Chamfered Aluminum with Laser-Engraved Emblem</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; margin: 0;">
+              Constructed from space-gray sandblasted aluminum for superior passive thermal dissipation. Corner Torx security screws prevent unauthorized physical tampering, while the laser-etched Julz Insight insignia signifies single-tenant certification.
+            </p>
           </div>
-          <div style="width: 100%; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.6rem; color: var(--ink-dim); border-top: 1px solid var(--border); padding-top: 8px;">
-            <span>AES-256</span>
-            <span>PROXMOX VE</span>
+        </div>
+
+        <!-- Card 2: Rear I/O Detail View -->
+        <div class="card-elevated" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+          <div style="background: #0f1115; border-bottom: 1px solid var(--border); aspect-ratio: 16/10; overflow: hidden;">
+            <img src="{{ "images/product/insightbox-ports-detail.png" | relURL }}" 
+                 alt="InsightBox Rear Enterprise Port Architecture" 
+                 style="width: 100%; height: 100%; object-fit: cover;"
+                 loading="lazy" 
+                 decoding="async">
+          </div>
+          <div style="padding: 1.75rem; flex: 1;">
+            <span class="label-mono" style="color: #059669; font-size: 0.72rem;">ENTERPRISE CONNECTIVITY</span>
+            <h3 style="font-size: 1.25rem; margin: 4px 0 8px 0;">Dual 2.5GbE LAN Failover & 25-45W Ultra-Low Power</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; margin: 0;">
+              Equipped with dual 2.5GbE Ethernet ports for network redundancy, USB4 40Gbps high-speed backups, dual 4K HDMI outputs, and an energy-efficient profile consuming just 25–45W—running for hours on standard office UPS during power cuts.
+            </p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Three Hardware Models -->
-    <div style="margin-bottom: 4rem;">
-      <span class="label-mono">APPLIANCE FORM FACTORS</span>
-      <h2 style="margin-top: 8px; margin-bottom: 2rem;">Choose Your InsightBox Model</h2>
-      <div class="grid-3">
+    <!-- Appliance Form Factors & Models -->
+    <div style="margin-bottom: 5rem;">
+      <span class="label-mono">APPLIANCE CONFIGURATIONS</span>
+      <h2 style="margin-top: 8px; margin-bottom: 2rem;">InsightBox™ Production Tiers</h2>
+      <div class="grid-3" style="align-items: stretch;">
         {{- range hugo.Data.pricing.insightbox_models -}}
-          <div class="card-elevated" {{ if .popular }}style="border-color: var(--brand-border); box-shadow: 0 10px 30px rgba(84, 43, 255, 0.08);"{{ end }}>
+          <div class="card-elevated" {{ if .popular }}style="border-top: 3px solid var(--brand); box-shadow: 0 10px 30px rgba(84, 43, 255, 0.08); display: flex; flex-direction: column; justify-content: space-between;"{{ else }}style="display: flex; flex-direction: column; justify-content: space-between;"{{ end }}>
             <div>
               <div class="card-top">
-                <span class="label-mono" style="font-size: 0.7rem;">HARDWARE APPLIANCE</span>
-                {{- if .popular -}}<span class="card-badge-popular">POPULAR</span>{{- end -}}
+                <span class="label-mono" style="font-size: 0.7rem;">HARDWARE TIER</span>
+                {{- if .popular -}}<span class="mono-tag" style="background: var(--brand); color: #fff;">MOST POPULAR</span>{{- end -}}
               </div>
-              <h3 style="font-size: 1.25rem; margin-bottom: 6px;">{{ .model }}</h3>
+              <h3 style="font-size: 1.3rem; margin-bottom: 6px;">{{ .model }}</h3>
               <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.25rem;">
                 {{ .target }}
               </p>
-              <div style="background: var(--surface-alt); padding: 14px; border: 1px solid var(--border); margin-bottom: 1.25rem; font-family: var(--font-mono); font-size: 0.75rem; display: flex; flex-direction: column; gap: 6px;">
+              <div style="background: var(--surface-alt); padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-xs); margin-bottom: 1.25rem; font-family: var(--font-mono); font-size: 0.75rem; display: flex; flex-direction: column; gap: 6px;">
                 <div><span style="color: var(--ink-dim);">CHASSIS:</span> {{ .chassis }}</div>
                 <div><span style="color: var(--ink-dim);">RAM:</span> {{ .ram }}</div>
                 <div><span style="color: var(--ink-dim);">STORAGE:</span> {{ .storage }}</div>
                 <div><span style="color: var(--ink-dim);">NETWORKING:</span> {{ .connectivity }}</div>
                 <div><span style="color: var(--ink-dim);">BACKUP:</span> {{ .backup }}</div>
               </div>
-              <div style="font-size: 0.82rem; color: var(--brand); line-height: 1.5;">
-                <strong>Software Suite:</strong> {{ .software_included }}
+              <div style="font-size: 0.82rem; color: var(--ink-secondary); line-height: 1.5; margin-bottom: 1.5rem;">
+                <strong>Included Systems:</strong> {{ .software_included }}
               </div>
             </div>
-            <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" data-open-booking>
-              Deploy {{ .model }}
+
+            <button type="button" class="btn btn-outline" data-open-booking style="width: 100%; margin-top: auto;">
+              Configure {{ .model }}
             </button>
           </div>
         {{- end -}}
       </div>
     </div>
 
-    <!-- Editorial Content -->
-    <div class="page-content" style="font-size: 1.05rem; line-height: 1.8; color: var(--ink-secondary);">
-      {{ .Content }}
-    </div>
-
-    <!-- CTA Box -->
-    <div style="margin-top: 4.5rem; padding: 2.5rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
-      <span class="label-mono">COMMISSIONING & SIZING</span>
-      <h3 style="margin-top: 6px; margin-bottom: 8px;">Order an On-Site Sizing Assessment</h3>
-      <p style="font-size: 0.95rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
-        We evaluate your office network topology, power backup, user counts, and document storage size before configuring your custom InsightBox appliance.
-      </p>
-      <button type="button" class="btn btn-primary" data-open-booking>
-        Schedule Sizing Diagnostic
+    <!-- Direct Booking Callout -->
+    <div style="background: var(--dark-void); color: #ffffff; padding: 3rem; border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+      <div style="max-width: 620px;">
+        <span class="label-mono" style="color: var(--brand-light);">ON-PREMISES DEPLOYMENT INQUIRY</span>
+        <h3 style="color: #ffffff; font-size: 1.6rem; margin: 8px 0 12px 0;">Deploy InsightBox in Your Office in 7 Weeks.</h3>
+        <p style="color: var(--dark-text-muted); font-size: 0.95rem; line-height: 1.6; margin: 0;">
+          Schedule an introductory diagnostic session with Stephen Ajulu to determine if on-premises hardware or cloud-hosted single-tenant nodes are best suited for your branch network.
+        </p>
+      </div>
+      <button type="button" class="btn btn-primary" data-open-booking style="padding: 0.95rem 2rem; font-size: 1rem; background: #ffffff; color: #111317; border-color: #ffffff;">
+        Schedule Appliance Consultation
       </button>
     </div>
   </div>
