@@ -40,4 +40,4 @@ With an on-premises InsightBox™ deployment, your internal office network conti
 Our migration process is engineered for zero business downtime. For Insight Core Workplace (7–10 days), we stage and test the environment in parallel with your live operations. Once tested, we perform an automated final delta sync over a scheduled weekend or evening cutover window, followed by live team training.
 
 ### "Who owns the InsightBox™ hardware and our business data?"
-You retain 100% legal and technical ownership of your data at all times. In InsightBox™ deployments, the hardware appliance is dedicated to your firm, and your databases use standard, non-proprietary open-source formats (PostgreSQL, MariaDB, standard file directories) with zero vendor lock-in.
+You retain 100% legal and technical ownership of your data at all times. In InsightBox™ deployments, the hardware appliance is dedicated to your firm, and your databases use standard, non-proprietary enterprise formats (PostgreSQL, MariaDB, standard file directories) with zero vendor lock-in.

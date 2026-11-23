@@ -10,7 +10,7 @@ badge: "ESSAY"
 
 For the past decade, enterprise software vendors convinced businesses that "renting everything in the cloud" was cheaper than owning infrastructure. But for growing companies across Kenya, Nigeria, South Africa, and Egypt, that promise has curdled into a compounding financial penalty.
 
-Every time an African enterprise hires 10 new operations specialists, its monthly software bill doesn't rise marginally—it triggers 10 new Microsoft 365 licenses, 10 Slack seats, 10 QuickBooks/ERP seats, 10 password manager accounts, and 10 cloud storage subscriptions.
+Every time an African enterprise hires 10 new operations specialists, its monthly software bill doesn't rise marginally—it triggers 10 new proprietary office suites, 10 team chat seats, 10 accounting software seats, 10 password manager accounts, and 10 cloud storage subscriptions.
 
 Worse, almost all of these vendors invoice in United States Dollars (USD).
 

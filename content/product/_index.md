@@ -1,6 +1,6 @@
 ---
 title: "InsightBox™ Private Business Cloud Appliance"
-description: "Turnkey private cloud mini-PC appliance bringing enterprise-grade open-source systems, collaboration, and automation directly into customer premises with single-tenant data sovereignty."
+description: "Turnkey private cloud mini-PC appliance bringing enterprise-grade sovereign systems, collaboration, and automation directly into customer premises with single-tenant data sovereignty."
 hero_eyebrow: "MANAGED HARDWARE APPLIANCE"
 price_setup: "From KES 85,000"
 price_monthly: "From KES 22,000 / month"

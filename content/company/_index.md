@@ -16,7 +16,7 @@ Julz Insight helps organisations replace fragmented tools, spreadsheets, legacy 
 
 1. **Digital Sovereignty:** Your company's financial records, customer data, and operational knowledge belong on dedicated infrastructure you control—not trapped inside shared multi-tenant foreign cloud silos.
 2. **Predictable Economics:** Growth should never be penalized. Hiring 20 new team members should not trigger 20 new USD software subscriptions.
-3. **Architectural Simplicity:** One unified login, one integrated database layer, and zero fragmented WhatsApp or spreadsheet chaos.
+3. **Architectural Simplicity:** One unified login, one integrated database layer, and zero fragmented messaging or spreadsheet chaos.
 4. **Engineered Resilience:** Automated off-site encrypted backups, proactive uptime monitoring, and strict security governance built in by default.
 5. **Outcome Over Hype:** Every system we deploy must measurably save time, reduce direct costs, or mitigate operational risk within 120 days.
 
