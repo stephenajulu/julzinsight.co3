@@ -1,0 +1,113 @@
+{{ define "main" }}
+<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+  <div class="container" style="max-width: 1080px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <span> / </span>
+      <span style="color: var(--brand);">Strategy Session</span>
+    </nav>
+
+    <header style="margin-bottom: 3.5rem;">
+      <span class="label-mono">EXECUTIVE DIAGNOSTIC SESSION</span>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">Book a Strategy Call with Stephen Ajulu</h1>
+      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65; max-width: 820px;">
+        Direct 20-minute diagnostic conversation with Stephen Ajulu, Principal Systems Architect. Review software sprawl, calculate 3-year savings, and evaluate qualification for our guaranteed 5-Day Audit.
+      </p>
+    </header>
+
+    <!-- Call What to Expect Strip -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-bottom: 3.5rem; background: #ffffff; border: 1px solid var(--border); padding: 1.75rem; box-shadow: 0 4px 16px rgba(17,19,23,0.03);">
+      <div>
+        <strong style="display: block; color: var(--ink); margin-bottom: 4px;">1. Review Current Software</strong>
+        <p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0;">Audit active tool sprawl, user seat licensing, and daily operational bottlenecks.</p>
+      </div>
+      <div>
+        <strong style="display: block; color: var(--ink); margin-bottom: 4px;">2. Estimate 12-36M Savings</strong>
+        <p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0;">Calculate capital retained by switching from per-seat USD to flat-rate KES infrastructure.</p>
+      </div>
+      <div>
+        <strong style="display: block; color: var(--ink); margin-bottom: 4px;">3. Audit Qualification</strong>
+        <p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0;">Determine eligibility for the 5-Day Audit backed by our KES 100K savings guarantee.</p>
+      </div>
+    </div>
+
+    <!-- Dual Action: Cal.com Live Embed & Diagnostic Form -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2.5rem; align-items: start;">
+      <!-- Column 1: Live Cal.com Calendar -->
+      <div style="background: #ffffff; border: 1px solid var(--border); padding: 2rem; box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
+        <span class="label-mono" style="color: var(--brand);">INSTANT CALENDAR ACCESS</span>
+        <h3 style="margin-top: 6px; margin-bottom: 8px;">Select a Time Directly</h3>
+        <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
+          Pick a 20-minute slot on Stephen Ajulu's calendar:
+        </p>
+        <div style="width:100%;height:560px;overflow:auto" id="bottleneck-cal-inline"></div>
+        <script type="text/javascript">
+          (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+          Cal("init", "discovery-strategy-call-with-stephen", {origin:"https://app.cal.com"});
+          Cal.config = Cal.config || {};
+          Cal.config.forwardQueryParams = true;
+
+          Cal.ns["discovery-strategy-call-with-stephen"]("inline", {
+            elementOrSelector:"#bottleneck-cal-inline",
+            config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"auto"},
+            calLink: "ajulu/discovery-strategy-call-with-stephen",
+          });
+
+          Cal.ns["discovery-strategy-call-with-stephen"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#542bff"},"dark":{"cal-brand":"#542bff"}},"hideEventTypeDetails":false,"layout":"month_view"});
+        </script>
+      </div>
+
+      <!-- Column 2: Diagnostic Intake Form -->
+      <div style="background: #ffffff; border: 1px solid var(--border); padding: 2rem; box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
+        <span class="label-mono">PRE-CALL INTAKE</span>
+        <h3 style="margin-top: 6px; margin-bottom: 8px;">Send Details in Advance</h3>
+        <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
+          Prefer submitting your infrastructure details first? Stephen will review your team size and operational bottlenecks prior to the call:
+        </p>
+
+        <form action="https://formspree.io/f/advisory@julzinsight.com" method="POST">
+          <div class="form-group">
+            <label for="b-name" class="form-label">Full Name & Title *</label>
+            <input type="text" id="b-name" name="name" required class="form-input" placeholder="e.g. Stephen Kariuki, CEO">
+          </div>
+
+          <div class="form-group">
+            <label for="b-org" class="form-label">Company Name & Website *</label>
+            <input type="text" id="b-org" name="organization" required class="form-input" placeholder="e.g. Savannah Logix, savannah.co.ke">
+          </div>
+
+          <div class="form-group">
+            <label for="b-phone" class="form-label">WhatsApp / Direct Mobile *</label>
+            <input type="tel" id="b-phone" name="phone" required class="form-input" placeholder="+254 712 345 678 (for invite confirmation)">
+          </div>
+
+          <div class="form-group">
+            <label for="b-email" class="form-label">Work Email *</label>
+            <input type="email" id="b-email" name="email" required class="form-input" placeholder="stephen@savannah.co.ke">
+          </div>
+
+          <div class="form-group">
+            <label for="b-team-size" class="form-label">Active Computer & Smartphone Users *</label>
+            <select id="b-team-size" name="team_size" required class="form-select">
+              <option value="1-5">1 – 5 Employees</option>
+              <option value="6-15" selected>6 – 15 Employees</option>
+              <option value="16-50">16 – 50 Employees</option>
+              <option value="50+">50+ Employees</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="b-frustration" class="form-label">#1 Software or Workflow Frustration Right Now *</label>
+            <textarea id="b-frustration" name="frustration" rows="3" required class="form-textarea" placeholder="e.g. Lost files on WhatsApp, high Microsoft per-seat bills, manual approvals, lack of inventory visibility..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.9rem;">
+            Confirm Diagnostic Session Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

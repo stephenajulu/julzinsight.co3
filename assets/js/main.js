@@ -256,4 +256,27 @@
     });
   }
 
+  // 9. Booking Modal Internal Tabs Switcher (Cal.com vs Form)
+  const dialogTabBtns = document.querySelectorAll('[data-dialog-tab]');
+  const dialogPanels = document.querySelectorAll('[data-dialog-panel]');
+  dialogTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-dialog-tab');
+      dialogTabBtns.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+
+      dialogPanels.forEach((panel) => {
+        if (panel.getAttribute('data-dialog-panel') === target) {
+          panel.style.display = 'block';
+        } else {
+          panel.style.display = 'none';
+        }
+      });
+    });
+  });
+
 })();

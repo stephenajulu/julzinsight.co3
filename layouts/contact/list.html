@@ -1,0 +1,118 @@
+{{ define "main" }}
+<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+  <div class="container" style="max-width: 1080px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <span> / </span>
+      <span style="color: var(--brand);">Contact</span>
+    </nav>
+
+    <header style="margin-bottom: 3.5rem;">
+      <span class="label-mono">GET IN TOUCH</span>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">Contact Julz Insight Command</h1>
+      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65; max-width: 820px;">
+        Initiate direct communication with Julz Insight systems architects. Nairobi headquarters, direct executive email, and live strategy call scheduling.
+      </p>
+    </header>
+
+    <!-- Channels Strip -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 3.5rem; background: #ffffff; border: 1px solid var(--border); padding: 1.75rem; box-shadow: 0 4px 16px rgba(17,19,23,0.03);">
+      <div>
+        <span class="label-mono" style="font-size: 0.7rem;">EXECUTIVE ADVISORY</span>
+        <strong style="display: block; font-size: 0.95rem; margin-top: 4px; color: var(--ink);"><a href="mailto:advisory@julzinsight.com">advisory@julzinsight.com</a></strong>
+        <span style="font-size: 0.8rem; color: var(--ink-muted);">For systems audits & CIO advisory</span>
+      </div>
+      <div>
+        <span class="label-mono" style="font-size: 0.7rem;">GENERAL INQUIRIES</span>
+        <strong style="display: block; font-size: 0.95rem; margin-top: 4px; color: var(--ink);"><a href="mailto:hello@julzinsight.com">hello@julzinsight.com</a></strong>
+        <span style="font-size: 0.8rem; color: var(--ink-muted);">General partnerships & media</span>
+      </div>
+      <div>
+        <span class="label-mono" style="font-size: 0.7rem;">DIRECT MOBILE / WHATSAPP</span>
+        <strong style="display: block; font-size: 0.95rem; margin-top: 4px; color: var(--ink);"><a href="tel:+254712345678">+254 712 345 678</a></strong>
+        <span style="font-size: 0.8rem; color: var(--ink-muted);">Mon–Fri: 8:00 AM – 6:00 PM EAT</span>
+      </div>
+      <div>
+        <span class="label-mono" style="font-size: 0.7rem;">HEADQUARTERS</span>
+        <strong style="display: block; font-size: 0.95rem; margin-top: 4px; color: var(--ink);">Nairobi, Kenya</strong>
+        <span style="font-size: 0.8rem; color: var(--ink-muted);">Serving East & Pan-Africa</span>
+      </div>
+    </div>
+
+    <!-- Dual Action: Cal.com Live Embed & Direct Message Form -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2.5rem; align-items: start;">
+      <!-- Column 1: Live Cal.com Calendar -->
+      <div style="background: #ffffff; border: 1px solid var(--border); padding: 2rem; box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
+        <span class="label-mono" style="color: var(--brand);">INSTANT SCHEDULING</span>
+        <h3 style="margin-top: 6px; margin-bottom: 8px;">Book a Strategy Call Directly</h3>
+        <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
+          Pick a 20-minute slot on Stephen Ajulu's calendar to diagnose software spend and infrastructure requirements:
+        </p>
+        <div style="width:100%;height:560px;overflow:auto" id="contact-cal-inline"></div>
+        <script type="text/javascript">
+          (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+          Cal("init", "discovery-strategy-call-with-stephen", {origin:"https://app.cal.com"});
+          Cal.config = Cal.config || {};
+          Cal.config.forwardQueryParams = true;
+
+          Cal.ns["discovery-strategy-call-with-stephen"]("inline", {
+            elementOrSelector:"#contact-cal-inline",
+            config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"auto"},
+            calLink: "ajulu/discovery-strategy-call-with-stephen",
+          });
+
+          Cal.ns["discovery-strategy-call-with-stephen"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#542bff"},"dark":{"cal-brand":"#542bff"}},"hideEventTypeDetails":false,"layout":"month_view"});
+        </script>
+      </div>
+
+      <!-- Column 2: Direct Contact Form -->
+      <div style="background: #ffffff; border: 1px solid var(--border); padding: 2rem; box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
+        <span class="label-mono">MESSAGE COMMAND</span>
+        <h3 style="margin-top: 6px; margin-bottom: 8px;">Send a Written Inquiry</h3>
+        <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
+          Prefer writing? Send our systems architects your project specifications, RFP, or general question:
+        </p>
+
+        <form action="https://formspree.io/f/hello@julzinsight.com" method="POST">
+          <div class="form-group">
+            <label for="contact-name" class="form-label">Full Name *</label>
+            <input type="text" id="contact-name" name="name" required class="form-input" placeholder="e.g. Stephen Kariuki">
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email" class="form-label">Work Email *</label>
+            <input type="email" id="contact-email" name="email" required class="form-input" placeholder="name@company.co.ke">
+          </div>
+
+          <div class="form-group">
+            <label for="contact-phone" class="form-label">WhatsApp / Direct Mobile *</label>
+            <input type="tel" id="contact-phone" name="phone" required class="form-input" placeholder="+254 7...">
+          </div>
+
+          <div class="form-group">
+            <label for="contact-subject" class="form-label">Primary Area of Interest *</label>
+            <select id="contact-subject" name="subject" class="form-select">
+              <option value="5-day-audit">5-Day Systems & Cost-Reduction Audit</option>
+              <option value="insightbox">InsightBox™ Hardware Appliance</option>
+              <option value="insightos">InsightOS Managed Cloud Suite</option>
+              <option value="automation">Workflow Automation Sprint</option>
+              <option value="fractional-cio">Fractional CIO Advisory</option>
+              <option value="other">General Inquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message" class="form-label">Message / Project Details *</label>
+            <textarea id="contact-message" name="message" rows="4" required class="form-textarea" placeholder="How can our systems architects assist your organisation?"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.9rem;">
+            Transmit Message to Command
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
