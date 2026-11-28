@@ -1,5 +1,5 @@
 ---
-title: "Contact Julz Insight Command"
-description: "Initiate direct communication with Julz Insight systems architects. Nairobi headquarters, direct executive email, and enterprise advisory desk."
-hero_eyebrow: "GET IN TOUCH"
+title: "Business Infrastructure Assessment & Contact"
+description: "Request a Business Infrastructure Assessment or connect directly with Julz Insight systems architects. Nairobi headquarters, direct executive email, and calendar intake."
+hero_eyebrow: "EXECUTIVE CONSULTATION"
 ---

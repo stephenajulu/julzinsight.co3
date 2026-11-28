@@ -1,0 +1,75 @@
+{{ define "main" }}
+<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+  <div class="container" style="max-width: 1080px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <span> / </span>
+      <span style="color: var(--brand);">Solutions</span>
+    </nav>
+
+    <header style="max-width: 860px; margin-bottom: 3.5rem;">
+      <span class="label-mono">{{ or .Params.hero_eyebrow "SOLUTIONS BY BUSINESS PROBLEM" }}</span>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
+      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65;">
+        {{ .Description }}
+      </p>
+    </header>
+
+    <!-- Solutions Problem-Oriented Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; margin-bottom: 4.5rem;">
+      {{- range .Pages -}}
+        <article class="card-elevated" style="padding: 2.25rem; border: 1px solid var(--border); background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="card-top" style="margin-bottom: 0.75rem;">
+              <span class="label-mono" style="color: var(--brand); font-size: 0.72rem;">{{ or .Params.challenge_category "OPERATIONAL CHALLENGE" }}</span>
+              {{- if .Params.badge -}}
+                <span class="mono-tag" style="background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.7rem; padding: 2px 8px;">{{ .Params.badge }}</span>
+              {{- end -}}
+            </div>
+            <h2 style="font-size: 1.35rem; margin-bottom: 10px;">
+              <a href="{{ .Permalink }}" style="color: var(--ink); text-decoration: none;">{{ .Title }}</a>
+            </h2>
+            <div style="font-size: 0.82rem; color: #dc2626; font-weight: 600; margin-bottom: 8px; font-family: var(--font-mono);">
+              THE CHALLENGE: {{ .Params.challenge_summary }}
+            </div>
+            <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.65; margin-bottom: 1.5rem;">
+              {{ .Description }}
+            </p>
+          </div>
+
+          <div style="border-top: 1px solid var(--border); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
+            <a href="{{ .Permalink }}" class="nav-link" style="font-size: 0.88rem; color: var(--brand); font-weight: 600;">
+              Explore Solution Architecture &rarr;
+            </a>
+          </div>
+        </article>
+      {{- end -}}
+    </div>
+
+    <!-- Assessment Callout Card -->
+    <div style="padding: 2.75rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(17,19,23,0.05); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
+      <div>
+        <span class="label-mono" style="color: var(--brand);">HAVE A SPECIFIC OPERATIONAL BOTTLENECK?</span>
+        <h3 style="margin-top: 8px; margin-bottom: 8px;">Request a Business Infrastructure Assessment</h3>
+        <p style="font-size: 0.95rem; color: var(--ink-muted); margin: 0; line-height: 1.6; max-width: 640px;">
+          Review your operational workflows and systems topology with Principal Systems Architect Stephen Ajulu in a structured 20-minute diagnostic session.
+        </p>
+      </div>
+      <div style="flex-shrink: 0;">
+        <button type="button" class="btn btn-primary" data-open-booking style="white-space: nowrap; padding: 0.95rem 1.75rem;">
+          Request Infrastructure Assessment
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@media (max-width: 768px) {
+  div[style*="grid-template-columns: 1fr auto"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+{{ end }}

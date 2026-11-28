@@ -1,5 +1,5 @@
 ---
-title: "Julz Insight — AI-Ready Sovereign Managed Business Infrastructure"
-description: "The Intelligent Operating Layer for African Enterprises. We engineer private-tenant business infrastructure, workflow automation, and sovereign cloud systems that eliminate recurring per-seat software waste."
-hero_eyebrow: "THE INTELLIGENT OPERATING LAYER"
+title: "Julz Insight — Business Infrastructure. Managed."
+description: "Julz Insight provides Managed Business Infrastructure for high-performing organisations. We design, deploy, manage, and continuously improve unified operating environments."
+hero_eyebrow: "BUSINESS INFRASTRUCTURE. MANAGED."
 ---

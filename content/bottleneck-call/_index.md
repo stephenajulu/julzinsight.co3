@@ -1,5 +1,5 @@
 ---
-title: "Book a Strategy Call with Stephen Ajulu"
-description: "Direct executive diagnostic conversation with Stephen Ajulu, Principal Systems Architect at Julz Insight. Review software sprawl, calculate 3-year savings, and evaluate audit qualification."
-hero_eyebrow: "EXECUTIVE DIAGNOSTIC SESSION"
+title: "Business Infrastructure Assessment with Stephen Ajulu"
+description: "Schedule a 20-minute Business Infrastructure Assessment with Stephen Ajulu, Principal Systems Architect. Evaluate operational workflows, system fragmentation, and infrastructure readiness."
+hero_eyebrow: "EXECUTIVE INFRASTRUCTURE ASSESSMENT"
 ---

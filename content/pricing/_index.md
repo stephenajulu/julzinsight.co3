@@ -1,10 +1,10 @@
 ---
-title: "Predictable Local Currency Pricing"
-description: "Fixed monthly retainers in Kenya Shillings. Decouple your balance sheet from per-seat software licensing creep and foreign exchange currency shocks."
-hero_eyebrow: "TRANSPARENT ECONOMICS"
+title: "Predictable Infrastructure Investment Framework"
+description: "Fixed monthly retainers in Kenya Shillings. Acquire scalable business infrastructure that grows with your organisation under predictable budgeting."
+hero_eyebrow: "SCALABLE TECHNOLOGY ECONOMICS"
 category: "PRICING"
 ---
 
-At Julz Insight, we believe that hiring new employees should be celebrated—not penalized by foreign cloud vendors demanding $20 to $50 per user per month.
+Julz Insight provides managed business infrastructure designed to scale smoothly with your organisation. 
 
-Our managed single-tenant infrastructure is billed on a transparent, predictable flat monthly retainer in Kenya Shillings (KES). Whether your company operates with 15 or 85 team members, your software expenditure remains capped.
+Our single-tenant operating environments are delivered on predictable, flat managed retainers in Kenya Shillings (KES). Whether your organisation employs 15 or 85 team members across multiple branches, your core operating infrastructure budget remains capped and dependable.

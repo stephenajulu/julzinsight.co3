@@ -1,38 +1,38 @@
 ---
-title: "About Julz Insight — Sovereign Operating Layer"
-description: "Julz Insight engineers single-tenant business infrastructure, workflow automation, and sovereign cloud architectures that decouple African balance sheets from foreign SaaS monopolies."
-hero_eyebrow: "FOUNDATION & ETHOS"
+title: "About Julz Insight — Managed Business Infrastructure"
+description: "Julz Insight provides complete Managed Business Infrastructure for high-performing organisations. We design, deploy, operate, and continuously enhance unified operating environments."
+hero_eyebrow: "FOUNDATION & PHILOSOPHY"
 aliases:
   - "/company/"
 ---
 
 ## Vision Statement
-To build Africa's most operationally resilient organisations through intelligent, owned business infrastructure, workflow automation, and digital data sovereignty.
+To build Africa's most operationally resilient and efficient organisations through intelligent, managed business infrastructure, automated workflows, and unified operating environments.
 
 ## Mission Statement
-Julz Insight helps enterprises replace fragmented SaaS tools, spreadsheets, legacy systems, and manual paperwork with integrated business infrastructure, workflow automation, and strategic technology systems that restore operational control, strengthen resilience, and accelerate sustainable growth.
+Julz Insight designs, deploys, and manages the complete operational infrastructure required to run and scale modern businesses—bringing enterprise planning, digital records, team collaboration, and automated workflows into one cohesive, dependable foundation.
 
 ---
 
-## Core Values & The Digital Sovereignty Manifesto
+## Foundational Engineering Principles
 
-1. **Digital Sovereignty:** Your company's financial records, customer data, and operational knowledge belong on dedicated infrastructure you control—not trapped inside shared multi-tenant foreign cloud silos.
-2. **Predictable Economics:** Growth should never be penalized. Hiring 20 new team members should not trigger 20 new USD software subscriptions.
-3. **Architectural Simplicity:** One unified login, one integrated database layer, and zero fragmented messaging or spreadsheet chaos.
-4. **Engineered Resilience:** Automated off-site encrypted backups, proactive uptime monitoring, and strict security governance built in by default with 99% SLA.
-5. **Outcome Over Hype:** Every system we deploy must measurably save time, reduce direct costs, or mitigate operational risk within 120 days.
+1. **Operational Clarity:** Run your entire organisation as one integrated system. Eliminate disconnected tools and multiple logins in favor of a single, synchronized operating environment.
+2. **Continuity & Control:** Maintain complete custody, ownership, and governance over critical business records, customer data, and operational knowledge.
+3. **Predictable Scalability:** Acquire infrastructure that scales with your organisation. Operational capacity and budgeting should expand predictably as your team grows.
+4. **Engineered Resilience:** Mission-critical reliability backed by automated health telemetry, continuous security hardening, and a contractual 99.9% availability SLA.
+5. **Long-Term Adaptability:** Architectures engineered on open, non-proprietary enterprise standards ensuring your systems adapt as your organisation evolves.
 
 ---
 
-## Leadership & Engineering Command
+## Leadership & Systems Engineering Command
 
 ### Stephen Ajulu — Founder & Principal Systems Architect
-Stephen Ajulu is a multidisciplinary Systems Architect, Enterprise Infrastructure Engineer, and Cybersecurity Practitioner based in Nairobi, Kenya. With deep experience architecting national-scale digital repositories, enterprise authentication systems, and high-availability container infrastructure, Stephen founded Julz Insight to bring institutional-grade digital sovereignty to East African enterprises. Combining rigorous systems engineering with cybersecurity governance and executive IT advisory, he leads every client architecture blueprint to ensure maximum operational efficiency, bulletproof security, and measurable financial return.
+Stephen Ajulu is a multidisciplinary Systems Architect, Enterprise Infrastructure Engineer, and Cybersecurity Practitioner based in Nairobi, Kenya. With deep expertise architecting high-availability infrastructure, secure enterprise authentication environments, and large-scale data systems, Stephen founded Julz Insight to provide institutional-grade managed infrastructure to growing African enterprises. Combining rigorous engineering discipline with operational systems strategy, he leads every client engagement to ensure flawless execution, robust security, and tangible operational clarity.
 
 ### The Julz Insight Engineering Command
-To maintain lean overhead and specialized excellence for our clients, Julz Insight operates a dedicated engineering command in Nairobi supported by a vetted network of specialist associates in ERP financial accounting migration, network security auditing, and workflow automation.
+To deliver focused operational excellence, Julz Insight operates a dedicated systems engineering command in Nairobi, supported by a specialized network of senior practitioners in enterprise ERP migrations, network security, and workflow automation.
 
 ---
 
 ## Parent R&D Group: JULZ
-Julz Insight is the enterprise systems and technology advisory division of **JULZ** (*"Illuminating Possibilities"*), an independent research, design, development, and engineering laboratory creating impactful systems, ventures, and solutions that improve how people live, work, and prosper.
+Julz Insight is the enterprise systems division of **JULZ** (*"Illuminating Possibilities"*), an independent research, design, development, and engineering laboratory creating impactful systems and ventures that improve how people live, work, and prosper.

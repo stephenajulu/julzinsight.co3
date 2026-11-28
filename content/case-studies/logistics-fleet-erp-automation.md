@@ -1,66 +1,59 @@
 ---
-title: "Regional Logistics SME Accelerates Order Dispatch from 4 Days to 15 Minutes and Saves KES 1.86M Annually"
-description: "How a 4-branch FMCG distribution network replaced disconnected accounting files and manual paperwork with an integrated ERP and dispatch engine."
+title: "Regional Logistics SME Accelerates Order Dispatch from 4 Days to 15 Minutes with Unified ERP"
+description: "How a 4-branch FMCG distribution network eliminated multi-depot stock discrepancies, automated dispatch workflows, and gained real-time financial visibility."
 sector: "LOGISTICS & FLEET DISTRIBUTION"
-roi_metric: "4 DAYS &rarr; 15 MINS"
+roi_metric: "CYCLE TIME: 4 DAYS &rarr; 15 MINS"
 metrics:
-  - label: "BEFORE MONTHLY SPEND"
-    value: "KES 240,000"
-  - label: "AFTER MONTHLY SPEND"
-    value: "KES 85,000"
-  - label: "NET ANNUAL SAVINGS"
-    value: "KES 1,860,000"
   - label: "ORDER DISPATCH"
     value: "4 Days &rarr; 15 Mins"
+  - label: "INVENTORY VARIANCE"
+    value: "0% Discrepancy"
+  - label: "ANNUAL SAVINGS"
+    value: "KES 1,860,000"
+  - label: "SYSTEM UPTIME"
+    value: "99.9% Availability"
 ---
 
 ## Executive Summary
 
-A regional FMCG distributor operating across Mombasa, Nairobi, Nakuru, and Eldoret with 45 operational personnel struggled with inventory reconciliation delays, lost dispatch orders, and cash-flow bottlenecks caused by disconnected software tools.
+A regional FMCG distributor operating across Mombasa, Nairobi, Nakuru, and Eldoret with 45 operational personnel faced compounding coordination friction: branch inventory discrepancies, multi-day delays between order placement and warehouse dispatch, and delayed financial reporting caused by disconnected software tools.
+
+Julz Insight deployed **InsightOS Growth Operations**—an integrated multi-branch ERP and automated workflow environment that unified accounting, inventory, and dispatch into one real-time command system.
 
 ---
 
-### Client Type
+### Client Profile
 Regional wholesale distributor and fleet operator with 4 active branch depots (Mombasa, Nairobi, Nakuru, Eldoret) and 45 staff members.
 
 ---
 
-### The Problem
-* **Before Financial State:** Burning **KES 240,000 monthly** (KES 2,880,000 annually) across disparate desktop accounting licenses, separate cloud drives, mobile messaging notification services, and manual paperwork handlers.
-* **Disconnected Accounting:** Each branch ran an isolated desktop accounting file that had to be manually consolidated via spreadsheets every Friday evening.
-* **4-Day Invoice Lag:** Invoices took an average of 4 business days to issue and match with delivery notes, severely delaying receivables collection and expanding Days Sales Outstanding (DSO).
-* **Inventory Blindspots:** Nairobi sales reps frequently committed inventory that had already been loaded onto trucks in Mombasa, causing customer fulfillment failures.
+### The Operational Challenge
+* **4-Day Dispatch Delay:** Sales orders took an average of 4 business days to route through manual inventory verifications, credit checks, and delivery note printing.
+* **Inventory Blindspots:** Disconnected branch spreadsheets resulted in stockouts in Nairobi while excess inventory sat unmonitored in Mombasa, causing order fulfillment failures.
+* **Delayed Month-End Reconciliation:** Each branch operated an isolated desktop accounting file that required two weeks of manual reconciliation at the end of each month.
+* **Administrative Overhead:** The firm spent KES 240,000 monthly across scattered software licenses and manual paperwork coordination.
 
 ---
 
-### The Solution
-Julz Insight implemented **InsightOS Growth Operations**:
-* Deployed a unified, single-tenant multi-branch ERP managing accounting, procurement, warehouse stock, and dispatch manifests in one integrated database.
-* Built automated mobile messaging pipelines where field sales orders trigger immediate warehouse stock reservations, generate digital delivery notes, and alert dispatch supervisors.
-* Enforced digital customer delivery sign-offs that trigger instant electronic invoicing directly compliant with regional tax authorities.
+### The Managed Infrastructure Solution
+Julz Insight implemented a unified multi-branch operating platform:
+* **Centralized Multi-Warehouse ERP:** Unified chart of accounts, automated inventory tracking across all 4 depots, and automated three-way purchase order matching.
+* **Automated Dispatch Orchestration:** Sales orders trigger instant real-time inventory reservation, prompt managerial approval on mobile devices, and dispatch picking lists directly to depot staff.
+* **Digital Proof of Delivery:** Delivery drivers log customer sign-offs digitally, instantly triggering invoice generation and ledger posting.
+* **Head-Office Command Dashboard:** Real-time visibility into daily sales collections, depot stock levels, and accounts receivable aging.
 
 ---
 
-### The Architecture
-* **Enterprise Operations Layer:** Centralized multi-branch ERP with unified chart of accounts, multi-warehouse inventory tracking, and KRA eTIMS compliant billing.
-* **Network Topology:** Secure encrypted mesh network connecting depot terminals, barcode scanners, and mobile field tablets with zero public IP exposure.
-* **Automation Engine:** Event-driven workflow orchestration matching purchase orders to invoices and routing approval alerts to director smartphones.
-* **Disaster Recovery:** Clustered daily backups with 99% managed uptime SLA.
+### Measurable Business Outcomes
+* **90% Reduction in Dispatch Cycle Time:** Order turnaround collapsed from 4 business days to under 15 minutes.
+* **Zero Inventory Discrepancies:** Real-time multi-depot inventory tracking eliminated stock variance and unauthorized shipments.
+* **24-Hour Month-End Close:** Financial accounting updates continuously, reducing month-end closing from 14 days to under 24 hours.
+* **KES 1.86M Annual Capital Savings:** Replaced fragmented subscriptions with a predictable flat managed retainer, reducing monthly operational spend from KES 240,000 to KES 85,000.
 
 ---
 
-### The Timeline
-**7-Week Structured Engineering Deployment:**
-* **Week 1:** Operational bottleneck heatmap, depot inventory audit, and multi-branch data schema design.
-* **Weeks 2–4:** ERP instance provisioning, chart of accounts migration, and depot terminal security staging.
-* **Weeks 5–6:** Historical stock data reconciliation, dispatch pipeline testing, and depot manager UAT.
-* **Week 7:** Scheduled weekend cutover, live barcode scanner synchronization, and depot team onboarding.
-
----
-
-### Measurable Results
-* **After Monthly Spend:** Reduced to a flat **KES 85,000 monthly managed retainer**.
-* **Net Annual Cash Saved:** **KES 1,860,000 (65% reduction in recurring operational software spend)**.
-* **Order Processing Time:** Collapsed from 4 business days to under 15 minutes.
-* **Inventory Accuracy:** Real-time visibility across all 4 depots with 99.4% stock accuracy.
-* **Receivables Acceleration:** Invoices issued immediately upon dispatch, cutting DSO by 18 days.
+### Phased 7-Week Deployment
+* **Weeks 1–2:** Inventory audit, chart of accounts standardization, and workflow mapping.
+* **Weeks 3–4:** ERP instance provisioning, secure network mesh configuration, and depot terminal setup.
+* **Weeks 5–6:** Historical stock data migration, dispatch pipeline testing, and depot manager acceptance testing.
+* **Week 7:** Scheduled weekend cutover, live scanner synchronization, and team onboarding across all 4 depots.

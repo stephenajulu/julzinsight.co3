@@ -1,0 +1,59 @@
+{{ define "main" }}
+<article class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+  <div class="container" style="max-width: 920px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <span> / </span>
+      <a href="{{ "solutions/" | relURL }}" style="color: var(--ink-muted);">Solutions</a>
+      <span> / </span>
+      <span style="color: var(--brand);">{{ .Title }}</span>
+    </nav>
+
+    <header style="margin-bottom: 3.5rem;">
+      <span class="label-mono">{{ or .Params.hero_eyebrow "BUSINESS PROBLEM & SOLUTION" }}</span>
+      <h1 style="margin-top: 10px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
+      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65;">
+        {{ .Description }}
+      </p>
+
+      {{- if .Params.challenge_summary -}}
+        <div style="margin-top: 2rem; padding: 1.5rem; background: #ffffff; border: 1px solid var(--border); border-left: 4px solid #dc2626; box-shadow: 0 4px 16px rgba(17,19,23,0.03);">
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #dc2626; font-weight: 700; display: block; margin-bottom: 4px;">THE OPERATIONAL CHALLENGE</span>
+          <p style="font-size: 0.95rem; color: var(--ink); margin: 0; line-height: 1.6;">
+            {{ .Params.challenge_summary }}
+          </p>
+        </div>
+      {{- end -}}
+    </header>
+
+    <div class="page-content" style="font-size: 1.05rem; line-height: 1.8; color: var(--ink-secondary);">
+      {{ .Content }}
+    </div>
+
+    <!-- Executive Assessment CTA Card -->
+    <div style="margin-top: 4.5rem; padding: 2.75rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(17,19,23,0.05); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
+      <div>
+        <span class="label-mono" style="color: var(--brand);">RESOLVE THIS CHALLENGE</span>
+        <h3 style="margin-top: 8px; margin-bottom: 8px;">Request a Business Infrastructure Assessment</h3>
+        <p style="font-size: 0.95rem; color: var(--ink-muted); margin: 0; line-height: 1.6; max-width: 600px;">
+          Evaluate how this solution maps to your current operational topology in a structured 20-minute diagnostic session with Principal Systems Architect Stephen Ajulu.
+        </p>
+      </div>
+      <div style="flex-shrink: 0;">
+        <button type="button" class="btn btn-primary" data-open-booking style="white-space: nowrap; padding: 0.95rem 1.75rem;">
+          Request Assessment
+        </button>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+@media (max-width: 768px) {
+  div[style*="grid-template-columns: 1fr auto"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+{{ end }}

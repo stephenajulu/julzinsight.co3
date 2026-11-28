@@ -1,9 +1,9 @@
 ---
-title: "Sovereign Enterprise Services"
-description: "Three integrated service pillars engineered to give leadership total operational visibility, data sovereignty, and predictable technology economics."
-hero_eyebrow: "COMPLETE SERVICE CATALOGUE"
+title: "What We Do — Managed Business Capabilities"
+description: "Julz Insight designs, deploys, and operates complete business operating environments. We focus on core business capabilities: Operations, Knowledge, Collaboration, Automation, Applied Intelligence, and Reporting."
+hero_eyebrow: "MANAGED BUSINESS INFRASTRUCTURE"
 ---
 
-Julz Insight operates as your sovereign systems and infrastructure command. Rather than selling generic SaaS licenses, we design, deploy, harden, and manage complete private-tenant operating environments tailored to your exact business workflows.
+High-performing organisations require dependable operational foundations. Rather than assembling disparate software licenses and hoping they integrate, Julz Insight provides complete **Managed Business Infrastructure**.
 
-All services are delivered under transparent Kenyan Shilling (KES) flat-rate retainers with single-tenant data isolation, zero per-seat software taxes, and 24/7 managed operations.
+We engineer, maintain, and continuously enhance the systems your organisation relies on to plan, collaborate, retain knowledge, and automate routine workflows. Everything operates as one unified system, managed end-to-end so leadership can focus on growth and execution.

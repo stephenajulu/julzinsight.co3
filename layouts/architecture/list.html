@@ -5,91 +5,111 @@
     <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
       <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
       <span> / </span>
-      <span style="color: var(--brand);">Architecture</span>
+      <span style="color: var(--brand);">Infrastructure Models</span>
     </nav>
 
-    <header style="max-width: 860px; margin-bottom: 3.5rem;">
-      <span class="label-mono">ENGINEERED FOR SOVEREIGNTY & RESILIENCE</span>
-      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">Sovereign Systems Architecture</h1>
+    <header style="max-width: 880px; margin-bottom: 3.5rem;">
+      <span class="label-mono">DEPLOYMENT FLEXIBILITY ALIGNED WITH BUSINESS REQUIREMENTS</span>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">Infrastructure Delivery Models</h1>
       <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65; text-wrap: balance;">
-        How Julz Insight designs, secures, and maintains dedicated enterprise operating environments that decouple African balance sheets from foreign SaaS monopolies.
+        How Julz Insight designs, provisions, and operates Cloud, Hybrid, and On-Premise operating environments tailored to your organisation's continuity, latency, and compliance requirements.
       </p>
     </header>
 
-    <!-- Visual Architecture Topology Diagram -->
-    <div style="background: #ffffff; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(17,19,23,0.05); border-radius: var(--radius-sm); padding: clamp(1.5rem, 4vw, 3rem); margin-bottom: 4rem;">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+    <!-- Three Delivery Models Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 4.5rem;">
+      <!-- Model 1: Cloud -->
+      <div class="card-elevated" id="cloud" style="border-top: 3px solid var(--brand); padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between;">
         <div>
-          <span class="label-mono" style="color: var(--brand);">SYSTEM TOPOLOGY BLUEPRINT</span>
-          <h2 style="font-size: 1.5rem; margin-top: 4px;">Single-Tenant Sovereign Architecture</h2>
-        </div>
-        <span style="font-family: var(--font-mono); font-size: 0.75rem; background: var(--surface-alt); padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border);">
-          STATUS: 99% MANAGED SLA
-        </span>
-      </div>
-
-      <!-- Topology Grid -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
-        <!-- Layer 1: Access -->
-        <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-xs);">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-            <span class="label-mono" style="font-size: 0.7rem;">LAYER 01</span>
-            <span class="mono-tag">SECURITY</span>
+          <div class="card-top">
+            <span class="label-mono">MODEL 01</span>
+            <span class="mono-tag">DEDICATED CLOUD</span>
           </div>
-          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Identity & Access Governance</h3>
-          <p style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 12px;">
-            Centralized biometric Single Sign-On (SSO), Multi-Factor Authentication (MFA), and role-based access control (RBAC). One click revokes all access upon employee departure.
+          <h2 style="font-size: 1.4rem; margin: 8px 0 10px 0;">Dedicated Cloud Deployments</h2>
+          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.65; margin-bottom: 1.25rem;">
+            Hosted on single-tenant virtualized nodes located in tier-III African data centers. Ideal for distributed professional services, consultancies, and multi-location teams requiring zero on-premise hardware footprints.
           </p>
-          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim);">
-            ✓ Zero-Trust · Single Pane of Glass
-          </div>
+          <ul class="feature-list" style="font-size: 0.86rem; margin-bottom: 1.5rem;">
+            <li class="feature-list-item"><span class="check-icon">✓</span><span>Single-tenant isolated kernel & dedicated IP</span></li>
+            <li class="feature-list-item"><span class="check-icon">✓</span><span>Unmetered gigabit network throughput</span></li>
+            <li class="feature-list-item"><span class="check-icon">✓</span><span>Accessible securely from anywhere via WireGuard mesh</span></li>
+            <li class="feature-list-item"><span class="check-icon">✓</span><span>Automated nightly snapshot replication</span></li>
+          </ul>
         </div>
-
-        <!-- Layer 2: Core Pillars -->
-        <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-xs); border-top: 2px solid var(--brand);">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-            <span class="label-mono" style="font-size: 0.7rem;">LAYER 02</span>
-            <span class="mono-tag" style="background: var(--brand); color: #fff;">OPERATIONS</span>
-          </div>
-          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Managed Business Pillars</h3>
-          <p style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 12px;">
-            Encrypted file collaboration, multi-branch ERP, finance, internal war rooms, customer desk, living SOPs, and OCR indexing. Linked to your existing business email domain.
-          </p>
-          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--brand);">
-            ✓ 7 Core Pillars · Zero Per-Seat Fees
-          </div>
-        </div>
-
-        <!-- Layer 3: Automation & AI -->
-        <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-xs);">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-            <span class="label-mono" style="font-size: 0.7rem;">LAYER 03</span>
-            <span class="mono-tag">INTELLIGENCE</span>
-          </div>
-          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Workflow Engine & Private AI</h3>
-          <p style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 12px;">
-            Deterministic approval workflows via mobile messaging and email. Sovereign natural-language AI queries across historical contracts with zero data egress to public LLMs.
-          </p>
-          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #059669;">
-            ✓ Air-Gapped AI · Kenya DPA Safe
-          </div>
+        <div style="background: var(--surface-alt); padding: 12px 14px; border-left: 2px solid var(--brand); font-size: 0.82rem; color: var(--ink-secondary); margin-top: auto;">
+          <strong>Best For:</strong> Legal practices, financial advisory, corporate headquarters, and remote-first workforces.
         </div>
       </div>
 
-      <!-- Deployment Topologies (Cloud Node vs On-Premises Appliance) -->
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; border-top: 1px solid var(--border); padding-top: 2rem;">
+      <!-- Model 2: Hybrid -->
+      <div class="card-elevated" id="hybrid" style="border-top: 3px solid #059669; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between;">
         <div>
-          <span class="label-mono" style="color: var(--brand);">DEPLOYMENT MODE A</span>
-          <h3 style="font-size: 1.25rem; margin: 4px 0 8px 0;">Dedicated Sovereign Cloud Node</h3>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6;">
-            Hosted on single-tenant virtualized nodes located in tier-3 African data centers. Isolated kernel, dedicated static IP, and unmetered gigabit bandwidth for distributed teams.
+          <div class="card-top">
+            <span class="label-mono">MODEL 02</span>
+            <span class="mono-tag" style="background: rgba(5,150,105,0.08); color: #059669; border-color: rgba(5,150,105,0.2);">HYBRID ARCHITECTURE</span>
+          </div>
+          <h2 style="font-size: 1.4rem; margin: 8px 0 10px 0;">Hybrid Mesh Architectures</h2>
+          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.65; margin-bottom: 1.25rem;">
+            The optimal combination of high-speed cloud accessibility for mobile executives and on-premises edge appliances for high-volume branch hubs. Branches operate locally while continuously synchronizing with head office.
+          </p>
+          <ul class="feature-list" style="font-size: 0.86rem; margin-bottom: 1.5rem;">
+            <li class="feature-list-item"><span class="check-icon" style="color: #059669;">✓</span><span>Centralized cloud ledger synchronized with branch appliances</span></li>
+            <li class="feature-list-item"><span class="check-icon" style="color: #059669;">✓</span><span>Local branch speed with zero internet latency on large files</span></li>
+            <li class="feature-list-item"><span class="check-icon" style="color: #059669;">✓</span><span>Asynchronous delta sync during network reconnections</span></li>
+            <li class="feature-list-item"><span class="check-icon" style="color: #059669;">✓</span><span>Head-office real-time oversight of all regional hubs</span></li>
+          </ul>
+        </div>
+        <div style="background: var(--surface-alt); padding: 12px 14px; border-left: 2px solid #059669; font-size: 0.82rem; color: var(--ink-secondary); margin-top: auto;">
+          <strong>Best For:</strong> Multi-branch distributors, logistics fleets with regional depots, and growing commercial groups.
+        </div>
+      </div>
+
+      <!-- Model 3: On-Premise -->
+      <div class="card-elevated" id="on-premise" style="border-top: 3px solid #0284c7; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div class="card-top">
+            <span class="label-mono">MODEL 03</span>
+            <span class="mono-tag" style="background: rgba(2,132,199,0.08); color: #0284c7; border-color: rgba(2,132,199,0.2);">ON-PREMISES APPLIANCE</span>
+          </div>
+          <h2 style="font-size: 1.4rem; margin: 8px 0 10px 0;">Turnkey On-Premises Appliances</h2>
+          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.65; margin-bottom: 1.25rem;">
+            Ultra-compact, enterprise-grade hardware appliances deployed directly inside your office or clinical facility. Delivers complete operational continuity through fiber cuts, with encrypted offsite replication for disaster recovery.
+          </p>
+          <ul class="feature-list" style="font-size: 0.86rem; margin-bottom: 1.5rem;">
+            <li class="feature-list-item"><span class="check-icon" style="color: #0284c7;">✓</span><span>100% operational continuity during local ISP fiber cuts</span></li>
+            <li class="feature-list-item"><span class="check-icon" style="color: #0284c7;">✓</span><span>Full custody and physical retention of critical business records</span></li>
+            <li class="feature-list-item"><span class="check-icon" style="color: #0284c7;">✓</span><span>Silent, low-power enterprise hardware with NVMe RAID storage</span></li>
+            <li class="feature-list-item"><span class="check-icon" style="color: #0284c7;">✓</span><span>Automated offsite encrypted disaster recovery replication</span></li>
+          </ul>
+        </div>
+        <div style="background: var(--surface-alt); padding: 12px 14px; border-left: 2px solid #0284c7; font-size: 0.82rem; color: var(--ink-secondary); margin-top: auto;">
+          <strong>Best For:</strong> Healthcare clinics, medical diagnostic centers, industrial facilities, and data-sensitive organizations.
+        </div>
+      </div>
+    </div>
+
+    <!-- Architectural Principles: Long-Term Adaptability -->
+    <div style="background: #ffffff; border: 1px solid var(--border); padding: 2.5rem; margin-bottom: 4rem; box-shadow: 0 4px 20px rgba(17,19,23,0.03);">
+      <span class="label-mono" style="color: var(--brand);">ENGINEERING PRINCIPLES</span>
+      <h2 style="margin-top: 6px; margin-bottom: 1.5rem;">Architectures Designed for Long-Term Adaptability</h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+        <div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Non-Proprietary Open Standards</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; margin: 0;">
+            All system configurations, databases (PostgreSQL, MariaDB), and file formats use standard, non-proprietary enterprise schemas engineered for long-term adaptability as your organisational needs evolve.
           </p>
         </div>
         <div>
-          <span class="label-mono" style="color: #059669;">DEPLOYMENT MODE B</span>
-          <h3 style="font-size: 1.25rem; margin: 4px 0 8px 0;">On-Premises InsightBox™ Appliance</h3>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6;">
-            Ultra-compact mini-PC appliance installed directly in your office. Operates seamlessly on local LAN during nationwide fiber cable cuts, syncing nightly to secondary offsite vaults.
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Continuous Operational Governance</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; margin: 0;">
+            Regardless of delivery model, Julz Insight manages the operating environment: continuous container health telemetry, OS-level security hardening, automated certificate renewals, and daily backup verification under a 99.9% availability SLA.
+          </p>
+        </div>
+        <div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">Scalable Infrastructure Investment</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; margin: 0;">
+            Acquire infrastructure that scales with your organisation under predictable flat managed retainers. You can grow from 15 to 100 team members across multiple locations without recurring per-seat penalties.
           </p>
         </div>
       </div>
@@ -98,22 +118,17 @@
     <!-- The 4-Step Zero-Downtime Deployment Roadmap -->
     {{ partial "home/roadmap.html" . }}
 
-    <!-- Interactive Tabs Showcase -->
-    <div style="margin-top: 4rem;">
-      {{ partial "home/interactive-tabs.html" . }}
-    </div>
-
     <!-- Direct Strategic CTA -->
-    <div style="background: var(--dark-void); color: #ffffff; padding: 3rem; border-radius: var(--radius-sm); margin-top: 4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+    <div style="background: var(--dark-void); color: #ffffff; padding: 3rem; border-radius: var(--radius-sm); margin-top: 4.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
       <div style="max-width: 600px;">
-        <span class="label-mono" style="color: var(--brand-light);">READY FOR SOVEREIGN INFRASTRUCTURE?</span>
-        <h2 style="color: #ffffff; font-size: 1.75rem; margin: 8px 0 12px 0;">Request a Custom Architecture Blueprint.</h2>
+        <span class="label-mono" style="color: var(--brand-light);">EVALUATING YOUR DEPLOYMENT MODEL?</span>
+        <h2 style="color: #ffffff; font-size: 1.75rem; margin: 8px 0 12px 0;">Request a Business Infrastructure Assessment.</h2>
         <p style="color: var(--dark-text-muted); font-size: 0.95rem; line-height: 1.6;">
-          Stephen Ajulu will review your active software dependencies, map your data topology, and deliver a fixed-price sovereign roadmap.
+          Principal Systems Architect Stephen Ajulu will evaluate your active software dependencies, analyze branch connectivity, and define your optimal delivery architecture.
         </p>
       </div>
       <button type="button" class="btn btn-primary" data-open-booking style="padding: 0.95rem 2rem; font-size: 1rem; background: #ffffff; color: #111317; border-color: #ffffff;">
-        Schedule Architecture Review
+        Request Infrastructure Assessment
       </button>
     </div>
   </div>

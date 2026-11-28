@@ -1,10 +1,10 @@
 ---
-title: "Sovereign Systems Architecture"
-description: "A technical and executive overview of Julz Insight's single-tenant infrastructure topology, hybrid deployment modes, and 99% uptime operational governance."
-hero_eyebrow: "TECHNICAL BLUEPRINT"
-category: "ARCHITECTURE"
+title: "Infrastructure Delivery Models: Cloud, Hybrid, and On-Premise"
+description: "A technical overview of Julz Insight's delivery models: Cloud, Hybrid, and On-Premise architectures explained as deployment options aligned with business requirements."
+hero_eyebrow: "DEPLOYMENT FLEXIBILITY"
+category: "INFRASTRUCTURE"
 ---
 
-Julz Insight designs and maintains single-tenant, sovereign operational platforms engineered specifically for African enterprise resilience. 
+Julz Insight designs, provisions, and manages business operating environments across three proven infrastructure delivery models: **Cloud**, **Hybrid**, and **On-Premise**.
 
-Unlike public multi-tenant clouds where your confidential records share virtual environments with millions of unknown entities, Julz Insight provisions completely isolated environments owned by your business.
+We evaluate deployment models not as rigid ideologies, but as pragmatic engineering decisions based on your organisation's branch topology, data governance obligations, network latency, and operational continuity requirements.

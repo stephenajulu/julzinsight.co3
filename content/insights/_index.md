@@ -1,7 +1,7 @@
 ---
-title: "Engineering Insights & Strategic Technology Essays"
-description: "Architectural perspectives, financial models, and infrastructure strategies for forward-thinking African enterprise leaders."
-hero_eyebrow: "THOUGHT LEADERSHIP"
+title: "Systems Engineering Insights & Strategic Briefs"
+description: "Architectural perspectives, operational models, and infrastructure strategies for high-performing African enterprise leaders."
+hero_eyebrow: "EXECUTIVE PERSPECTIVES"
 ---
 
-Independent architectural analyses from Stephen Ajulu and the Julz Insight engineering network on cloud economics, private AI deployment, data sovereignty, and modernizing business infrastructure.
+Independent architectural briefs from Stephen Ajulu and the Julz Insight engineering team on scalable infrastructure economics, applied enterprise AI, business continuity, and modern operating environments.

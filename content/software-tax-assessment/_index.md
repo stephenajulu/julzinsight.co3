@@ -1,10 +1,12 @@
 ---
-title: "Interactive Software Tax Assessment"
-description: "Calculate how much recurring capital your organization leaks to foreign SaaS providers, per-seat licensing traps, and currency exchange shocks."
-hero_eyebrow: "EXECUTIVE FINANCIAL TOOL"
+title: "Business Infrastructure TCO & Financial Efficiency Model"
+description: "Quantify the operational and financial impact of consolidating fragmented software subscriptions into a unified managed business infrastructure."
+hero_eyebrow: "EXECUTIVE TCO EVALUATION"
 category: "ASSESSMENT"
+aliases:
+  - "/assessment/"
 ---
 
-Most African businesses silently lose 50% to 70% of their technology budget to compounding per-seat SaaS subscriptions billed in escalating US Dollars.
+Growing organisations frequently accumulate overlapping software subscriptions across office tools, cloud storage, CRM, accounting, and messaging.
 
-Use our interactive financial model below to calculate your estimated annual software tax burn and discover the capital your business retains by migrating to Julz Insight sovereign infrastructure.
+Use our interactive financial model below to calculate your estimated annual technology expenditure and evaluate the capital retained by transitioning to a unified, managed business operating environment.

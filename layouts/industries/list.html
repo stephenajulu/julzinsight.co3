@@ -1,0 +1,81 @@
+{{ define "main" }}
+<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+  <div class="container" style="max-width: 1080px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
+      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <span> / </span>
+      <span style="color: var(--brand);">Industries</span>
+    </nav>
+
+    <header style="max-width: 860px; margin-bottom: 3.5rem;">
+      <span class="label-mono">{{ or .Params.hero_eyebrow "TAILORED OPERATING ENVIRONMENTS" }}</span>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
+      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65;">
+        {{ .Description }}
+      </p>
+    </header>
+
+    <!-- Industries Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 4.5rem;">
+      {{- range .Pages -}}
+        <article class="card-elevated" style="padding: 2.25rem; border: 1px solid var(--border); background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="card-top" style="margin-bottom: 0.75rem;">
+              <span class="label-mono" style="color: var(--brand); font-size: 0.72rem;">{{ or .Params.industry_sector "INDUSTRY ENVIRONMENT" }}</span>
+              {{- if .Params.badge -}}
+                <span class="mono-tag" style="background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.7rem; padding: 2px 8px;">{{ .Params.badge }}</span>
+              {{- end -}}
+            </div>
+            <h2 style="font-size: 1.4rem; margin-bottom: 10px;">
+              <a href="{{ .Permalink }}" style="color: var(--ink); text-decoration: none;">{{ .Title }}</a>
+            </h2>
+            <p style="font-size: 0.95rem; color: var(--ink-secondary); line-height: 1.65; margin-bottom: 1.5rem;">
+              {{ .Description }}
+            </p>
+
+            <div style="background: var(--surface-alt); padding: 14px; border: 1px solid var(--border); margin-bottom: 1.5rem;">
+              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); text-transform: uppercase; display: block; margin-bottom: 4px;">KEY OPERATIONAL CAPABILITIES</span>
+              <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: var(--ink);">
+                {{- range .Params.key_outcomes -}}
+                  <li>✓ {{ . }}</li>
+                {{- end -}}
+              </ul>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--border); padding-top: 1rem; margin-top: auto;">
+            <a href="{{ .Permalink }}" class="nav-link" style="font-size: 0.88rem; color: var(--brand); font-weight: 600;">
+              View Industry Operating Environment &rarr;
+            </a>
+          </div>
+        </article>
+      {{- end -}}
+    </div>
+
+    <!-- Assessment Callout Card -->
+    <div style="padding: 2.75rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(17,19,23,0.05); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
+      <div>
+        <span class="label-mono" style="color: var(--brand);">SPECIALIZED OPERATIONAL REQUIREMENTS?</span>
+        <h3 style="margin-top: 8px; margin-bottom: 8px;">Request an Industry Infrastructure Assessment</h3>
+        <p style="font-size: 0.95rem; color: var(--ink-muted); margin: 0; line-height: 1.6; max-width: 640px;">
+          Explore how Julz Insight configures an operating environment specifically aligned with your sector's regulatory standards, multi-branch workflow, and data custody needs.
+        </p>
+      </div>
+      <div style="flex-shrink: 0;">
+        <button type="button" class="btn btn-primary" data-open-booking style="white-space: nowrap; padding: 0.95rem 1.75rem;">
+          Request Infrastructure Assessment
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@media (max-width: 768px) {
+  div[style*="grid-template-columns: 1fr auto"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+{{ end }}

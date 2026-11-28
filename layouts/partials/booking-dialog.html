@@ -1,18 +1,18 @@
 <dialog id="booking-modal" class="booking-modal" aria-labelledby="modal-title" aria-modal="true">
   <div class="modal-header">
     <div>
-      <span class="label-mono">DIRECT ADVISORY BOOKING</span>
-      <h3 id="modal-title" style="font-size: 1.25rem; margin-top: 4px;">Book a Strategy Call with Stephen Ajulu</h3>
+      <span class="label-mono">BUSINESS INFRASTRUCTURE ASSESSMENT</span>
+      <h3 id="modal-title" style="font-size: 1.25rem; margin-top: 4px;">Request an Infrastructure Assessment</h3>
     </div>
     <button type="button" class="modal-close-btn" data-close-booking aria-label="Close dialog">✕</button>
   </div>
 
   <div class="dialog-tabs-bar" role="tablist">
     <button type="button" class="dialog-tab-btn is-active" data-dialog-tab="calendar" role="tab" aria-selected="true">
-      📅 Select Live Time (Cal.com)
+      📅 Select Available Time
     </button>
     <button type="button" class="dialog-tab-btn" data-dialog-tab="form" role="tab" aria-selected="false">
-      📝 Send Diagnostic Details
+      📝 Submit Assessment Details
     </button>
   </div>
 
@@ -20,7 +20,7 @@
     <!-- Panel 1: Live Cal.com Calendar -->
     <div data-dialog-panel="calendar" style="display: block;">
       <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1rem;">
-        Select an available 20-minute strategy session directly with <strong>Stephen Ajulu</strong>, Founder & Principal Systems Architect:
+        Select an open 20-minute executive session directly with <strong>Stephen Ajulu</strong>, Principal Systems Architect, to evaluate your organisation's operational infrastructure requirements:
       </p>
       <!-- Cal inline embed code begins -->
       <div style="width:100%;height:520px;overflow:auto;min-height:500px;" id="my-cal-inline-discovery-strategy-call-with-stephen"></div>
@@ -44,50 +44,50 @@
     <!-- Panel 2: Diagnostic Intake Form -->
     <div data-dialog-panel="form" style="display: none;">
       <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
-        Prefer submitting your details first? Fill out this brief diagnostic form and Stephen will review your infrastructure requirements and confirm your session.
+        Prefer submitting your specifications in advance? Outline your current systems and operational priorities below for an executive review:
       </p>
 
       <form action="https://formspree.io/f/advisory@julzinsight.com" method="POST" id="intake-form">
         <div class="form-group">
-          <label for="intake-name" class="form-label">Full Name & Role / Title *</label>
-          <input type="text" id="intake-name" name="name" required class="form-input" placeholder="e.g. John Doe, Managing Director">
+          <label for="intake-name" class="form-label">Full Name & Executive Title *</label>
+          <input type="text" id="intake-name" name="name" required class="form-input" placeholder="e.g. Stephen Kariuki, Managing Director">
         </div>
 
         <div class="form-group">
-          <label for="intake-org" class="form-label">Company Name & Website *</label>
-          <input type="text" id="intake-org" name="organization" required class="form-input" placeholder="e.g. Acme Logistics, acmelogistics.co.ke">
+          <label for="intake-org" class="form-label">Organisation Name & Domain *</label>
+          <input type="text" id="intake-org" name="organization" required class="form-input" placeholder="e.g. Apex Logistics, apexlogistics.co.ke">
         </div>
 
         <div class="form-group">
           <label for="intake-phone" class="form-label">Direct Mobile / Phone Number *</label>
-          <input type="tel" id="intake-phone" name="phone" required class="form-input" placeholder="e.g. +254 712 345 678 (for calendar invite confirmation)">
+          <input type="tel" id="intake-phone" name="phone" required class="form-input" placeholder="e.g. +254 712 345 678 (for session confirmation)">
         </div>
 
         <div class="form-group">
-          <label for="intake-team-size" class="form-label">How many staff use computers / smartphones in daily operations? *</label>
+          <label for="intake-team-size" class="form-label">Organisation Size / Active Computer Users *</label>
           <select id="intake-team-size" name="team_size" required class="form-select">
-            <option value="1-5">1 – 5 Employees</option>
-            <option value="6-15" selected>6 – 15 Employees</option>
-            <option value="16-50">16 – 50 Employees</option>
-            <option value="50+">50+ Employees</option>
+            <option value="1-10">1 – 10 Staff</option>
+            <option value="11-25" selected>11 – 25 Staff</option>
+            <option value="26-75">26 – 75 Staff</option>
+            <option value="75+">75+ Staff (Multi-Branch / Enterprise)</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="intake-bottleneck" class="form-label">What is your #1 operational or software frustration right now? *</label>
-          <textarea id="intake-bottleneck" name="frustration" rows="3" required class="form-textarea" placeholder="e.g. Lost files across messaging groups, escalating per-seat software bills, manual approval bottlenecks, lack of inventory visibility..."></textarea>
+          <label for="intake-bottleneck" class="form-label">Primary Operational or Infrastructure Priority *</label>
+          <textarea id="intake-bottleneck" name="priority" rows="3" required class="form-textarea" placeholder="e.g. Unifying fragmented departmental records, automating manual approvals, multi-branch ERP coordination, establishing reliable offline business continuity..."></textarea>
         </div>
 
         <div style="display: flex; gap: 12px; margin-top: 1.5rem;">
           <button type="submit" class="btn btn-primary" style="flex: 1;">
-            Submit Diagnostic & Request Invite
+            Submit Assessment Request
           </button>
           <button type="button" class="btn btn-outline" data-close-booking>
             Cancel
           </button>
         </div>
         <p style="font-size: 0.72rem; color: var(--ink-dim); margin-top: 10px; text-align: center;">
-          Zero spam. Strictly an engineering diagnostic session, not a high-pressure sales pitch.
+          Strictly a structured architectural evaluation. We evaluate systems topology, operational workflows, and deployment feasibility.
         </p>
       </form>
     </div>

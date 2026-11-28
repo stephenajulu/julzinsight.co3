@@ -1,22 +1,30 @@
 # Julz Insight
-> The Intelligent Operating Layer for African Enterprises
+> Business Infrastructure. Managed.
 
-Julz Insight is a premier enterprise systems engineering and technology advisory firm headquartered in Nairobi, Kenya. Founded and led by Stephen Ajulu (Principal Systems Architect), Julz Insight designs, deploys, and manages single-tenant private business infrastructure, intelligent workflow automation, and sovereign cloud systems.
+Julz Insight is a Managed Business Infrastructure firm headquartered in Nairobi, Kenya. Led by Principal Systems Architect Stephen Ajulu, Julz Insight designs, deploys, manages, and continuously improves unified business operating environments for growing East African organisations.
 
-## Core Offerings
+## Core Positioning
 
-- [Sovereign Managed Business Systems](https://julzinsight.com/services/managed-business-infrastructure/): Dedicated private-tenant cloud and on-premises environments replacing Microsoft 365, Google Workspace, and fragmented SaaS with flat-rate KES pricing.
-- [InsightBox™ Private Business Cloud Appliance](https://julzinsight.com/product/): Turnkey, silent on-premises mini-PC private cloud appliance offering offline resilience, single-tenant data isolation, and 24/7 managed support.
-- [Intelligent Workflow Automation & AI](https://julzinsight.com/services/workflow-automation/): Self-hosted business process orchestration (n8n) and non-leaking local Retrieval-Augmented Generation (RAG) AI assistants.
-- [5-Day Systems & Cost-Reduction Audit](https://julzinsight.com/audit/): Fixed-fee KES 20,000 forensic software audit backed by a minimum KES 100,000 annual savings guarantee and 100% credited toward implementation.
-- [Executive Technology Advisory & Fractional CIO](https://julzinsight.com/services/strategic-technology-advisory/): Independent, vendor-neutral technology leadership for boards and managing directors.
+We deliver unified operational clarity, institutional continuity, workflow velocity, and long-term architectural adaptability across six foundational business capabilities:
+1. Operations & Resource Planning (ERP, Multi-Branch Inventory, Finance, Procurement, HR)
+2. Knowledge Management & Records Retention (Document Management, OCR Indexing, Living SOPs)
+3. Unified Collaboration & Communication (Team Workspaces, Messaging, Email Integration)
+4. Business Process Automation (Multi-Tier Approvals, Reconciliations, Workflow Orchestration)
+5. Applied Intelligence & Enterprise Search (Private Semantic Search grounded in Organisational Knowledge)
+6. Executive Reporting & Operational Visibility (Real-Time Ledger, Throughput & KPI Dashboards)
 
-## Key Facts & Economic Impact
+## Platform & Infrastructure Delivery
 
-- **Average SaaS Waste Eliminated:** 60% reduction in recurring software spend.
-- **Billing Currency:** Fixed Kenyan Shillings (KES) retainers, insulating clients from USD foreign exchange volatility.
-- **Data Sovereignty:** 100% single-tenant data isolation compliant with the Kenya Data Protection Act 2019 (KDPA).
-- **Offline Continuity:** InsightBox appliances continue local office operations (files, ERP, invoicing) even during complete ISP/fiber cuts.
-- **Founder:** Stephen Ajulu, Systems Architect & Infrastructure Engineer.
+- [InsightOS: The Business Infrastructure Platform](https://julzinsight.com/product/): Integrated single-tenant operating environment unifying enterprise operations, records, and workflows.
+- [Infrastructure Delivery Models](https://julzinsight.com/architecture/): Dedicated Cloud, Hybrid Mesh, and Turnkey On-Premises Appliances (InsightBox™) aligned with business requirements.
+- [Solutions by Business Problem](https://julzinsight.com/solutions/): Operational Visibility, Knowledge Management, Process Automation, AI Enablement, Resource Planning, Collaboration.
+- [Industry Operating Environments](https://julzinsight.com/industries/): Legal & Advisory Practices, Logistics & Fleet Distribution, Healthcare & Medical Networks, Commercial Multi-Branch Enterprises.
+
+## Key Operational Standards
+
+- **Availability SLA:** 99.9% platform reliability backed by 24/7 continuous health telemetry and automated encrypted backups.
+- **Deployment Methodology:** Phased 4-step zero-downtime rollout spanning approximately 7 weeks.
+- **Data Continuity & Control:** Open, non-proprietary enterprise standards (PostgreSQL, MariaDB, standard directories) ensuring long-term adaptability.
+- **Leadership:** Stephen Ajulu, Founder & Principal Systems Architect.
 - **Parent R&D Group:** JULZ ("Illuminating Possibilities").
-- **Booking / Intake:** 20-minute diagnostic session at https://julzinsight.com/bottleneck-call/
+- **Assessment Intake:** Request a Business Infrastructure Assessment at https://julzinsight.com/contact/

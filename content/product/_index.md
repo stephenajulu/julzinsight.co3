@@ -1,24 +1,36 @@
 ---
-title: "InsightBox™ Private Business Cloud Appliance"
-description: "Turnkey private cloud mini-PC appliance bringing enterprise-grade sovereign systems, collaboration, and automation directly into customer premises with single-tenant data sovereignty."
-hero_eyebrow: "MANAGED HARDWARE APPLIANCE"
+title: "InsightOS: The Business Infrastructure Platform"
+description: "An integrated operating environment designed for executive clarity, operational continuity, and scalable business execution. Available via dedicated cloud nodes or on-premises turnkey appliances."
+hero_eyebrow: "THE BUSINESS INFRASTRUCTURE PLATFORM"
 price_setup: "From KES 85,000"
 price_monthly: "From KES 22,000 / month"
-category: "PRODUCT"
-badge: "HARDWARE"
+category: "PLATFORM"
+badge: "OPERATING ENVIRONMENT"
 ---
 
-## What is InsightBox™?
+## What is InsightOS?
 
-**InsightBox™** is Julz Insight’s fully managed private cloud appliance. It packages enterprise-grade business systems, document collaboration platforms, automated workflows, and non-leaking private AI capabilities directly into an ultra-compact, whisper-quiet on-premises appliance.
+**InsightOS** is Julz Insight's Business Infrastructure Platform. It is not merely a dashboard or an internal portal—it is a complete, managed operating environment that coordinates your organisation's enterprise planning, digital records, team collaboration, and automated workflows.
 
-Unlike traditional servers that demand full-time internal IT system administrators, expensive air-conditioned server rooms, and complex maintenance contracts, InsightBox is delivered as a turnkey appliance deployed, secured, updated, backed up, and supported 24/7 by Julz Insight.
+Instead of navigating five separate SaaS subscriptions with different logins, fragmented data schemas, and conflicting reports, InsightOS unifies your company's core operations under one secure perimeter with centralized Single Sign-On (SSO).
 
 ---
 
-## Why On-Premises with Julz Insight?
+## Operating Environment Architecture
 
-1. **True Digital Sovereignty:** Your sensitive financial records, client legal briefs, and intellectual property remain inside your physical building—completely immune to foreign cloud subpoena or public provider outages.
-2. **Offline Continuity Mode:** Even if undersea fiber cables are cut or your local ISP suffers an outage, your internal office network continues operating. Staff can collaborate on files, update inventory, issue receipts, and search records seamlessly over the local LAN.
-3. **Zero Per-Seat License Creep:** Adding 25 new team members does not increase your software licensing cost. You own your computing capacity.
-4. **Automated Remote Protection:** Nightly encrypted snapshot deltas are synchronized to an off-site secondary sovereign vault, ensuring instant disaster recovery in the event of hardware theft or physical damage.
+Every InsightOS environment delivers an integrated foundation:
+
+1. **Operations & Resource Planning:** Integrated general ledger, invoicing, multi-branch inventory tracking, supplier purchasing, and payroll.
+2. **Knowledge & Records Retention:** Encrypted document repository with automated optical character recognition (OCR) and structured Standard Operating Procedures (SOPs).
+3. **Structured Team Collaboration:** Departmental project channels, direct communication, and real-time spreadsheet collaboration.
+4. **Workflow Orchestration:** Automated multi-tier approval routing, billing synchronizations, and operational notifications.
+5. **Applied Enterprise Intelligence:** Private, non-leaking semantic search allowing staff to query organizational history with zero data egress.
+
+---
+
+## Deployment Options: Cloud or Turnkey Appliance
+
+InsightOS delivers complete deployment flexibility aligned with your operational requirements:
+
+* **Dedicated Cloud Deployment:** Hosted on single-tenant virtualized nodes in tier-III African data centers for distributed, multi-location, and remote-first teams.
+* **On-Premises Appliance (InsightBox™):** Deployed on an ultra-compact, silent mini-PC appliance directly within your office or clinic for guaranteed offline continuity through local fiber disruptions.
