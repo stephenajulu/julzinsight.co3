@@ -1,41 +1,74 @@
 ---
 title: "Business Process Automation & Applied Intelligence"
-description: "Eliminate repetitive manual tasks, automate multi-tier approval workflows, and deploy private enterprise intelligence grounded in organizational knowledge."
+description: "Eliminate repetitive manual tasks, automate multi-tier approval workflows, and deploy private enterprise intelligence grounded strictly in internal knowledge."
 hero_eyebrow: "PROCESS ORCHESTRATION"
 price_setup: "From KES 45,000"
 price_monthly: "From KES 8,500 / month"
 duration: "5 to 14 Business Days"
+assurance: "Deterministic Audit Trails"
 category: "AUTOMATION"
 badge: "AI-ENABLED"
+pillars_eyebrow: "AUTOMATION CAPABILITIES"
+pillars_heading: "Converting Manual Coordination Into Automated Velocity"
+pillars:
+  - code: "FLOW 01 · APPROVALS"
+    title: "Multi-Tier Routing"
+    desc: "Route purchase requisitions, leave requests, and capital disbursements directly to decision-makers based on exact budget rules."
+  - code: "FLOW 02 · RECONCILIATION"
+    title: "Financial Synchronization"
+    desc: "Match bank feeds, mobile money transactions, and supplier invoices against purchase orders automatically."
+  - code: "FLOW 03 · ONBOARDING"
+    title: "End-to-End Client Handoffs"
+    desc: "Contract execution triggers automatic account setup, secure folder creation, billing schedules, and team notifications."
+  - code: "FLOW 04 · INVENTORY"
+    title: "Threshold Intelligence"
+    desc: "Low stock levels generate supplier purchase order drafts and notify branch managers before stockouts occur."
+  - code: "FLOW 05 · SEARCH"
+    title: "Private Semantic Retrieval"
+    desc: "Natural-language enterprise search retrieving answers grounded strictly in executed contracts and internal SOPs."
+  - code: "FLOW 06 · COMPLIANCE"
+    title: "Immutable Audit Logging"
+    desc: "Every automated decision, approval sign-off, and ledger sync records verified timestamps and user credentials."
+tiers:
+  - id: "departmental-sprint"
+    badge: "SPRINT"
+    name: "Departmental Workflow Sprint"
+    summary: "Automate up to 3 high-impact operational workflows across a specific team or department."
+    setup: "KES 45,000"
+    monthly: "KES 8,500 / month"
+    features:
+      - "Up to 3 core cross-system workflows"
+      - "Lead intake & CRM dispatch automation"
+      - "Automated invoice & billing reconciliation"
+      - "Managerial mobile approval alerts"
+      - "24/7 execution health monitoring"
+  - id: "operations-auto-pilot"
+    badge: "MOST POPULAR"
+    popular: true
+    name: "Operations Orchestration Engine"
+    summary: "Up to 8 multi-step cross-departmental pipelines uniting sales, procurement, finance, and logistics."
+    setup: "KES 95,000"
+    monthly: "KES 15,000 / month"
+    features:
+      - "Up to 8 cross-departmental workflows"
+      - "End-to-end client onboarding sequences"
+      - "Multi-tier PO & procurement budget checks"
+      - "Automated low-stock replenishment triggers"
+      - "Executive exception escalation alerts"
+  - id: "private-ai"
+    badge: "APPLIED AI"
+    name: "Applied Enterprise AI Assistant"
+    summary: "Private semantic search and document synthesis grounded exclusively in your company archives."
+    setup: "From KES 150,000"
+    monthly: "Tailored Retainer"
+    features:
+      - "Local Retrieval-Augmented Generation (RAG)"
+      - "Zero data egress to public third-party AI"
+      - "Role-governed departmental query access"
+      - "Clickable citations to source PDFs & SOPs"
+      - "Optional InsightBox™ NPU local inference"
 ---
 
-## Executive Overview
+## Deterministic Reliability Without Manual Chasing
 
-Growing organisations lose thousands of productive hours each year to manual coordination, disconnected spreadsheets, and chasing approvals across disparate communication channels.
-
-Julz Insight designs, deploys, and manages self-hosted workflow orchestration engines that link your departments, systems, and operational checkpoints into an automated, 24/7 operating workflow. We transform manual friction into verified, deterministic business velocity.
-
----
-
-## Automation Tiers
-
-### 1. Departmental Workflow Sprint
-* **Investment:** KES 45,000 Deployment · KES 8,500 / month Managed Retainer
-* **Capacity:** Up to 3 high-impact core business workflows
-* **Examples:**
-  * **Lead Intake & Customer Routing:** Web inquiry &rarr; CRM entry &rarr; Team dispatch alert &rarr; Instant confirmation.
-  * **Financial Reconciliation:** Transaction submission &rarr; Automated invoice generation &rarr; Dispatch &rarr; Ledger update.
-  * **HR Administration:** Leave requisition &rarr; Multi-tier managerial approval &rarr; Calendar update &rarr; Payroll sync.
-
-### 2. Operations Orchestration Engine
-* **Investment:** KES 95,000 Deployment · KES 15,000 / month Managed Retainer
-* **Capacity:** Up to 8 cross-departmental multi-step workflows
-* **Examples:**
-  * **End-to-End Client Onboarding:** Contract execution &rarr; Client account creation &rarr; Secure folder provisioning &rarr; Welcome package dispatch &rarr; Billing schedule initialization.
-  * **Procurement & Requisition Approval:** Departmental request &rarr; Budget rule verification &rarr; Automated Purchase Order dispatch to vendor &rarr; Warehouse receiving notification.
-  * **Inventory Threshold Intelligence:** Minimum stock alert &rarr; Supplier purchase order generation &rarr; Executive authorization request &rarr; Real-time multi-branch stock sync.
-
-### 3. Applied Enterprise Intelligence & Semantic Search
-* **Investment:** From KES 150,000 Deployment · Tailored Retainer
-* **Architecture:** Non-Leaking Local Retrieval-Augmented Generation (RAG)
-* **Description:** A private, intelligent enterprise query engine grounded strictly in your organisation's internal SOPs, contracts, diagnostic guides, and historical records. Operates within your dedicated environment with zero data leakage to public third-party AI models.
+Growing enterprises lose thousands of productive hours each year to spreadsheet re-entry and disconnected approval chases. Julz Insight builds, hosts, and continuously maintains dedicated workflow engines that bridge your departments into a predictable, 24/7 operating pipeline—while preserving strict confidentiality across every automated transaction and AI query.

@@ -4,30 +4,52 @@ description: "Leverage applied intelligence across company knowledge to retrieve
 hero_eyebrow: "SOLUTION · APPLIED INTELLIGENCE"
 challenge_category: "DATA SECURITY & CAPABILITY"
 challenge_summary: "Enterprises want to harness artificial intelligence to accelerate knowledge retrieval and customer service, but risk exposing confidential corporate contracts and customer records to public cloud models."
-badge: "SOVEREIGN AI"
+solution_summary: "Private retrieval-augmented AI operating strictly inside your single-tenant environment, citing verified internal records with zero external data exposure."
+badge: "APPLIED AI"
+outcomes:
+  - label: "KNOWLEDGE QUERIES"
+    metric: "Sub-Second Answers"
+    desc: "Natural-language responses cited directly from internal SOPs and agreements."
+  - label: "DATA EXPOSURE"
+    metric: "Zero Public Egress"
+    desc: "Corporate documents never leave your operating environment or train external models."
+  - label: "ACCESS GOVERNANCE"
+    metric: "Permission-Aware"
+    desc: "AI responses strictly obey departmental role access policies."
+before_list:
+  - "Staff spending hours reading dense contracts and historical project archives"
+  - "Risk of confidential client information pasted into public AI chatbots"
+  - "Generic AI answers hallucinated without grounding in company records"
+after_list:
+  - "Plain-English query interface retrieving verified internal records in seconds"
+  - "100% isolated private execution compliant with KDPA, GDPR, and HIPAA"
+  - "Source-cited answers drawn exclusively from approved company documentation"
+architecture_flow:
+  - step: "STAGE 01 · SYNC"
+    title: "Continuous Document Sync"
+    desc: "New contracts, manuals, and policies index automatically inside your private database."
+  - step: "STAGE 02 · EMBED"
+    title: "Local Vector Indexing"
+    desc: "Semantic embeddings generate locally inside your single-tenant perimeter."
+  - step: "STAGE 03 · QUERY"
+    title: "Permission-Filtered Search"
+    desc: "Employee asks a question; the engine filters strictly to authorized records."
+  - step: "STAGE 04 · CITE"
+    title: "Grounded Executive Answer"
+    desc: "Delivers concise synthesis paired with clickable citations to original documents."
+capabilities_included:
+  - title: "Private Semantic Search Engine"
+    desc: "Understand context and meaning—not just exact keyword matches—across thousands of PDFs and records."
+  - title: "Contract & Clause Synthesis"
+    desc: "Rapidly compare supplier terms, indemnification clauses, and historical pricing proposals."
+  - title: "Departmental SOP Assistant"
+    desc: "Instant answers to operational, clinical, or HR policy questions grounded in approved manuals."
+  - title: "Dedicated Local Compute Option"
+    desc: "Run inference on dedicated cloud instances or directly inside the InsightBox™ Enterprise NPU."
 ---
 
-## The Business Problem
+## Practical Business Intelligence Grounded in Your Own Knowledge
 
-Artificial intelligence offers transformative productivity advantages: synthesizing dense legal agreements, retrieving operational answers from historical records, and drafting client correspondence.
+High-performing teams need instant, dependable answers—not generic internet summaries. When an operations coordinator asks *"What is our standard SLA warranty for freight clients?"*, the answer must come strictly from your company's executed policies.
 
-However, entering confidential customer data, financial forecasts, medical records, or litigation briefs into public commercial AI chatbots creates severe data custody violations and breaches privacy regulations such as the Kenya Data Protection Act 2019. Public models frequently ingest uploaded text to train future models, destroying corporate confidentiality.
-
----
-
-## The Managed Infrastructure Solution
-
-Julz Insight deploys **Applied Enterprise Intelligence** operating entirely within your organisation's dedicated single-tenant infrastructure:
-
-* **Non-Leaking Local Retrieval (RAG):** The indexing system, vector database, and inference models execute within your private environment—no company text ever leaves your perimeter.
-* **Instant Document Semantic Search:** Staff can ask natural-language questions (e.g., *"What is our standard indemnification clause for logistics contracts?"* or *"Summarize the supplier warranty terms for Depot 2"*) and receive precise answers with document citations in seconds.
-* **Zero Public Model Training:** Your corporate records, contracts, and correspondence are never exposed to external commercial vendors or used to train third-party models.
-* **Role-Governed Query Access:** Enterprise AI respects existing folder and role permissions—junior associates cannot query executive compensation or confidential board minutes.
-
----
-
-## Business Outcomes Delivered
-
-1. **Massive Productivity Gains:** Staff locate answers and synthesize complex documentation in seconds, bypassing hours of manual reading.
-2. **Absolute Data Protection:** Full compliance with corporate confidentiality standards and national data protection frameworks.
-3. **Protected Intellectual Capital:** Proprietary trade secrets, operating procedures, and pricing strategies remain strictly private.
+Julz Insight implements **Applied Enterprise Intelligence** directly inside your managed business operating environment. Your teams gain the productivity velocity of modern AI search while preserving complete confidentiality, auditability, and compliance.

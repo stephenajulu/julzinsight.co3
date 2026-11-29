@@ -58,7 +58,7 @@
 
   /* Dimensions & Grid */
   --site-max-width: 1280px;
-  --header-height: 76px;
+  --header-height: 88px;
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -229,9 +229,15 @@ a {
 }
 
 .brand-logo-img {
-  height: 28px;
+  height: 46px;
   width: auto;
   display: block;
+}
+
+@media (max-width: 480px) {
+  .brand-logo-img {
+    height: 36px;
+  }
 }
 
 .nav-desktop {
@@ -1378,6 +1384,99 @@ dialog.booking-modal::backdrop {
     color: #a3bffa;
     font-size: 0.65rem;
   }
+}
+
+/* Prose & Custom Page Content Typography */
+.page-content h2, .prose h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+.page-content h2:first-child, .prose h2:first-child {
+  margin-top: 0;
+}
+.page-content h3, .prose h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+.page-content p, .prose p {
+  margin-bottom: 1.25rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+.page-content ul, .prose ul, .page-content ol, .prose ol {
+  margin: 0 0 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.page-content li, .prose li {
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+.page-content blockquote, .prose blockquote {
+  background: var(--brand-subtle);
+  border-left: 4px solid var(--brand);
+  padding: 1.25rem 1.5rem;
+  margin: 1.75rem 0;
+  font-style: italic;
+  color: var(--ink);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+}
+.page-content hr, .prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+.page-content table, .prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+.page-content th, .prose th {
+  background: var(--surface-alt);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  padding: 0.9rem 1.15rem;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+.page-content td, .prose td {
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-secondary);
+}
+
+/* Custom Layout Utilities */
+.legal-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .legal-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.25rem;
+  position: relative;
 }
 
 /* View Transitions */

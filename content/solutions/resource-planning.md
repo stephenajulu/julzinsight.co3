@@ -4,30 +4,52 @@ description: "Coordinate finance, multi-branch inventory, supplier procurement, 
 hero_eyebrow: "SOLUTION · OPERATIONS"
 challenge_category: "SYSTEM FRAGMENTATION"
 challenge_summary: "Separate accounting software, branch spreadsheets, and manual stock ledgers prevent leadership from seeing accurate, real-time numbers across locations."
+solution_summary: "One integrated multi-branch operational ledger synchronizing accounting, warehouse stock, supplier purchasing, CRM, and payroll automatically."
 badge: "UNIFIED LEDGER"
+outcomes:
+  - label: "INVENTORY ACCURACY"
+    metric: "0% Branch Variance"
+    desc: "Real-time multi-warehouse stock counts synchronized across every depot."
+  - label: "MONTH-END CLOSE"
+    metric: "14 Days → 24 Hours"
+    desc: "Continuous automated ledger postings eliminate month-end backlog."
+  - label: "PROCUREMENT CONTROL"
+    metric: "100% Budget Enforced"
+    desc: "Every branch purchase order matched against approved budget rules."
+before_list:
+  - "Each branch maintaining disconnected desktop accounting and Excel stock lists"
+  - "Sales teams promising inventory already committed at another warehouse"
+  - "Weeks spent reconciling VAT invoices, delivery notes, and receipts"
+after_list:
+  - "Unified chart of accounts consolidating all branches in real time"
+  - "Live multi-depot inventory reservations linked directly to sales orders"
+  - "Integrated procurement, payroll, and statutory tax compliance built in"
+architecture_flow:
+  - step: "STAGE 01 · ORDER"
+    title: "Sales & Reservation"
+    desc: "Customer order confirms available branch stock and reserves items immediately."
+  - step: "STAGE 02 · DISPATCH"
+    title: "Automated Delivery Note"
+    desc: "Warehouse receives digital picking instructions and captures customer sign-off."
+  - step: "STAGE 03 · INVOICE"
+    title: "Tax-Compliant Billing"
+    desc: "Electronic invoice issues automatically and posts directly to customer receivables."
+  - step: "STAGE 04 · RECONCILE"
+    title: "Ledger & Cash Visibility"
+    desc: "Payments match invoices automatically, updating group financial statements."
+capabilities_included:
+  - title: "Multi-Currency Financial Ledger"
+    desc: "Complete general ledger, accounts payable/receivable aging, tax reporting, and automated bank feeds."
+  - title: "Multi-Warehouse Stock Control"
+    desc: "Track serial numbers, batches, expiry dates, inter-branch transfers, and automated reorder levels."
+  - title: "Standardized Procurement Engine"
+    desc: "Material requests, vendor quotations, purchase order approvals, and three-way receipt matching."
+  - title: "Integrated HR & Payroll"
+    desc: "Employee directories, leave approvals, attendance tracking, and statutory payroll posting."
 ---
 
-## The Business Problem
+## One Cohesive Operational Backbone
 
-Growing multi-branch operations frequently run on fragmented software islands: one tool for retail POS, another for accounting, separate spreadsheets for warehouse stock, and paper requisition slips for purchasing.
+Fragmented accounting tools were never designed to coordinate multi-branch physical inventory, fleet procurement, and automated tax invoicing at scale. When branches run separate systems, leadership operates without a unified financial picture.
 
-This disconnection produces daily friction: warehouse teams ship stock that finance has not billed, branch managers order duplicate supplies, and management must wait weeks for accountants to reconcile month-end numbers.
-
----
-
-## The Managed Infrastructure Solution
-
-Julz Insight configures and operates an **Integrated Enterprise Resource Planning (ERP) Environment** tailored for multi-branch African operations:
-
-* **Real-Time Financial Ledger:** Unified chart of accounts, multi-currency invoicing, VAT and statutory tax reporting, accounts receivable aging, and automated payment receipts.
-* **Multi-Warehouse Inventory Control:** Real-time stock counts across physical branches, serialized asset tracking, automated stock valuation (FIFO/Moving Average), and minimum threshold reorder alerts.
-* **Integrated Procurement:** Standardized purchase requisitions, automated vendor comparison, Purchase Order generation, and three-way matching against goods receipts.
-* **Human Resources & Payroll:** Centralized employee records, attendance tracking, leave management, and automated payslip generation mapped directly into the general ledger.
-
----
-
-## Business Outcomes Delivered
-
-1. **Real-Time Operational Inventory:** Complete visibility into stock across all locations eliminates costly over-ordering and stockouts.
-2. **Accelerated Month-End Close:** Financial reconciliation occurs continuously, reducing month-end closing from two weeks to 24 hours.
-3. **Tighter Cost Control:** Standardized procurement workflows ensure every purchase order adheres to approved budgetary limits.
+Julz Insight configures and manages a cohesive **Enterprise Resource Planning (ERP) Environment** tailored to East African multi-branch operations—uniting sales, warehouse, procurement, HR, and finance into one dependable ledger.

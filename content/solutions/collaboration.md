@@ -4,32 +4,52 @@ description: "Equip teams with purpose-built workspaces, project channels, and r
 hero_eyebrow: "SOLUTION · COLLABORATION"
 challenge_category: "COMMUNICATION CHAOS"
 challenge_summary: "Company communications are scattered across personal mobile messaging apps and bloated email threads, creating endless distraction, lost files, and severe security exposure."
+solution_summary: "Structured enterprise messaging channels, collaborative office editing, and seamless corporate email linking under centralized identity governance."
 badge: "STRUCTURED WORKSPACE"
+outcomes:
+  - label: "ACCESS GOVERNANCE"
+    metric: "1-Click Offboarding"
+    desc: "Revoke access to every channel and file immediately upon staff departure."
+  - label: "FILE CONTINUITY"
+    metric: "Zero Lost Attachments"
+    desc: "Work directly on live shared documents instead of emailing v1/v2 copies."
+  - label: "CHANNEL FOCUS"
+    metric: "Departmental Clarity"
+    desc: "Structured project war rooms separate official work from personal chat."
+before_list:
+  - "Sensitive contracts and client pricing sent over personal mobile chat groups"
+  - "Multiple conflicting spreadsheet copies floating across email replies"
+  - "Former staff retaining full company chat histories on personal phones"
+after_list:
+  - "Dedicated internal team channels and searchable project war rooms"
+  - "Real-time collaborative editing inside your browser with live version history"
+  - "Unified login integrating corporate email, calendars, files, and team chat"
+architecture_flow:
+  - step: "STAGE 01 · AUTHENTICATE"
+    title: "Single Sign-On Entry"
+    desc: "Staff sign in once with MFA to access workspaces, channels, and shared files."
+  - step: "STAGE 02 · COORDINATE"
+    title: "Focused Team Channels"
+    desc: "Departmental spaces keep operational decisions organized by topic and project."
+  - step: "STAGE 03 · CO-AUTHOR"
+    title: "Live Document Editing"
+    desc: "Multiple team members edit proposals, spreadsheets, and reports simultaneously."
+  - step: "STAGE 04 · RETAIN"
+    title: "Archived History"
+    desc: "All conversations and file versions stay permanently in the organisation's custody."
+capabilities_included:
+  - title: "Organisational Discussion Channels"
+    desc: "Public departmental rooms, private leadership channels, threaded replies, and encrypted file sharing."
+  - title: "Real-Time Collaborative Office Suite"
+    desc: "Browser-based document, spreadsheet, and presentation editing with zero conflicting file copies."
+  - title: "Seamless Email Integration"
+    desc: "Connects your existing domain email and calendars directly into your unified workspace."
+  - title: "Omnichannel Customer Support Inbox"
+    desc: "Consolidate website chat and client inquiries into a shared, auditable team support desk."
 ---
 
-## The Business Problem
+## Structured Collaboration Built for Growing Organisations
 
-When organisations conduct official business across personal consumer messaging apps, two major hazards emerge:
+Consumer messaging groups work for small informal teams, but rapidly break down as headcount grows. Crucial decisions vanish beneath off-topic messages, attachments expire, and leadership loses control over where company data resides.
 
-First, professional focus deteriorates as business discussions compete with personal group notifications. Important customer instructions and project files get buried beneath social chatter.
-
-Second, severe security and compliance exposure arises. When an employee leaves the company, they retain confidential client conversations and documents on their personal phone, with no mechanism for corporate recovery or offboarding.
-
----
-
-## The Managed Infrastructure Solution
-
-Julz Insight deploys **Unified Enterprise Collaboration Workspaces** designed for professional focus and rigorous information governance:
-
-* **Organisational Discussion Spaces:** Departmental channels, topic-specific war rooms, and direct team messaging with persistent, searchable conversation history.
-* **Real-Time Collaborative Office Suite:** Teams collaborate simultaneously on spreadsheets, word documents, and presentations directly within their private browser environment.
-* **Corporate Email Integration:** Connects existing corporate domain email seamlessly into the workspace, allowing staff to view shared calendars, files, and messages in one place.
-* **Instant Offboarding Governance:** When an employee departs, administrators revoke access across all communication channels, documents, and records with a single click.
-
----
-
-## Business Outcomes Delivered
-
-1. **Reclaimed Focus & Productivity:** Eliminates consumer messaging distractions, consolidating business conversations into organized departmental workspaces.
-2. **Permanent Message & File History:** All project decisions, client briefs, and files remain searchable and securely retained within the company's custody.
-3. **Clean Offboarding:** Full security compliance when staffing changes occur, ensuring corporate discussions never leave with former employees.
+Julz Insight equips your teams with structured, focused **Collaboration & Communication Workspaces**—connecting real-time discussion, live co-authoring, and corporate email inside one governed operating environment.

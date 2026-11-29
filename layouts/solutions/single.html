@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
-  <div class="container" style="max-width: 920px;">
+  <div class="container" style="max-width: 1060px;">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
       <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
@@ -10,34 +10,128 @@
       <span style="color: var(--brand);">{{ .Title }}</span>
     </nav>
 
+    <!-- Hero Header -->
     <header style="margin-bottom: 3.5rem;">
-      <span class="label-mono">{{ or .Params.hero_eyebrow "BUSINESS PROBLEM & SOLUTION" }}</span>
-      <h1 style="margin-top: 10px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
-      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65;">
+      <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap;">
+        <span class="label-mono">{{ or .Params.hero_eyebrow "MANAGED BUSINESS SOLUTION" }}</span>
+        {{- if .Params.badge -}}
+          <span class="mono-tag" style="background: var(--brand-subtle); color: var(--brand); border-color: var(--brand-border); font-weight: 600;">{{ .Params.badge }}</span>
+        {{- end -}}
+      </div>
+      <h1 style="margin-top: 8px; margin-bottom: 1.25rem; max-width: 900px;">{{ .Title }}</h1>
+      <p style="font-size: 1.22rem; color: var(--ink-secondary); line-height: 1.65; max-width: 840px; text-wrap: balance;">
         {{ .Description }}
       </p>
 
-      {{- if .Params.challenge_summary -}}
-        <div style="margin-top: 2rem; padding: 1.5rem; background: #ffffff; border: 1px solid var(--border); border-left: 4px solid #dc2626; box-shadow: 0 4px 16px rgba(17,19,23,0.03);">
-          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #dc2626; font-weight: 700; display: block; margin-bottom: 4px;">THE OPERATIONAL CHALLENGE</span>
-          <p style="font-size: 0.95rem; color: var(--ink); margin: 0; line-height: 1.6;">
-            {{ .Params.challenge_summary }}
-          </p>
+      <!-- Verified Outcome Metrics Strip -->
+      {{- if .Params.outcomes -}}
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 2.25rem;">
+          {{- range .Params.outcomes -}}
+            <div style="background: #ffffff; border: 1px solid var(--border); border-top: 3px solid var(--brand); padding: 1.25rem 1.5rem; box-shadow: 0 4px 16px rgba(17,19,23,0.04);">
+              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block; text-transform: uppercase;">{{ .label }}</span>
+              <strong style="font-family: var(--font-serif); font-size: 1.55rem; color: var(--brand); display: block; margin: 4px 0;">{{ .metric }}</strong>
+              <span style="font-size: 0.8rem; color: var(--ink-muted); line-height: 1.4; display: block;">{{ .desc }}</span>
+            </div>
+          {{- end -}}
         </div>
       {{- end -}}
     </header>
 
-    <div class="page-content" style="font-size: 1.05rem; line-height: 1.8; color: var(--ink-secondary);">
-      {{ .Content }}
-    </div>
+    <!-- Problem vs. Solution Contrast Cards -->
+    {{- if or .Params.challenge_summary .Params.before_list -}}
+      <div class="before-after-grid" style="margin-bottom: 4rem;">
+        <div class="before-card">
+          <span class="label-mono" style="color: #dc2626; font-size: 0.72rem; margin-bottom: 10px;">THE FRAGMENTED STATE</span>
+          <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: #7f1d1d;">Operational Challenge</h3>
+          {{- if .Params.challenge_summary -}}
+            <p style="font-size: 0.92rem; color: #7f1d1d; line-height: 1.6; margin-bottom: 1rem;">
+              {{ .Params.challenge_summary }}
+            </p>
+          {{- end -}}
+          {{- if .Params.before_list -}}
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: #7f1d1d;">
+              {{- range .Params.before_list -}}
+                <li>✕ {{ . }}</li>
+              {{- end -}}
+            </ul>
+          {{- end -}}
+        </div>
+
+        <div class="after-card">
+          <span class="label-mono" style="color: #059669; font-size: 0.72rem; margin-bottom: 10px;">THE MANAGED STATE</span>
+          <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: #064e3b;">Unified Solution Outcome</h3>
+          {{- if .Params.solution_summary -}}
+            <p style="font-size: 0.92rem; color: #064e3b; line-height: 1.6; margin-bottom: 1rem;">
+              {{ .Params.solution_summary }}
+            </p>
+          {{- end -}}
+          {{- if .Params.after_list -}}
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: #064e3b;">
+              {{- range .Params.after_list -}}
+                <li>✓ {{ . }}</li>
+              {{- end -}}
+            </ul>
+          {{- end -}}
+        </div>
+      </div>
+    {{- end -}}
+
+    <!-- Visual Operational Flow Pipeline -->
+    {{- if .Params.architecture_flow -}}
+      <div style="background: var(--dark-void); color: #ffffff; padding: clamp(2rem, 4vw, 3rem); border-radius: var(--radius-sm); margin-bottom: 4rem;">
+        <div style="margin-bottom: 2rem;">
+          <span class="label-mono" style="color: #a78bfa;">SYSTEM EXECUTION PIPELINE</span>
+          <h2 style="color: #ffffff; font-size: 1.65rem; margin-top: 6px;">How It Operates End-to-End</h2>
+        </div>
+
+        <div class="pipeline-grid">
+          {{- range .Params.architecture_flow -}}
+            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem; border-radius: var(--radius-xs); display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #a78bfa; font-weight: 700; display: block; margin-bottom: 8px;">{{ .step }}</span>
+                <h3 style="color: #ffffff; font-size: 1.08rem; margin-bottom: 8px;">{{ .title }}</h3>
+                <p style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.55; margin: 0;">{{ .desc }}</p>
+              </div>
+            </div>
+          {{- end -}}
+        </div>
+      </div>
+    {{- end -}}
+
+    <!-- Core Functional Modules Grid -->
+    {{- if .Params.capabilities_included -}}
+      <div style="margin-bottom: 4rem;">
+        <div style="margin-bottom: 1.75rem;">
+          <span class="label-mono" style="color: var(--brand);">INCLUDED CAPABILITIES</span>
+          <h2 style="margin-top: 6px; font-size: 1.75rem;">What Is Configured &amp; Managed for Your Team</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+          {{- range .Params.capabilities_included -}}
+            <div class="card-elevated" style="padding: 1.75rem;">
+              <h3 style="font-size: 1.15rem; margin-bottom: 8px; color: var(--ink);">{{ .title }}</h3>
+              <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; margin: 0;">{{ .desc }}</p>
+            </div>
+          {{- end -}}
+        </div>
+      </div>
+    {{- end -}}
+
+    <!-- Deep Architectural Brief Prose -->
+    {{- if .Content -}}
+      <div style="background: #ffffff; border: 1px solid var(--border); padding: clamp(2rem, 4vw, 3.25rem); box-shadow: 0 6px 24px rgba(17,19,23,0.03); margin-bottom: 4rem;">
+        <div class="page-content" style="font-size: 1.04rem; line-height: 1.8;">
+          {{ .Content }}
+        </div>
+      </div>
+    {{- end -}}
 
     <!-- Executive Assessment CTA Card -->
-    <div style="margin-top: 4.5rem; padding: 2.75rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(17,19,23,0.05); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
+    <div style="padding: 2.75rem; background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--brand); box-shadow: 0 8px 30px rgba(17,19,23,0.05); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
       <div>
         <span class="label-mono" style="color: var(--brand);">RESOLVE THIS CHALLENGE</span>
         <h3 style="margin-top: 8px; margin-bottom: 8px;">Request a Business Infrastructure Assessment</h3>
         <p style="font-size: 0.95rem; color: var(--ink-muted); margin: 0; line-height: 1.6; max-width: 600px;">
-          Evaluate how this solution maps to your current operational topology in a structured 20-minute diagnostic session with Principal Systems Architect Stephen Ajulu.
+          Evaluate how this solution integrates into your operational topology in a structured 20-minute consultation with Principal Systems Architect Stephen Ajulu.
         </p>
       </div>
       <div style="flex-shrink: 0;">
