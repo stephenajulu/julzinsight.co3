@@ -1,9 +1,9 @@
 ---
-title: "InsightOS™ Platform & InsightBox™ Turnkey Mini-PC"
-description: "An integrated business operating environment delivered via dedicated cloud nodes or the InsightBox™—a purpose-built, pre-configured mini-PC appliance ready to run out of the box."
-hero_eyebrow: "PLATFORM & TURNKEY HARDWARE APPLIANCE"
+title: "InsightOS Platform"
+description: "Managed business infrastructure unified into a single operating platform—featuring the InsightOS Dashboard, 8 integrated enterprise systems, and the custom-built InsightBox™ mini-PC powered by Minisforum UM890 Pro high-tier hardware."
+hero_eyebrow: "THE BUSINESS INFRASTRUCTURE PLATFORM"
 price_setup: "From KES 85,000"
 price_monthly: "From KES 22,000 / month"
-category: "PLATFORM & HARDWARE"
-badge: "PRE-CONFIGURED & TURNKEY"
+category: "PLATFORM"
+badge: "INSIGHTOS & INSIGHTBOX™"
 ---
