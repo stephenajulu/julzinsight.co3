@@ -3,7 +3,7 @@
   <div class="container">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
       <span> / </span>
       <span style="color: var(--brand);">{{ .Title }}</span>
     </nav>
@@ -32,7 +32,7 @@
       {{- range $paginator.Pages -}}
         <article class="card-elevated" style="display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 0;">
           {{- if .Params.image -}}
-            <a href="{{ .Permalink }}" style="display: block; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #0f1115; border-bottom: 1px solid var(--border);">
+            <a href="{{ .RelPermalink }}" style="display: block; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #0f1115; border-bottom: 1px solid var(--border);">
               <img src="{{ .Params.image | relURL }}" 
                    alt="{{ .Title }}" 
                    style="width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-medium);"
@@ -49,7 +49,7 @@
                 {{- end -}}
               </div>
               <h3 style="font-size: 1.25rem; margin-bottom: 10px; line-height: 1.35;">
-                <a href="{{ .Permalink }}" style="color: var(--ink);">{{ .Title }}</a>
+                <a href="{{ .RelPermalink }}" style="color: var(--ink);">{{ .Title }}</a>
               </h3>
               <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
                 {{ .Description }}
@@ -58,7 +58,7 @@
             
             <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-family: var(--font-mono); color: var(--ink-dim);">
               <span>{{ .ReadingTime }} min read · {{ .Date.Format "Jan 2, 2006" }}</span>
-              <a href="{{ .Permalink }}" class="nav-link" style="font-size: 0.85rem; color: var(--brand); font-weight: 600; padding: 0;">
+              <a href="{{ .RelPermalink }}" class="nav-link" style="font-size: 0.85rem; color: var(--brand); font-weight: 600; padding: 0;">
                 Read Article &rarr;
               </a>
             </div>

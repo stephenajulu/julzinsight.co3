@@ -3,7 +3,7 @@
   <div class="container">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
       <span> / </span>
       <span style="color: var(--brand);">Case Studies</span>
     </nav>
@@ -29,7 +29,7 @@
             </div>
 
             <h3 style="font-size: 1.3rem; margin-bottom: 10px; line-height: 1.35;">
-              <a href="{{ .Permalink }}" style="color: var(--ink);">{{ .Title }}</a>
+              <a href="{{ .RelPermalink }}" style="color: var(--ink);">{{ .Title }}</a>
             </h3>
 
             <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.5rem;">
@@ -49,7 +49,7 @@
             {{ end }}
           </div>
 
-          <a href="{{ .Permalink }}" class="nav-link" style="font-size: 0.88rem; color: var(--brand); font-weight: 600; margin-top: auto; padding: 0;">
+          <a href="{{ .RelPermalink }}" class="nav-link" style="font-size: 0.88rem; color: var(--brand); font-weight: 600; margin-top: auto; padding: 0;">
             Read Full Executive Brief &rarr;
           </a>
         </article>

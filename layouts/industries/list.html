@@ -3,7 +3,7 @@
   <div class="container" style="max-width: 1080px;">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
       <span> / </span>
       <span style="color: var(--brand);">Industries</span>
     </nav>
@@ -28,7 +28,7 @@
               {{- end -}}
             </div>
             <h2 style="font-size: 1.4rem; margin-bottom: 10px;">
-              <a href="{{ .Permalink }}" style="color: var(--ink); text-decoration: none;">{{ .Title }}</a>
+              <a href="{{ .RelPermalink }}" style="color: var(--ink); text-decoration: none;">{{ .Title }}</a>
             </h2>
             <p style="font-size: 0.95rem; color: var(--ink-secondary); line-height: 1.65; margin-bottom: 1.5rem;">
               {{ .Description }}
@@ -45,7 +45,7 @@
           </div>
 
           <div style="border-top: 1px solid var(--border); padding-top: 1rem; margin-top: auto;">
-            <a href="{{ .Permalink }}" class="nav-link" style="font-size: 0.88rem; color: var(--brand); font-weight: 600;">
+            <a href="{{ .RelPermalink }}" class="nav-link" style="font-size: 0.88rem; color: var(--brand); font-weight: 600;">
               View Industry Operating Environment &rarr;
             </a>
           </div>

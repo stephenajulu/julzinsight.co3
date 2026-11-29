@@ -1,5 +1,5 @@
 baseURL: "https://julzinsight.com/"
-title: "Julz Insight — Sovereign Managed Business Infrastructure"
+title: "Julz Insight — Business Infrastructure. Managed."
 languageCode: "en-us"
 enableRobotsTXT: true
 relativeURLs: true
@@ -22,9 +22,9 @@ markup:
 
 params:
   siteName: "Julz Insight"
-  tagline: "The Intelligent Operating Layer for African Enterprises"
-  subtagline: "AI-Ready Sovereign Managed Business Infrastructure & Systems"
-  description: "Julz Insight designs, deploys, and manages private-tenant business systems, workflow automation, and sovereign cloud infrastructure for ambitious organisations across Africa and beyond."
+  tagline: "Business Infrastructure. Managed."
+  subtagline: "The Operating System for Growing Organisations"
+  description: "Julz Insight designs, deploys, manages, and continuously improves unified business operating environments—bringing enterprise planning, digital records, team collaboration, and automated workflows into one cohesive platform."
   brandColor: "#542bff"
   brandColorDark: "#431ecc"
   brandColorLight: "#7c55ff"

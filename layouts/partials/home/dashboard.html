@@ -3,120 +3,98 @@
      ========================================================================== -->
 <section id="solution" data-sec="PLATFORM" class="section" style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
   <div class="container">
-    <div style="max-width: 860px; margin: 0 auto 3.5rem auto; text-align: center;">
+    <div style="max-width: 860px; margin: 0 auto 3rem auto; text-align: center;">
       <span class="label-mono" style="color: var(--brand);">THE UNIFIED OPERATING ENVIRONMENT</span>
       <h2 style="margin-top: 8px;">InsightOS: The Business Infrastructure Platform.</h2>
       <p style="color: var(--ink-secondary); font-size: 1.1rem; margin-top: 12px; line-height: 1.65; text-wrap: balance;">
-        InsightOS is not merely a dashboard or a portal—it is a complete business operating environment. It integrates enterprise planning, records management, team collaboration, and automated workflows into one cohesive, dependable foundation where every team member operates with clarity.
+        InsightOS is not merely a dashboard or a portal—it is a complete business operating environment. It integrates enterprise planning, records retention, team collaboration, and automated workflows behind one Single Sign-On perimeter.
       </p>
     </div>
 
-    <!-- Interactive Platform Mockup Card -->
-    <div style="background: #ffffff; border: 1px solid var(--border); box-shadow: 0 12px 36px rgba(17,19,23,0.06); border-radius: var(--radius-sm); overflow: hidden; max-width: 1040px; margin: 0 auto;">
-      <!-- Dashboard Top Header Bar -->
-      <div style="background: #111317; color: #ffffff; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <div style="width: 10px; height: 10px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981;"></div>
-          <span style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; color: #ffffff;">
-            INSIGHTOS OPERATING ENVIRONMENT · UNIFIED SYSTEM
-          </span>
+    <!-- Sleek Visual Dashboard Showcase -->
+    <div style="max-width: 1060px; margin: 0 auto 3.5rem auto;">
+      <div style="border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-strong); box-shadow: 0 20px 50px rgba(17,19,23,0.1); background: #0f131f;">
+        <img src="{{ "images/product/insightos-dashboard-mockup.png" | relURL }}" 
+             alt="InsightOS Dashboard showing Enterprise SAML Single Sign-On, AI command bar, live financial & operational KPIs, and 8 core system workspaces" 
+             style="width: 100%; height: auto; display: block;"
+             loading="lazy">
+      </div>
+    </div>
+
+    <!-- Six Foundational Operating Capabilities (SVG Icon Lockups) -->
+    <div style="max-width: 1060px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem;">
+        <!-- Capability 1 -->
+        <div style="background: #ffffff; border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-xs); display: flex; gap: 14px; align-items: flex-start;">
+          <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(84,43,255,0.08); color: var(--brand); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div>
+            <strong style="font-size: 0.95rem; color: var(--ink); display: block; margin-bottom: 2px;">Records &amp; Document Retention</strong>
+            <span style="font-size: 0.82rem; color: var(--ink-muted); line-height: 1.45; display: block;">Centralized digital records, real-time collaboration, and structured file retention.</span>
+          </div>
         </div>
-        <div style="display: flex; align-items: center; gap: 1rem; font-family: var(--font-mono); font-size: 0.75rem; color: #94a3b8;">
-          <span style="background: rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 4px; color: #a78bfa;">SSO IDENTITY: GOVERNED</span>
-          <span>PLATFORM SLA: 99.9% MANAGED</span>
+
+        <!-- Capability 2 -->
+        <div style="background: #ffffff; border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-xs); display: flex; gap: 14px; align-items: flex-start;">
+          <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(5,150,105,0.08); color: #059669; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div>
+            <strong style="font-size: 0.95rem; color: var(--ink); display: block; margin-bottom: 2px;">Operations &amp; Resource Planning</strong>
+            <span style="font-size: 0.82rem; color: var(--ink-muted); line-height: 1.45; display: block;">Integrated ledger, multi-branch inventory, supplier procurement, and payroll.</span>
+          </div>
+        </div>
+
+        <!-- Capability 3 -->
+        <div style="background: #ffffff; border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-xs); display: flex; gap: 14px; align-items: flex-start;">
+          <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(2,132,199,0.08); color: #0284c7; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div>
+            <strong style="font-size: 0.95rem; color: var(--ink); display: block; margin-bottom: 2px;">Team Collaboration &amp; Comms</strong>
+            <span style="font-size: 0.82rem; color: var(--ink-muted); line-height: 1.45; display: block;">Organisational discussion spaces, departmental channels, and project coordination.</span>
+          </div>
+        </div>
+
+        <!-- Capability 4 -->
+        <div style="background: #ffffff; border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-xs); display: flex; gap: 14px; align-items: flex-start;">
+          <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(234,88,12,0.08); color: #ea580c; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <strong style="font-size: 0.95rem; color: var(--ink); display: block; margin-bottom: 2px;">Process Automation Engines</strong>
+            <span style="font-size: 0.82rem; color: var(--ink-muted); line-height: 1.45; display: block;">Automated approval chains, customer dispatch notifications, and data synchronizations.</span>
+          </div>
+        </div>
+
+        <!-- Capability 5 -->
+        <div style="background: #ffffff; border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-xs); display: flex; gap: 14px; align-items: flex-start;">
+          <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(124,58,237,0.08); color: #7c3aed; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div>
+            <strong style="font-size: 0.95rem; color: var(--ink); display: block; margin-bottom: 2px;">Knowledge Management &amp; SOPs</strong>
+            <span style="font-size: 0.82rem; color: var(--ink-muted); line-height: 1.45; display: block;">Institutional knowledge base, standard operating procedures, and policies.</span>
+          </div>
+        </div>
+
+        <!-- Capability 6 -->
+        <div style="background: #ffffff; border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-xs); display: flex; gap: 14px; align-items: flex-start;">
+          <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(84,43,255,0.08); color: var(--brand); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <div>
+            <strong style="font-size: 0.95rem; color: var(--ink); display: block; margin-bottom: 2px;">Applied Intelligence &amp; Search</strong>
+            <span style="font-size: 0.82rem; color: var(--ink-muted); line-height: 1.45; display: block;">Instant semantic search across historical records, invoices, contracts, and company knowledge.</span>
+          </div>
         </div>
       </div>
 
-      <!-- At-a-Glance Operational Metrics Bar -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--border); border-bottom: 1px solid var(--border);">
-        <div style="background: #ffffff; padding: 1.25rem 1.5rem;">
-          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block; margin-bottom: 4px;">OPERATIONS & PLANNING</span>
-          <div style="font-size: 1.25rem; font-weight: 700; color: var(--ink);">Synchronized</div>
-          <span style="font-size: 0.75rem; color: #059669; font-weight: 600;">ERP, Invoicing & Inventory Aligned</span>
-        </div>
-        <div style="background: #ffffff; padding: 1.25rem 1.5rem;">
-          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block; margin-bottom: 4px;">PROCESS AUTOMATION</span>
-          <div style="font-size: 1.25rem; font-weight: 700; color: var(--brand);">14 Active Workflows</div>
-          <span style="font-size: 0.75rem; color: var(--ink-muted);">Automated Multi-Tier Approvals</span>
-        </div>
-        <div style="background: #ffffff; padding: 1.25rem 1.5rem;">
-          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block; margin-bottom: 4px;">INSTITUTIONAL MEMORY</span>
-          <div style="font-size: 1.25rem; font-weight: 700; color: var(--ink);">2,840 Assets Indexed</div>
-          <span style="font-size: 0.75rem; color: #059669; font-weight: 600;">Contracts, SOPs & Records Retained</span>
-        </div>
-        <div style="background: #ffffff; padding: 1.25rem 1.5rem;">
-          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block; margin-bottom: 4px;">MANAGED INFRASTRUCTURE</span>
-          <div style="font-size: 1.25rem; font-weight: 700; color: #059669;">99.9% Availability</div>
-          <span style="font-size: 0.75rem; color: var(--ink-muted);">Continuous Proactive Monitoring</span>
-        </div>
-      </div>
-
-      <!-- Six Foundational Operating Capabilities -->
-      <div style="padding: 2rem;">
-        <div style="margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: baseline;">
-          <strong style="font-size: 0.92rem; color: var(--ink); text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-mono);">
-            UNIFIED OPERATIONAL CAPABILITIES · SINGLE ACCESS PERIMETER
-          </strong>
-          <span style="font-size: 0.75rem; color: var(--ink-dim); font-family: var(--font-mono);">
-            Granular Role Governance (RBAC)
-          </span>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
-          <!-- Capability 1 -->
-          <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-xs); display: flex; gap: 14px; align-items: flex-start;">
-            <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(84,43,255,0.1); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">📁</div>
-            <div>
-              <strong style="font-size: 0.95rem; color: var(--ink); display: block; margin-bottom: 2px;">Records & Document Retention</strong>
-              <span style="font-size: 0.8rem; color: var(--ink-muted); line-height: 1.45; display: block;">Centralized digital records, real-time collaboration, and structured file retention.</span>
-            </div>
-          </div>
-
-          <!-- Capability 2 -->
-          <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-xs); display: flex; gap: 14px; align-items: flex-start;">
-            <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(5,150,105,0.1); color: #059669; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">📊</div>
-            <div>
-              <strong style="font-size: 0.95rem; color: var(--ink); display: block; margin-bottom: 2px;">Operations & Resource Planning</strong>
-              <span style="font-size: 0.8rem; color: var(--ink-muted); line-height: 1.45; display: block;">Integrated ledger, multi-branch inventory, supplier procurement, and payroll.</span>
-            </div>
-          </div>
-
-          <!-- Capability 3 -->
-          <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-xs); display: flex; gap: 14px; align-items: flex-start;">
-            <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(2,132,199,0.1); color: #0284c7; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">💬</div>
-            <div>
-              <strong style="font-size: 0.95rem; color: var(--ink); display: block; margin-bottom: 2px;">Team Collaboration & Comms</strong>
-              <span style="font-size: 0.8rem; color: var(--ink-muted); line-height: 1.45; display: block;">Organisational discussion spaces, departmental channels, and project coordination.</span>
-            </div>
-          </div>
-
-          <!-- Capability 4 -->
-          <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-xs); display: flex; gap: 14px; align-items: flex-start;">
-            <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(234,88,12,0.1); color: #ea580c; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">⚡</div>
-            <div>
-              <strong style="font-size: 0.95rem; color: var(--ink); display: block; margin-bottom: 2px;">Process Automation Engines</strong>
-              <span style="font-size: 0.8rem; color: var(--ink-muted); line-height: 1.45; display: block;">Automated approval chains, customer dispatch notifications, and data synchronizations.</span>
-            </div>
-          </div>
-
-          <!-- Capability 5 -->
-          <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-xs); display: flex; gap: 14px; align-items: flex-start;">
-            <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(124,58,237,0.1); color: #7c3aed; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">📖</div>
-            <div>
-              <strong style="font-size: 0.95rem; color: var(--ink); display: block; margin-bottom: 2px;">Knowledge Management & SOPs</strong>
-              <span style="font-size: 0.8rem; color: var(--ink-muted); line-height: 1.45; display: block;">Institutional knowledge base, standard operating procedures, and policies.</span>
-            </div>
-          </div>
-
-          <!-- Capability 6 -->
-          <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-xs); display: flex; gap: 14px; align-items: flex-start;">
-            <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(84,43,255,0.1); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">🔍</div>
-            <div>
-              <strong style="font-size: 0.95rem; color: var(--ink); display: block; margin-bottom: 2px;">Applied Intelligence & Search</strong>
-              <span style="font-size: 0.8rem; color: var(--ink-muted); line-height: 1.45; display: block;">Instant semantic search across historical records, invoices, contracts, and company knowledge.</span>
-            </div>
-          </div>
-        </div>
+      <div style="text-align: center; margin-top: 2.25rem;">
+        <a href="{{ "product/" | relURL }}" class="btn btn-outline" style="font-size: 0.9rem; padding: 0.75rem 1.5rem;">
+          Explore the Full InsightOS™ Platform &amp; InsightBox™ Appliance &rarr;
+        </a>
       </div>
     </div>
   </div>

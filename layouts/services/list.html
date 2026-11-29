@@ -3,7 +3,7 @@
   <div class="container" style="max-width: 1080px;">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
       <span> / </span>
       <span style="color: var(--brand);">What We Do</span>
     </nav>
@@ -155,13 +155,13 @@
                 {{- end -}}
               </div>
               <h3 style="font-size: 1.45rem; margin-bottom: 10px;">
-                <a href="{{ .Permalink }}" style="color: var(--ink); text-decoration: none;">{{ .Title }}</a>
+                <a href="{{ .RelPermalink }}" style="color: var(--ink); text-decoration: none;">{{ .Title }}</a>
               </h3>
               <p style="font-size: 1rem; color: var(--ink-secondary); line-height: 1.65; margin-bottom: 1.5rem;">
                 {{ .Description }}
               </p>
 
-              <a href="{{ .Permalink }}" class="btn btn-outline" style="font-size: 0.85rem; padding: 0.65rem 1.25rem; font-weight: 600;">
+              <a href="{{ .RelPermalink }}" class="btn btn-outline" style="font-size: 0.85rem; padding: 0.65rem 1.25rem; font-weight: 600;">
                 Review Engagement Scope &rarr;
               </a>
             </div>

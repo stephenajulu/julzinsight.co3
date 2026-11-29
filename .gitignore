@@ -2,6 +2,7 @@
 public/
 resources/_gen/
 .hugo_build.lock
+.hugo_bin/
 hugo_stats.json
 
 # Reference Folders

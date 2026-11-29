@@ -3,7 +3,7 @@
   <div class="container">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
       <span> / </span>
       <span style="color: var(--brand);">{{ .Title }}</span>
     </nav>
@@ -35,14 +35,14 @@
               {{- end -}}
             </div>
             <h3 style="font-size: 1.25rem; margin-bottom: 8px;">
-              <a href="{{ .Permalink }}" style="color: var(--ink);">{{ .Title }}</a>
+              <a href="{{ .RelPermalink }}" style="color: var(--ink);">{{ .Title }}</a>
             </h3>
             <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
               {{ .Description }}
             </p>
           </div>
           <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
-            <a href="{{ .Permalink }}" class="nav-link" style="font-size: 0.85rem; color: var(--brand); font-weight: 600;">
+            <a href="{{ .RelPermalink }}" class="nav-link" style="font-size: 0.85rem; color: var(--brand); font-weight: 600;">
               View Details &rarr;
             </a>
             {{- if .Params.price_kes -}}

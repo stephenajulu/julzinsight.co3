@@ -3,7 +3,7 @@
   <div class="container" style="max-width: 1140px;">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ .Site.BaseURL }}" style="color: var(--ink-muted);">Home</a>
+      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
       <span> / </span>
       <span style="color: var(--brand);">InsightOS Platform</span>
     </nav>
@@ -18,7 +18,7 @@
       </div>
       <h1 style="margin-top: 8px; margin-bottom: 1.25rem; max-width: 960px;">InsightOS™ Platform</h1>
       <p style="font-size: 1.25rem; color: var(--ink-secondary); line-height: 1.65; max-width: 880px; text-wrap: balance;">
-        Your complete managed business infrastructure, engineered as one cohesive platform. InsightOS™ unifies enterprise planning, records retention, team collaboration, workflow automation, and applied AI—accessible through the <strong>InsightOS Dashboard</strong> and deployable in the cloud or inside the purpose-built <strong>InsightBox™</strong> mini-PC.
+        Your complete managed business infrastructure, engineered as one cohesive platform. InsightOS™ unifies enterprise planning, records retention, team collaboration, workflow automation, and applied AI—connected seamlessly through the <strong>InsightOS Dashboard</strong> and deployable in the cloud or inside our custom-built <strong>InsightBox™</strong> mini-PC.
       </p>
 
       <!-- Platform Summary Telemetry Strip -->
@@ -35,8 +35,8 @@
         </div>
         <div>
           <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block;">ON-PREMISES HARDWARE</span>
-          <strong style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--ink);">InsightBox™ UM890 Pro</strong>
-          <span style="display: block; font-size: 0.78rem; color: var(--ink-muted);">Pre-configured Turnkey Mini-PC</span>
+          <strong style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--ink);">InsightBox™ Pro</strong>
+          <span style="display: block; font-size: 0.78rem; color: var(--ink-muted);">Purpose-Built Turnkey Mini-PC</span>
         </div>
         <div>
           <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block;">MANAGED CONTINUITY</span>
@@ -58,75 +58,99 @@
          SECTION 1: INSIGHTOS — MANAGED INFRASTRUCTURE AS A PLATFORM
          ===================================================================== -->
     <section id="insightos-systems" style="margin-bottom: 5.5rem; scroll-margin-top: 110px;">
-      <div style="max-width: 820px; margin-bottom: 2.5rem;">
+      <div style="max-width: 840px; margin-bottom: 2.5rem;">
         <span class="label-mono" style="color: var(--brand);">PART 01 · THE PLATFORM FOUNDATION</span>
         <h2 style="margin-top: 8px; margin-bottom: 12px;">Managed Business Infrastructure, Delivered as One Platform.</h2>
         <p style="font-size: 1.05rem; color: var(--ink-secondary); line-height: 1.7;">
-          Most growing organisations struggle not from a shortage of tools, but because their critical systems operate in isolation. <strong>InsightOS™</strong> resolves fragmentation by packaging eight essential operational systems into a single, continuously managed single-tenant environment—backed by unified user identity, automated daily backups, and strict regulatory governance.
+          Most growing organisations lose operational momentum not from a shortage of tools, but because their systems never speak to each other. <strong>InsightOS™</strong> solves fragmentation by unifying eight foundational business systems into one dedicated, continuously managed operating platform—complete with Single Sign-On, daily encrypted offsite replication, and full compliance governance.
         </p>
       </div>
 
       <!-- 8 Core Systems Architecture Grid -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem;">
         <div class="card-elevated" style="padding: 1.5rem; border-top: 3px solid var(--brand);">
-          <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand); font-weight: 700;">SYSTEM 01</span>
-          <h3 style="font-size: 1.12rem; margin: 6px 0 8px 0;">Files &amp; Docs Workspace</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand); font-weight: 700;">SYSTEM 01</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h3 style="font-size: 1.12rem; margin: 0 0 8px 0;">Files &amp; Docs Workspace</h3>
           <p style="font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">
             Encrypted company storage, real-time document and spreadsheet co-authoring, and seamless corporate email linking.
           </p>
         </div>
 
         <div class="card-elevated" style="padding: 1.5rem; border-top: 3px solid #059669;">
-          <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #059669; font-weight: 700;">SYSTEM 02</span>
-          <h3 style="font-size: 1.12rem; margin: 6px 0 8px 0;">Enterprise ERP &amp; Finance</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #059669; font-weight: 700;">SYSTEM 02</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3 style="font-size: 1.12rem; margin: 0 0 8px 0;">Enterprise ERP &amp; Finance</h3>
           <p style="font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">
             Unified general ledger, multi-branch warehouse inventory, procurement, supplier matching, invoicing, CRM, and payroll.
           </p>
         </div>
 
         <div class="card-elevated" style="padding: 1.5rem; border-top: 3px solid #0284c7;">
-          <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #0284c7; font-weight: 700;">SYSTEM 03</span>
-          <h3 style="font-size: 1.12rem; margin: 6px 0 8px 0;">Team Messaging</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #0284c7; font-weight: 700;">SYSTEM 03</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 style="font-size: 1.12rem; margin: 0 0 8px 0;">Team Messaging</h3>
           <p style="font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">
             Structured organisational discussion channels, project war rooms, direct messaging, and permanent searchable history.
           </p>
         </div>
 
         <div class="card-elevated" style="padding: 1.5rem; border-top: 3px solid #ea580c;">
-          <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #ea580c; font-weight: 700;">SYSTEM 04</span>
-          <h3 style="font-size: 1.12rem; margin: 6px 0 8px 0;">Customer Support Desk</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #ea580c; font-weight: 700;">SYSTEM 04</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </div>
+          <h3 style="font-size: 1.12rem; margin: 0 0 8px 0;">Customer Support Desk</h3>
           <p style="font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">
             Omnichannel client engagement hub routing web chat, email inquiries, and support tickets into one auditable inbox.
           </p>
         </div>
 
         <div class="card-elevated" style="padding: 1.5rem; border-top: 3px solid #7c3aed;">
-          <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #7c3aed; font-weight: 700;">SYSTEM 05</span>
-          <h3 style="font-size: 1.12rem; margin: 6px 0 8px 0;">Knowledge SOPs</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #7c3aed; font-weight: 700;">SYSTEM 05</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h3 style="font-size: 1.12rem; margin: 0 0 8px 0;">Knowledge SOPs</h3>
           <p style="font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">
             Centralized institutional handbook housing Standard Operating Procedures, training guides, and corporate policies.
           </p>
         </div>
 
         <div class="card-elevated" style="padding: 1.5rem; border-top: 3px solid #0f172a;">
-          <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #0f172a; font-weight: 700;">SYSTEM 06</span>
-          <h3 style="font-size: 1.12rem; margin: 6px 0 8px 0;">OCR Document Archive</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #0f172a; font-weight: 700;">SYSTEM 06</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg>
+          </div>
+          <h3 style="font-size: 1.12rem; margin: 0 0 8px 0;">OCR Document Archive</h3>
           <p style="font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">
             Automated optical character recognition indexing scanned contracts, court filings, and supplier receipts in seconds.
           </p>
         </div>
 
         <div class="card-elevated" style="padding: 1.5rem; border-top: 3px solid #d97706;">
-          <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #d97706; font-weight: 700;">SYSTEM 07</span>
-          <h3 style="font-size: 1.12rem; margin: 6px 0 8px 0;">Workflow Automation</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #d97706; font-weight: 700;">SYSTEM 07</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3 style="font-size: 1.12rem; margin: 0 0 8px 0;">Workflow Automation</h3>
           <p style="font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">
             Automated multi-tier approval chains, billing reconciliation, inventory triggers, and cross-departmental handoffs.
           </p>
         </div>
 
         <div class="card-elevated" style="padding: 1.5rem; border-top: 3px solid var(--brand);">
-          <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand); font-weight: 700;">SYSTEM 08</span>
-          <h3 style="font-size: 1.12rem; margin: 6px 0 8px 0;">Enterprise AI Search</h3>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--brand); font-weight: 700;">SYSTEM 08</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3 style="font-size: 1.12rem; margin: 0 0 8px 0;">Enterprise AI Search</h3>
           <p style="font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">
             Private retrieval-augmented search answering natural-language questions strictly from verified company archives.
           </p>
@@ -143,14 +167,14 @@
           <span class="label-mono" style="color: var(--brand);">PART 02 · THE UNIFIED CONTROL PLANE</span>
           <h2 style="margin-top: 8px; margin-bottom: 12px;">The InsightOS™ Dashboard: Everything Tied Together.</h2>
           <p style="font-size: 1.02rem; color: var(--ink-secondary); line-height: 1.7; margin: 0;">
-            The <strong>InsightOS Dashboard</strong> is the unified launchpad and executive telemetry layer binding all eight operational systems together. Staff sign in once through enterprise Single Sign-On (SSO) to see live operational health at a glance, query institutional records via the command bar (<code>⌘K</code>), and launch any authorized workspace with zero repeated logins.
+            The <strong>InsightOS Dashboard</strong> connects all eight operational systems behind a single entry point. Staff authenticate once through enterprise Single Sign-On (SSO) to inspect live executive KPIs at a glance, query institutional records directly from the command bar (<code>⌘K</code>), and launch any authorized workspace with zero repeated logins.
           </p>
         </div>
 
         <!-- Generated Dashboard Mockup Showcase -->
         <div style="border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-strong); box-shadow: 0 18px 45px rgba(17,19,23,0.12); background: #0f131f; margin-bottom: 2.25rem;">
           <img src="{{ "images/product/insightos-dashboard-mockup.png" | relURL }}" 
-               alt="InsightOS Dashboard Mockup showing Single Sign-On, Enterprise AI search bar, 4 executive KPI widgets, and 8 core system app icons" 
+               alt="InsightOS Dashboard showing Enterprise SAML Single Sign-On, AI command bar, Kenyan enterprise KPIs (KES 28.4M receivables), and 8 core system workspaces" 
                style="width: 100%; height: auto; display: block;"
                loading="eager"
                decoding="sync">
@@ -162,7 +186,7 @@
             <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--brand); font-weight: 700; display: block; margin-bottom: 4px;">01 · SINGLE SIGN-ON GOVERNANCE</span>
             <strong style="font-size: 0.98rem; color: var(--ink); display: block; margin-bottom: 6px;">Zero Password Fatigue</strong>
             <p style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">
-              Enterprise SAML / OIDC authentication with Multi-Factor Auth ensures staff log in once and see only modules matching their role.
+              Enterprise SAML authentication with Multi-Factor Auth ensures staff sign in once and only access modules matching their department role.
             </p>
           </div>
           <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.35rem; border-radius: var(--radius-xs);">
@@ -176,7 +200,7 @@
             <span style="font-family: var(--font-mono); font-size: 0.7rem; color: #0284c7; font-weight: 700; display: block; margin-bottom: 4px;">03 · UNIVERSAL AI COMMAND BAR</span>
             <strong style="font-size: 0.98rem; color: var(--ink); display: block; margin-bottom: 6px;">Instant Cross-System Discovery</strong>
             <p style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">
-              Ask questions across ERP ledgers, SOP manuals, and branch records directly from the top command bar without switching tabs.
+              Ask questions across ERP ledgers, SOP manuals, and branch records directly from the top search bar without switching tabs.
             </p>
           </div>
         </div>
@@ -184,24 +208,24 @@
     </section>
 
     <!-- =====================================================================
-         SECTION 3: INSIGHTBOX™ MINI-PC (MINISFORUM UM890 PRO HIGH-TIER)
+         SECTION 3: INSIGHTBOX™ MINI-PC (PURPOSE-BUILT & ALREADY SET UP)
          ===================================================================== -->
     <section id="insightbox-hardware" style="margin-bottom: 5.5rem; scroll-margin-top: 110px;">
       <div style="max-width: 880px; margin-bottom: 2.5rem;">
         <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap;">
           <span class="label-mono" style="color: var(--brand);">PART 03 · PURPOSE-BUILT ON-PREMISES HARDWARE</span>
-          <span class="mono-tag" style="background: #111317; color: #ffffff; border-color: #111317;">MINISFORUM UM890 PRO HIGH-TIER ARCHITECTURE</span>
+          <span class="mono-tag" style="background: #111317; color: #ffffff; border-color: #111317;">PRE-CONFIGURED TURNKEY APPLIANCE</span>
         </div>
-        <h2 style="margin-top: 6px; margin-bottom: 12px;">InsightBox™: Custom-Engineered Mini-PC, Delivered Pre-Configured.</h2>
+        <h2 style="margin-top: 6px; margin-bottom: 12px;">InsightBox™: Custom-Engineered Mini-PC, Already Set Up Out of the Box.</h2>
         <p style="font-size: 1.05rem; color: var(--ink-secondary); line-height: 1.7;">
-          For organisations requiring on-premises records custody or uninterrupted office continuity during ISP fiber cuts, InsightOS™ ships inside <strong>InsightBox™</strong>. Custom-built around the high-tier <strong>Minisforum UM890 Pro</strong> platform, it features a debossed titanium lid engraved with the Julz Insight crest, side CNC air-intake louvers feeding a passive/vapor-chamber Cold-Wave thermal sink, and arrives <strong>100% pre-configured and ready to run</strong>.
+          For organisations requiring on-premises records custody or uninterrupted continuity during local fiber cuts, InsightOS™ ships inside <strong>InsightBox™</strong>. Engineered to high-tier workstation specifications inside an ultra-compact anodized titanium enclosure, it features the pressed <strong>Julz Insight</strong> crest on the topside lid, precision CNC side air-intake grills feeding a passive vapor-chamber Cold-Wave thermal sink, and arrives <strong>100% pre-configured and ready to run</strong>.
         </p>
       </div>
 
       <!-- Full-Width Schematic Specification Sheet -->
       <div style="border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-strong); box-shadow: 0 16px 40px rgba(17,19,23,0.08); background: #f2f2ee; margin-bottom: 2.5rem;">
-        <img src="{{ "images/product/insightbox-um890-schematics.png" | relURL }}" 
-             alt="InsightBox Minisforum UM890 Pro High-Tier Hardware Schematics showing engraved topside crest, side intake cooling grills, vapor chamber thermal cutaway, 130x127x66.6mm dimensions, AMD Ryzen 9 8945HS, 64GB DDR5, Dual NVMe RAID, and Dual 2.5GbE LAN" 
+        <img src="{{ "images/product/insightbox-schematics.png" | relURL }}" 
+             alt="InsightBox Pro Hardware Schematics showing engraved topside Julz Insight crest, side air-intake cooling grills, vapor chamber thermal sink cutaway, 130x127x66.6mm dimensions, AMD Ryzen 9 8945HS, 64GB DDR5, Dual NVMe RAID, Dual 2.5GbE LAN, and InsightOS pre-configured" 
              style="width: 100%; height: auto; display: block;"
              loading="lazy">
       </div>
@@ -219,14 +243,14 @@
           <span class="label-mono" style="font-size: 0.68rem;">THERMAL ACOUSTICS</span>
           <h3 style="font-size: 1.1rem; margin: 6px 0 8px 0;">Side Grills &amp; Vapor Chamber</h3>
           <p style="font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">
-            Precision side air-intake louvers feed a Cold-Wave passive/vapor-chamber sink + liquid metal CPU interface for silent 24/7 operation.
+            Precision side air-intake louvers feed a Cold-Wave passive vapor-chamber sink + liquid metal thermal interface for quiet 24/7 uptime.
           </p>
         </div>
         <div class="card-elevated" style="padding: 1.5rem;">
           <span class="label-mono" style="font-size: 0.68rem;">HIGH-TIER COMPUTE</span>
           <h3 style="font-size: 1.1rem; margin: 6px 0 8px 0;">Ryzen 9 8945HS + 64GB DDR5</h3>
           <p style="font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">
-            8-Core / 16-Thread up to 5.2GHz with integrated Ryzen AI NPU and 64GB DDR5-5600MHz (expandable to 96GB) for heavy concurrency.
+            8-Core / 16-Thread up to 5.2GHz with integrated Neural AI NPU and 64GB DDR5-5600MHz (expandable to 96GB) for heavy concurrency.
           </p>
         </div>
         <div class="card-elevated" style="padding: 1.5rem;">
@@ -260,7 +284,7 @@
           <span class="label-mono" style="color: #a78bfa;">ALREADY SET UP BEFORE DELIVERY</span>
           <h3 style="color: #ffffff; font-size: 1.6rem; margin: 8px 0 8px 0;">Plug In Power &amp; Ethernet. Operate Immediately.</h3>
           <p style="color: var(--dark-muted); font-size: 0.96rem; line-height: 1.65; margin: 0;">
-            Every InsightBox™ mini-PC undergoes full staging, data migration verification, and penetration hardening in our Nairobi engineering lab prior to dispatch.
+            Every InsightBox™ mini-PC undergoes full staging, historical file migration, and security hardening in our Nairobi engineering lab prior to delivery.
           </p>
         </div>
 
@@ -295,7 +319,7 @@
     <section id="hardware-models" style="margin-bottom: 5rem; scroll-margin-top: 110px;">
       <div style="text-align: center; margin-bottom: 2.5rem;">
         <span class="label-mono">TURNKEY HARDWARE &amp; DEPLOYMENT CONFIGURATIONS</span>
-        <h2 style="margin-top: 6px;">InsightBox™ Lineup (Powered by UM890 Pro Architecture)</h2>
+        <h2 style="margin-top: 6px;">InsightBox™ Appliance Lineup</h2>
       </div>
 
       <div class="grid-3">
@@ -306,7 +330,7 @@
             <h3 style="font-size: 1.3rem; margin: 6px 0 8px 0;">10–25 Active Users</h3>
             <p style="font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 1.25rem;">Ideal for law firms, boutique consultancies &amp; single-site offices.</p>
             <ul class="feature-list" style="font-size: 0.84rem; margin-bottom: 1.5rem;">
-              <li class="feature-list-item"><span class="check-icon">✓</span><span>AMD Ryzen 7 / 9 Custom Enterprise Build</span></li>
+              <li class="feature-list-item"><span class="check-icon">✓</span><span>High-Efficiency 8-Core Custom Compute</span></li>
               <li class="feature-list-item"><span class="check-icon">✓</span><span>32GB DDR5-5600MHz Dual-Channel Memory</span></li>
               <li class="feature-list-item"><span class="check-icon">✓</span><span>2TB Mirrored PCIe 4.0 NVMe RAID Storage</span></li>
               <li class="feature-list-item"><span class="check-icon">✓</span><span>Pre-loaded InsightOS™ Core Environment</span></li>
@@ -315,15 +339,15 @@
           <button type="button" class="btn btn-outline" data-open-booking style="width: 100%; margin-top: auto;">Scope InsightBox™ Compact</button>
         </div>
 
-        <!-- Model 2: High-Tier Flagship UM890 Pro -->
+        <!-- Model 2: High-Tier Flagship InsightBox Pro -->
         <div class="card-elevated" style="padding: 2rem; border-top: 3px solid var(--brand); box-shadow: 0 10px 30px rgba(84,43,255,0.1); display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span class="label-mono" style="color: var(--brand);">INSIGHTBOX™ UM890 PRO</span>
+              <span class="label-mono" style="color: var(--brand);">INSIGHTBOX™ PRO</span>
               <span class="mono-tag" style="background: var(--brand); color: #fff; border-color: var(--brand);">FLAGSHIP BUILD</span>
             </div>
             <h3 style="font-size: 1.3rem; margin: 6px 0 8px 0;">25–100+ Active Users</h3>
-            <p style="font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 1.25rem;">Full Minisforum UM890 Pro high-tier specification customized for multi-department SMEs &amp; local AI.</p>
+            <p style="font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 1.25rem;">High-tier enterprise workstation hardware custom-configured for multi-department SMEs &amp; local AI.</p>
             <ul class="feature-list" style="font-size: 0.84rem; margin-bottom: 1.5rem;">
               <li class="feature-list-item"><span class="check-icon">✓</span><span><strong>AMD Ryzen™ 9 8945HS</strong> (8C/16T up to 5.2GHz + NPU)</span></li>
               <li class="feature-list-item"><span class="check-icon">✓</span><span><strong>64GB DDR5-5600MHz</strong> (Expandable to 96GB)</span></li>
@@ -331,17 +355,17 @@
               <li class="feature-list-item"><span class="check-icon">✓</span><span>Dual 2.5GbE Failover + Dual USB4 + Vapor Chamber Cooling</span></li>
             </ul>
           </div>
-          <button type="button" class="btn btn-primary" data-open-booking style="width: 100%; margin-top: auto;">Scope UM890 Pro Build</button>
+          <button type="button" class="btn btn-primary" data-open-booking style="width: 100%; margin-top: auto;">Scope InsightBox™ Pro</button>
         </div>
 
         <!-- Model 3 -->
         <div class="card-elevated" style="padding: 2rem; border-top: 3px solid #111317; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
-            <span class="label-mono">HYBRID / MULTI-BRANCH CLUSTER</span>
+            <span class="label-mono">MULTI-BRANCH CLUSTER</span>
             <h3 style="font-size: 1.3rem; margin: 6px 0 8px 0;">100–300+ Users</h3>
             <p style="font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 1.25rem;">Multi-node InsightBox™ appliances synchronized with dedicated cloud replication.</p>
             <ul class="feature-list" style="font-size: 0.84rem; margin-bottom: 1.5rem;">
-              <li class="feature-list-item"><span class="check-icon">✓</span><span>Clustered UM890 Pro High-Availability Pair</span></li>
+              <li class="feature-list-item"><span class="check-icon">✓</span><span>Clustered High-Availability Dual-Node Pair</span></li>
               <li class="feature-list-item"><span class="check-icon">✓</span><span>96GB DDR5 High-Endurance Enterprise Memory</span></li>
               <li class="feature-list-item"><span class="check-icon">✓</span><span>8TB NVMe RAID + Automated Branch Mesh Sync</span></li>
               <li class="feature-list-item"><span class="check-icon">✓</span><span>Dedicated Local Applied AI Inference Engine</span></li>
@@ -355,10 +379,10 @@
     <!-- Executive Assessment CTA Card -->
     <div style="background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--brand); box-shadow: 0 8px 30px rgba(17,19,23,0.05); border-radius: var(--radius-sm); padding: 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
       <div style="max-width: 640px;">
-        <span class="label-mono" style="color: var(--brand);">CLOUD OR TURNKEY UM890 PRO APPLIANCE</span>
+        <span class="label-mono" style="color: var(--brand);">CLOUD OR TURNKEY APPLIANCE</span>
         <h2 style="font-size: 1.75rem; margin: 8px 0 10px 0;">Request a Business Infrastructure Assessment.</h2>
         <p style="font-size: 0.95rem; color: var(--ink-muted); line-height: 1.6; margin: 0;">
-          Evaluate how InsightOS™, the InsightOS Dashboard, and the custom-configured InsightBox™ UM890 Pro fit your organisation's workflows in a 20-minute session with Stephen Ajulu.
+          Evaluate how InsightOS™, the InsightOS Dashboard, and the custom-configured InsightBox™ mini-PC fit your organisation's workflows in a 20-minute session with Stephen Ajulu.
         </p>
       </div>
       <button type="button" class="btn btn-primary" data-open-booking style="padding: 0.95rem 2rem; font-size: 1rem; white-space: nowrap;">
