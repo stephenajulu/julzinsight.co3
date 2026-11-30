@@ -507,17 +507,14 @@ a {
   background: var(--brand);
 }
 
-/* Executive Hero Section (Architectural Blueprint Grid + Ambient Spotlight) */
+/* Executive Hero Section (Clean Surface + Subtle Ambient Spotlight) */
 .hero-section {
   padding-top: clamp(3.5rem, 6.5vw, 5.75rem);
   padding-bottom: clamp(4rem, 6.5vw, 5.75rem);
   background-color: #f9fafc;
   background-image:
-    radial-gradient(ellipse 68% 52% at 50% 22%, rgba(84, 43, 255, 0.075), transparent 72%),
-    linear-gradient(to right, rgba(17, 19, 23, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 19, 23, 0.035) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 52% at 50% 22%, rgba(84, 43, 255, 0.065), transparent 72%),
     linear-gradient(180deg, #ffffff 0%, #f6f7fa 100%);
-  background-size: 100% 100%, 44px 44px, 44px 44px, 100% 100%;
   border-bottom: 1px solid var(--border);
   position: relative;
   overflow: hidden;
