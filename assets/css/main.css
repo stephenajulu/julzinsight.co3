@@ -513,8 +513,8 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: clamp(3.25rem, 6vh, 5rem);
-  padding-bottom: clamp(2.75rem, 5vh, 4.25rem);
+  padding-top: clamp(4.5rem, 8vh, 6.75rem);
+  padding-bottom: clamp(4rem, 7vh, 5.75rem);
   background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
   border-bottom: 1px solid var(--border);
   position: relative;
@@ -593,12 +593,12 @@ a {
   background: var(--border);
   border: 1px solid var(--border);
   box-shadow: 0 10px 32px rgba(17, 19, 23, 0.045);
-  margin-top: clamp(3.75rem, 6.5vh, 5.25rem);
+  margin-top: clamp(4.5rem, 8vh, 6.25rem);
   text-align: left;
 }
 
 .hero-scroll-wrap {
-  margin-top: clamp(2rem, 3.5vh, 3rem);
+  margin-top: clamp(2.75rem, 5vh, 4rem);
   display: flex;
   justify-content: center;
 }
@@ -641,10 +641,10 @@ a {
 
 .fact-card {
   background: rgba(255, 255, 255, 0.96);
-  padding: 1.4rem 1.35rem;
+  padding: 1.65rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .fact-head {
