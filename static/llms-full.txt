@@ -2,61 +2,48 @@
 > Business Infrastructure. Managed.
 
 ## Executive Summary
-Julz Insight is a Managed Business Infrastructure company headquartered in Nairobi, Kenya, operating under JULZ R&D Group ("Illuminating Possibilities"). Led by Principal Systems Architect Stephen Ajulu, Julz Insight designs, deploys, manages, and continuously improves complete business operating environments for growth-stage SMEs, professional practices, logistics firms, multi-branch enterprises, and healthcare networks across East Africa.
+Julz Insight is a Managed Business Infrastructure company headquartered in Nairobi, Kenya, operating under JULZ R&D Group ("Illuminating Possibilities"). Led by Principal Systems Architect Stephen Ajulu, Julz Insight designs, builds, deploys, manages, and continuously improves bespoke business operating environments for growth-stage SMEs, professional practices, logistics firms, multi-branch enterprises, and healthcare networks across East Africa.
 
-Instead of managing a patchwork of disconnected third-party tools, shadow spreadsheets, and manual coordination, organisations engage Julz Insight to operate one unified, private-tenant environment engineered around operational clarity, continuity, automation, and long-term control.
+Our practice revolves around three focused engagements:
+1. **Managed Business Infrastructure (Keystone Service):** End-to-end engineering and operation of your organisation's unified workplace, productized for clarity as the **InsightOS™ Platform**.
+2. **Strategic IT Advisory (Supporting Entry Service):** Forensic systems utilization audits, vendor diligence, security compliance governance, and multi-year infrastructure roadmaps.
+3. **Business Process Automation (Supporting Capability Service):** Workflow orchestration, financial/operational synchronization, and private enterprise AI retrieval pipelines.
 
 ---
 
 ## Core Architecture: InsightOS™ Platform
 
-Every managed environment integrates eight foundational business systems under one Single Sign-On (SSO) identity fabric and one unified control plane (**InsightOS™ Dashboard**):
+Every InsightOS™ deployment is custom-configured around your organisation's workflows rather than generic off-the-shelf software, integrating eight operational workspaces over four identity, networking, telemetry, and backup layers under the **InsightOS™ Dashboard**:
 
-1. **Files & Docs Workspace:** Unified corporate cloud drive, real-time document collaboration, client portals, and structured folder governance.
-2. **Enterprise ERP & Finance:** Double-entry ledger accounting, invoicing, procurement, multi-branch inventory tracking, CRM pipelines, and HR workflows.
-3. **Team Messaging:** Structured channel-based internal communications integrated with projects, documents, and notifications.
-4. **Customer Support Desk:** Shared inbox, ticket routing, SLA monitoring, and auditable resolution workflows.
-5. **Knowledge & SOP Hub:** Structured company wikis, standard operating procedures, onboarding playbooks, and institutional memory.
-6. **OCR Document Archive:** Automated optical character recognition indexing PDFs, receipts, scanned contracts, and compliance records for instant search.
-7. **Workflow Automation Engine:** Cross-system orchestrator connecting finance, approvals, documents, notifications, and reporting without manual copy-paste.
-8. **Enterprise AI Search:** Private retrieval-augmented assistant querying only verified internal SOPs, policy records, and documents with zero external model training on company data.
+### Operational Workspaces
+1. **Files, Docs & E-Signatures:** Shared corporate drive, real-time collaborative document editing, corporate email integration, digital signatures, and contract routing.
+2. **Enterprise ERP & Supply Chain:** Double-entry finance accounting, invoicing, procurement, multi-branch warehouse inventory, supply chain workflows, CRM, and HR/payroll.
+3. **Structured Departmental Messaging:** Channel-based internal communications, project war rooms, and permanent searchable operational discussions.
+4. **Omnichannel Customer Engagement Desk:** Unified web chat and support inbox with ticket routing, SLA timers, and auditable resolution trails.
+5. **Living SOPs & Documentation Hub:** Structured company wikis, Standard Operating Procedures, employee onboarding handbooks, and institutional memory.
+6. **OCR Document & Regulatory Retention Archive:** Automated optical character recognition indexing PDFs, receipts, scanned contracts, and compliance files for instant search and retention governance.
+7. **Business Process Automation Engine:** Cross-system orchestrator automating approvals, ledger reconciliations, client onboarding, and event notifications.
+8. **Institutional Knowledge Intelligence & Applied AI:** Federated enterprise search and private semantic query pipelines grounded strictly in internal corporate documents.
 
----
-
-## Infrastructure Delivery Models (/architecture/)
-
-Organisations choose the physical and cloud topology aligned with their connectivity, data custody, and multi-branch requirements:
-
-1. **InsightOS™ Managed Cloud:** Dedicated single-tenant virtual cloud environment isolated per organisation with 99.9% managed availability SLA and daily off-site encrypted snapshots.
-2. **InsightBox™ Hybrid Architecture:** Combines dedicated cloud availability with an in-office **InsightBox™ Appliance** synchronized bidirectionally—keeping branch offices working at LAN speeds even when fiber internet cuts out.
-3. **InsightBox™ Dedicated On-Premises:** Pre-configured enterprise hardware appliances deployed inside client facilities for maximum physical custody and low-latency clinical, legal, or industrial continuity.
+### Platform Control, Security & Resilience Fabric
+9. **Unified Identity, MFA & Credential Vault:** Centralized Single Sign-On (SSO) with Multi-Factor Authentication across all modules, paired in Enterprise tiers with an audited, role-scoped enterprise credential vault.
+10. **Zero-Trust Mesh Remote Access:** Encrypted peer-to-peer tunnels connecting remote personnel and regional branch offices cleanly without exposing public firewall ports.
+11. **Executive Business Intelligence & 24/7 Health Telemetry:** Real-time leadership analytics dashboards paired with deep server monitoring, proactive alerting, and SLA tracking.
+12. **Isolated Tenancies & Immutable Off-Site Recovery:** Isolated containerized deployment paired with daily automated encrypted off-site backups and verifiable point-in-time restoration.
 
 ---
 
-## InsightBox™ Hardware Specifications
+## Engagement Tiers (/pricing/)
 
-Purpose-engineered 130mm x 127mm micro-workstation chassis shipped pre-configured, encrypted, and linked to managed telemetry:
-- **Compute:** 8-Core / 16-Thread enterprise processor with integrated hardware AI NPU acceleration.
-- **Memory & Storage:** 64GB DDR5-5600MHz ECC-grade memory and Dual PCIe 4.0 NVMe SSDs in hardware RAID-1 mirroring.
-- **Thermal Design:** Vapor-chamber passive-assisted silent thermal dissipation suited for quiet office environments.
-- **Connectivity:** Dual 2.5GbE LAN, USB4 40Gbps expansion, and automated encrypted cloud snapshot replication.
+- **Insight Core (1–20 Users · From KES 22,000 / month + KES 85,000 setup):** Unified SSO & MFA, digital workspace (files, collaboration, docs, core OCR indexing), zero-trust mesh VPN tunnel remote access, 24/7 infrastructure monitoring & telemetry, daily automated encrypted offsite backups, 99.9% SLA.
+- **Insight Growth (10–100 Users · From KES 48,000 / month + KES 185,000 setup):** Everything in Insight Core plus Enterprise ERP (finance, HR, inventory, supply chain), structured departmental messaging & channels, living SOP documentation, workspace digital signatures & contract routing, and workflow automation engine.
+- **Insight Enterprise (50–300+ Users · From KES 85,000 / month + From KES 250,000 setup):** Everything in Insight Growth plus Enterprise Credential Vault & access audit logs, institutional knowledge intelligence & federated search, executive business intelligence & real-time dashboards, omnichannel customer engagement helpdesk, applied enterprise AI & semantic query engine, full automated OCR regulatory retention archive, isolated hardware/cluster options, and contractual 99.9% SLA.
 
 ---
 
-## Implementation & Service Pillars (/services/)
+## InsightBox™ Hardware Appliances (/product/)
 
-1. **Managed Business Infrastructure:** 7-week phased zero-downtime migration, continuous 24/7 health telemetry, automated encrypted backups, and 99.9% operational SLA.
-2. **Workflow Automation:** Multi-tier expense and procurement approvals, invoice-to-ERP reconciliation, client onboarding workflows, and applied internal AI assistants.
-3. **Strategic Technology Advisory:** 5-day systems & topology diagnostic audit (KES 20,000, 100% credited to implementation), architecture roadmapping, and executive governance alignment.
-
----
-
-## Engagement Plans & Financial Alignment (/pricing/)
-
-- **Foundation Managed Environment:** Unified workspace, core records, and managed cloud operations starting from KES 25,000 / month.
-- **Growth Operating Infrastructure:** Full ERP, document archive, cross-department automation, and hybrid branch synchronization starting from KES 65,000 / month.
-- **Enterprise Dedicated & Hybrid Fleet:** Multi-branch high-availability deployment with InsightBox™ hardware appliances, custom workflows, and dedicated architectural governance starting from KES 140,000 / month.
-- **Risk Mitigation:** Backed by transparent KES 100,000 Audit Guarantee and KDPA (Kenya Data Protection Act 2019), GDPR, WCAG 2.2 AA, and HIPAA-aligned operational controls.
+Purpose-engineered 130mm x 127mm micro-workstation chassis shipped pre-configured, encrypted, and linked to managed telemetry for dedicated on-premises or hybrid branch continuity (24/7 local LAN access even during ISP fiber outages).
 
 ---
 

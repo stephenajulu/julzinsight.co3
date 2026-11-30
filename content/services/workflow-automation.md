@@ -1,13 +1,14 @@
 ---
 title: "Business Process Automation & Applied Intelligence"
-description: "Eliminate repetitive manual tasks, automate multi-tier approval workflows, and deploy private enterprise intelligence grounded strictly in internal knowledge."
-hero_eyebrow: "PROCESS ORCHESTRATION"
+description: "Supporting orchestration service automating approvals, financial reconciliations, and private enterprise AI retrieval—built as targeted workflow wins or native extensions to Managed Business Infrastructure."
+hero_eyebrow: "SUPPORTING SERVICE · PROCESS AUTOMATION"
+weight: 3
 price_setup: "From KES 45,000"
 price_monthly: "From KES 8,500 / month"
 duration: "5 to 14 Business Days"
 assurance: "Deterministic Audit Trails"
 category: "AUTOMATION"
-badge: "AI-ENABLED"
+badge: "SUPPORTING SERVICE"
 pillars_eyebrow: "AUTOMATION CAPABILITIES"
 pillars_heading: "Converting Manual Coordination Into Automated Velocity"
 pillars:

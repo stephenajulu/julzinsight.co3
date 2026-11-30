@@ -1,13 +1,14 @@
 ---
-title: "Strategic Operations Advisory & Systems Leadership"
-description: "Vendor-neutral technology leadership, business infrastructure auditing, cybersecurity governance, and strategic operational roadmaps."
-hero_eyebrow: "EXECUTIVE ADVISORY"
+title: "Strategic IT Advisory & Systems Leadership"
+description: "Supporting advisory engagement covering forensic software audits, vendor diligence, security governance, and architectural roadmaps that guide your transition to Managed Business Infrastructure."
+hero_eyebrow: "SUPPORTING SERVICE · EXECUTIVE ADVISORY"
+weight: 2
 price_setup: "From KES 20,000"
 price_monthly: "From KES 35,000 / month"
 duration: "5 Days to Quarterly Retainer"
 assurance: "KES 100K Efficiency Guarantee"
 category: "ADVISORY"
-badge: "FRACTIONAL CIO"
+badge: "SUPPORTING SERVICE"
 pillars_eyebrow: "ADVISORY MANDATE"
 pillars_heading: "Independent Executive Technology Leadership"
 pillars:

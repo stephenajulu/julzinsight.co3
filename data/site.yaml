@@ -49,12 +49,12 @@ footer:
     - label: "Resource Planning (ERP)"
       url: "/solutions/resource-planning/"
   links_capabilities:
-    - label: "Operations & Planning"
+    - label: "Managed Business Infrastructure"
       url: "/services/managed-business-infrastructure/"
+    - label: "Strategic IT Advisory"
+      url: "/services/strategic-technology-advisory/"
     - label: "Business Process Automation"
       url: "/services/workflow-automation/"
-    - label: "Strategic Systems Advisory"
-      url: "/services/strategic-technology-advisory/"
     - label: "Infrastructure Assessment"
       url: "/contact/"
   links_company:

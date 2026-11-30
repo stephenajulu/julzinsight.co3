@@ -1,9 +1,11 @@
 ---
-title: "What We Do — Managed Business Capabilities"
-description: "Julz Insight designs, deploys, and operates complete business operating environments. We focus on core business capabilities: Operations, Knowledge, Collaboration, Automation, Applied Intelligence, and Reporting."
+title: "What We Do — Three Focused Services Around One Keystone"
+description: "Julz Insight delivers Managed Business Infrastructure (productized as InsightOS™) as our keystone service, supported by Strategic IT Advisory and Business Process Automation."
 hero_eyebrow: "MANAGED BUSINESS INFRASTRUCTURE"
 ---
 
-High-performing organisations require dependable operational foundations. Rather than assembling disparate software licenses and hoping they integrate, Julz Insight provides complete **Managed Business Infrastructure**.
+High-performing organisations require dependable operational foundations rather than disconnected software subscriptions. Julz Insight organises its practice around **three focused services**:
 
-We engineer, maintain, and continuously enhance the systems your organisation relies on to plan, collaborate, retain knowledge, and automate routine workflows. Everything operates as one unified system, managed end-to-end so leadership can focus on growth and execution.
+- **Managed Business Infrastructure (Keystone Service):** End-to-end engineering, deployment, and 24/7 operation of your organisation's complete digital workplace—productized for clarity as the **InsightOS™** platform.
+- **Strategic IT Advisory (Supporting Entry Service):** Forensic systems auditing, vendor proposal diligence, compliance governance, and architectural roadmapping that prepare leadership for unified infrastructure.
+- **Business Process Automation (Supporting Capability Service):** Cross-system workflow orchestration and applied enterprise intelligence that remove repetitive manual bottlenecks and extend your core environment.

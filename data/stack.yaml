@@ -1,37 +1,37 @@
 pillars:
   - number: "01"
-    title: "Unified Identity & Single Sign-On (SSO)"
-    tools: ["Authentik", "Keycloak", "LDAP"]
-    description: "Centralized employee access control with multi-factor authentication (MFA), role-based permissions, and single sign-on across all organizational tools."
+    title: "Unified Identity, MFA & Single Sign-On"
+    capabilities: ["SAML & OIDC Federation", "Adaptive MFA", "Zero-Click Offboarding"]
+    description: "Centralized employee identity fabric with multi-factor authentication, role-based access policies, and unified single sign-on across every operational module."
   - number: "02"
-    title: "Digital HQ (Files, Knowledge & Collaboration)"
-    tools: ["Nextcloud Enterprise", "Outline", "OnlyOffice"]
-    description: "Private cloud file repository, real-time spreadsheet/document collaboration, team calendars, and centralized company documentation."
+    title: "Digital Workspace, Collaboration & Digital Signatures"
+    capabilities: ["Shared Cloud Workspace", "Document Co-Authoring", "E-Signature Routing"]
+    description: "Unified corporate drive, real-time document and spreadsheet collaboration, institutional SOP wikis, and legally binding digital signature workflows."
   - number: "03"
-    title: "Command Center (ERP, Accounting, Inventory & CRM)"
-    tools: ["ERPNext", "Odoo Community"]
-    description: "End-to-end accounting, invoicing, procurement, inventory management, payroll, sales pipeline, and multi-branch operations."
+    title: "Enterprise Operations & Resource Planning (ERP)"
+    capabilities: ["Multi-Branch Finance", "Inventory & Supply Chain", "HR & Payroll"]
+    description: "Integrated general ledger accounting, invoicing, procurement, multi-branch warehouse control, payroll, and CRM pipelines."
   - number: "04"
-    title: "Communications Hub"
-    tools: ["Mattermost", "Chatwoot", "Zammad"]
-    description: "Private internal team messaging, departmental channels, shared email inboxes, and omnichannel customer communication."
+    title: "Structured Messaging & Customer Engagement"
+    capabilities: ["Departmental Channels", "Omnichannel Helpdesk", "Audited SLA Queues"]
+    description: "Focused internal team channels, project war rooms, email linking, and unified multi-channel customer support ticketing."
   - number: "05"
-    title: "Credential Vault & Access Governance"
-    tools: ["Vaultwarden / Passbolt", "Infisical"]
-    description: "Role-based password and secret sharing, access auditing, encrypted key vaults, and credential revocation."
+    title: "Zero-Trust Mesh Networking & Credential Vault"
+    capabilities: ["Encrypted Mesh Tunnels", "Enterprise Secret Vault", "Access Audit Logs"]
+    description: "Hardware-grade zero-trust encrypted tunnels connecting remote staff and regional branches alongside role-scoped enterprise credential governance."
   - number: "06"
-    title: "Workflow Intelligence & Business Automation"
-    tools: ["n8n", "Windmill", "Temporal"]
-    description: "Automated task execution, multi-system synchronization, approval routing, operational triggers, and zero-code workflow orchestration."
+    title: "Business Process Automation & Orchestration"
+    capabilities: ["Multi-Tier Approvals", "Bank & Ledger Sync", "Event Triggers"]
+    description: "Deterministic workflow orchestration automating expense approvals, invoice matching, client onboarding, and cross-departmental synchronization."
   - number: "07"
-    title: "Knowledge Intelligence & Enterprise Search"
-    tools: ["Paperless-NGX", "Meilisearch", "Qdrant"]
-    description: "OCR document scanning, automatic indexing of contracts and invoices, institutional memory preservation, and instant semantic search."
+    title: "OCR Records, Knowledge Intelligence & Applied AI"
+    capabilities: ["Automated OCR Indexing", "Federated AI Search", "Private RAG Engine"]
+    description: "Optical character recognition archiving with regulatory retention policies, federated enterprise search, and private semantic query pipelines."
   - number: "08"
-    title: "Business Intelligence & Executive Dashboards"
-    tools: ["Metabase", "Apache Superset"]
-    description: "Real-time executive dashboards, cashflow monitoring, sales conversion analytics, and operational KPI reporting."
+    title: "Executive Business Intelligence & Live Dashboards"
+    capabilities: ["Real-Time KPI Views", "Cashflow & AR Analytics", "Scheduled Digests"]
+    description: "Executive reporting dashboards surfacing real-time financial health, departmental throughput, and multi-branch performance metrics."
   - number: "09"
-    title: "Platform Operations, Monitoring & Backups"
-    tools: ["Proxmox VE", "Docker", "Netdata", "BorgBackup / Restic"]
-    description: "Containerized workload orchestration, 24/7 uptime monitoring, off-site encrypted backup replication, and automated disaster recovery."
+    title: "Isolated Containers, 24/7 Telemetry & Encrypted Recovery"
+    capabilities: ["Isolated Tenancies", "Continuous Health Alerts", "Immutable Offsite Backups"]
+    description: "Containerized single-tenant isolation, 24/7 server and service telemetry, and daily encrypted offsite snapshot replication with verifiable recovery."

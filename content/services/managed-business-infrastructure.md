@@ -1,13 +1,14 @@
 ---
-title: "Managed Business Operating Infrastructure"
-description: "A complete, unified business operating environment designed, deployed, and managed end-to-end on dedicated cloud nodes or turnkey on-premises InsightBox™ appliances."
-hero_eyebrow: "CORE OPERATING FOUNDATION"
+title: "Managed Business Infrastructure"
+description: "Our keystone service: a complete, unified business operating environment (delivered through our productized InsightOS™ platform) deployed on dedicated cloud nodes or turnkey InsightBox™ appliances."
+hero_eyebrow: "KEYSTONE SERVICE · INSIGHTOS™ PLATFORM"
+weight: 1
 price_setup: "From KES 85,000"
 price_monthly: "From KES 22,000 / month"
 duration: "4-Step Rollout (~7 Weeks)"
 assurance: "99.9% Managed SLA"
 category: "INFRASTRUCTURE"
-badge: "MANAGED ENVIRONMENT"
+badge: "KEYSTONE SERVICE"
 pillars_eyebrow: "NINE INTEGRATED INFRASTRUCTURE PILLARS"
 pillars_heading: "One Unified Business Operating Architecture"
 pillars:
