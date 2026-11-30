@@ -1,0 +1,5 @@
+{{- $id := .Get "id" | default (printf "cal-shortcode-%d" .Ordinal) -}}
+{{- $ns := .Get "ns" | default (printf "cal-sc-%d" .Ordinal) -}}
+{{- $height := .Get "height" | default "560px" -}}
+{{- $calLink := .Get "calLink" | default "ajulu/discovery-strategy-call-with-stephen" -}}
+{{- partial "cal-embed.html" (dict "id" $id "ns" $ns "height" $height "calLink" $calLink) -}}
