@@ -507,17 +507,17 @@ a {
   background: var(--brand);
 }
 
-/* Executive Hero Section (Clean Surface + Subtle Ambient Spotlight) */
+/* Executive Hero Section (Full-Viewport Roomy Framing) */
 .hero-section {
-  padding-top: clamp(3.5rem, 6.5vw, 5.75rem);
-  padding-bottom: clamp(4rem, 6.5vw, 5.75rem);
-  background-color: #f9fafc;
-  background-image:
-    radial-gradient(ellipse 68% 52% at 50% 22%, rgba(84, 43, 255, 0.065), transparent 72%),
-    linear-gradient(180deg, #ffffff 0%, #f6f7fa 100%);
+  min-height: calc(100svh - var(--header-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(3.25rem, 6vh, 5rem);
+  padding-bottom: clamp(2.75rem, 5vh, 4.25rem);
+  background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
   border-bottom: 1px solid var(--border);
   position: relative;
-  overflow: hidden;
 }
 
 .hero-container {
@@ -593,8 +593,38 @@ a {
   background: var(--border);
   border: 1px solid var(--border);
   box-shadow: 0 10px 32px rgba(17, 19, 23, 0.045);
-  margin-top: 3rem;
+  margin-top: clamp(3.75rem, 6.5vh, 5.25rem);
   text-align: left;
+}
+
+.hero-scroll-wrap {
+  margin-top: clamp(2rem, 3.5vh, 3rem);
+  display: flex;
+  justify-content: center;
+}
+
+.hero-scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(17, 19, 23, 0.04);
+  transition: all var(--transition-fast);
+}
+
+.hero-scroll-btn:hover {
+  color: var(--brand);
+  border-color: var(--brand-border);
+  transform: translateY(2px);
 }
 
 @media (max-width: 480px) {
