@@ -1,6 +1,6 @@
 {{ define "main" }}
 <section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
-  <div class="container" style="max-width: 960px;">
+  <div class="container" style="max-width: 980px;">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
       <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
@@ -8,55 +8,125 @@
       <span style="color: var(--brand);">Frequently Asked Questions</span>
     </nav>
 
-    <header style="margin-bottom: 3.5rem;">
-      <span class="label-mono">{{ or .Params.hero_eyebrow "EXECUTIVE CLARITY & DILIGENCE" }}</span>
-      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
-      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65; max-width: 820px;">
+    <header style="margin-bottom: 3rem;">
+      <span class="label-mono">{{ or .Params.hero_eyebrow "EXECUTIVE CLARITY & TECHNICAL DILIGENCE" }}</span>
+      <h1 style="margin-top: 8px; margin-bottom: 1.15rem;">{{ .Title }}</h1>
+      <p style="font-size: 1.15rem; color: var(--ink-secondary); line-height: 1.65; max-width: 820px;">
         {{ .Description }}
       </p>
     </header>
 
-    <!-- Category Filter Controls -->
-    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
-      <button type="button" class="faq-tab-btn active" data-category="all">All Inquiries</button>
-      <button type="button" class="faq-tab-btn" data-category="infrastructure">Managed Infrastructure</button>
-      <button type="button" class="faq-tab-btn" data-category="architecture">Delivery Models & Control</button>
-      <button type="button" class="faq-tab-btn" data-category="migration">Phased Deployment</button>
-      <button type="button" class="faq-tab-btn" data-category="security">Security & AI</button>
-      <button type="button" class="faq-tab-btn" data-category="operations">Operations & SLAs</button>
+    <!-- Easy Topic Sorter + Instant Keyword Filter -->
+    <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.25rem 1.5rem; margin-bottom: 2.25rem; border-radius: var(--radius-xs);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+        <div style="position: relative; flex: 1; min-width: 260px;">
+          <label for="faq-search" class="sr-only" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0);">Search FAQs by keyword</label>
+          <input type="search" id="faq-search" class="form-input" placeholder="Filter by topic or keyword (e.g. InsightOS, Fractional CIO, fiber cut, vault, ERP, audit)..." style="background: #ffffff; padding-left: 2.4rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--ink-dim); pointer-events: none;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted);" id="faq-visible-count">
+          Showing {{ len .Params.faqs }} of {{ len .Params.faqs }} questions
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 1rem;">
+        <button type="button" class="faq-tab-btn active" data-category="all">All Topics ({{ len .Params.faqs }})</button>
+        <button type="button" class="faq-tab-btn" data-category="infrastructure">Infrastructure &amp; InsightOS™</button>
+        <button type="button" class="faq-tab-btn" data-category="services">Services &amp; Fractional CIO</button>
+        <button type="button" class="faq-tab-btn" data-category="architecture">Cloud, Hybrid &amp; InsightBox™</button>
+        <button type="button" class="faq-tab-btn" data-category="security">Security, AI &amp; Vault</button>
+        <button type="button" class="faq-tab-btn" data-category="migration">Deployment &amp; Operations</button>
+        <button type="button" class="faq-tab-btn" data-category="commercials">Pricing, Audits &amp; SLAs</button>
+      </div>
     </div>
 
     <!-- FAQ Accordion List -->
-    <div class="faq-accordion-list" style="display: flex; flex-direction: column; gap: 1rem;">
+    <div class="faq-accordion-list" style="display: flex; flex-direction: column; gap: 0.85rem;">
       {{- range .Params.faqs -}}
         <details class="faq-item" data-category="{{ .category }}" style="background: #ffffff; border: 1px solid var(--border); transition: border-color 0.2s ease, box-shadow 0.2s ease;">
-          <summary style="padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--ink); list-style: none;">
+          <summary style="padding: 1.35rem 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; color: var(--ink); list-style: none;">
             <span>{{ .question }}</span>
             <div style="display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;">
-              <span class="label-mono" style="font-size: 0.68rem; color: var(--ink-dim); text-transform: uppercase;">{{ .category_label }}</span>
-              <span class="faq-chevron" style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-alt); font-size: 0.85rem; font-weight: bold; color: var(--brand); transition: transform 0.2s ease;">+</span>
+              <span class="label-mono" style="font-size: 0.66rem; color: var(--ink-dim); text-transform: uppercase;">{{ .category_label }}</span>
+              <span class="faq-chevron" aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-alt); color: var(--brand); transition: transform 0.2s ease;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
             </div>
           </summary>
-          <div style="padding: 0 1.5rem 1.75rem 1.5rem; border-top: 1px solid rgba(0,0,0,0.05); font-size: 1.02rem; line-height: 1.8; color: var(--ink-secondary); margin-top: 0.5rem; padding-top: 1.25rem;">
+          <div style="padding: 1.15rem 1.5rem 1.5rem 1.5rem; border-top: 1px solid var(--border-light); font-size: 0.98rem; line-height: 1.75; color: var(--ink-secondary);">
             {{ .answer | markdownify }}
           </div>
         </details>
       {{- end -}}
     </div>
 
-    <!-- Executive Reassurance Card -->
-    <div style="margin-top: 4.5rem; padding: 2.75rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(17,19,23,0.05); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
-      <div>
-        <span class="label-mono" style="color: var(--brand);">HAVE A SPECIFIC ARCHITECTURAL INQUIRY?</span>
-        <h3 style="margin-top: 8px; margin-bottom: 8px;">Request a Business Infrastructure Assessment</h3>
-        <p style="font-size: 0.95rem; color: var(--ink-muted); margin: 0; line-height: 1.6; max-width: 620px;">
-          Speak directly with Principal Systems Architect Stephen Ajulu in a structured 20-minute diagnostic session to evaluate your current setup and explore a managed infrastructure transition.
-        </p>
-      </div>
-      <div style="flex-shrink: 0;">
-        <button type="button" class="btn btn-primary" data-open-booking style="white-space: nowrap; padding: 0.95rem 1.75rem;">
-          Request Infrastructure Assessment
-        </button>
+    <div id="faq-empty-state" hidden style="padding: 2.5rem; text-align: center; background: var(--surface-alt); border: 1px solid var(--border); margin-top: 1rem;">
+      <p style="font-size: 0.96rem; color: var(--ink-secondary); margin-bottom: 1rem;">
+        No FAQ matched your filter—ask your specific question below and our systems team will send a direct answer.
+      </p>
+      <button type="button" id="faq-reset-btn" class="btn btn-outline" style="font-size: 0.85rem;">Reset Topic Filter</button>
+    </div>
+
+    <!-- Subtle Unanswered Question Form -->
+    <div id="ask-question" style="margin-top: 4.5rem; background: #ffffff; border: 1px solid var(--border); border-top: 3px solid var(--brand); box-shadow: 0 12px 35px rgba(17,19,23,0.06); padding: clamp(2rem, 4vw, 3rem);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 2.5rem; align-items: start;">
+        <div>
+          <span class="label-mono" style="color: var(--brand);">STILL HAVE AN UNANSWERED QUESTION?</span>
+          <h2 style="font-size: 1.7rem; margin: 8px 0 12px 0;">Ask Our Systems Architecture Team Directly.</h2>
+          <p style="font-size: 0.96rem; color: var(--ink-secondary); line-height: 1.7; margin-bottom: 1.5rem;">
+            Every organisation carries specific constraints—legacy ERP databases, branch fiber reliability, statutory compliance rules, or budget questions. Send your specific question here for a prompt, plain-English technical response rather than waiting on a sales pitch.
+          </p>
+
+          <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.84rem; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem;">
+              <span style="color: var(--ink-muted);">Response Standard</span>
+              <strong style="font-family: var(--font-mono); color: var(--ink);">Within 1 Business Day</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.84rem;">
+              <span style="color: var(--ink-muted);">Reviewed By</span>
+              <strong style="font-family: var(--font-mono); color: var(--brand);">Stephen Ajulu &amp; Advisory Desk</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-outline" data-open-booking style="font-size: 0.85rem;">
+            Or Schedule a 20-Minute Live Call &rarr;
+          </button>
+        </div>
+
+        <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.75rem;">
+          <form action="mailto:advisory@julzinsight.com" method="POST" enctype="text/plain" data-assessment-form data-form-title="Unanswered FAQ Question">
+            <div class="form-group">
+              <label for="faq-q-name" class="form-label">Your Name &amp; Role *</label>
+              <input type="text" id="faq-q-name" name="name" required class="form-input" placeholder="e.g. Jane Mwangi, Finance Director" style="background: #ffffff;">
+            </div>
+
+            <div class="form-group">
+              <label for="faq-q-email" class="form-label">Work Email Address *</label>
+              <input type="email" id="faq-q-email" name="email" required class="form-input" placeholder="name@company.co.ke" style="background: #ffffff;">
+            </div>
+
+            <div class="form-group">
+              <label for="faq-q-topic" class="form-label">Question Area</label>
+              <select id="faq-q-topic" name="topic" class="form-select" style="background: #ffffff;">
+                <option value="Managed Business Infrastructure / InsightOS">Managed Business Infrastructure / InsightOS™</option>
+                <option value="Strategic IT Advisory / Fractional CIO">Strategic IT Advisory / Fractional CIO</option>
+                <option value="Process Automation & Applied AI">Process Automation &amp; Applied AI</option>
+                <option value="InsightBox On-Premises & Hybrid Hardware">InsightBox™ On-Premises &amp; Hybrid Hardware</option>
+                <option value="Security, Backups & Compliance">Security, Access Vault &amp; Compliance</option>
+                <option value="Pricing, Tiers & 5-Day Audit">Pricing, Tiers &amp; 5-Day Audit</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="faq-q-body" class="form-label">Your Specific Question *</label>
+              <textarea id="faq-q-body" name="question" rows="4" required class="form-textarea" placeholder="Ask anything regarding architecture, data migration, multi-branch failover, compliance, or pricing..." style="background: #ffffff;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.9rem;">
+              Send Question for Quick Response
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   </div>
@@ -65,23 +135,56 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const tabBtns = document.querySelectorAll('.faq-tab-btn');
-  const faqItems = document.querySelectorAll('.faq-item');
+  const faqItems = document.querySelectorAll('.faq-accordion-list .faq-item');
+  const searchInput = document.getElementById('faq-search');
+  const countEl = document.getElementById('faq-visible-count');
+  const emptyEl = document.getElementById('faq-empty-state');
+  const resetBtn = document.getElementById('faq-reset-btn');
+  const totalCount = faqItems.length;
+  let activeCategory = 'all';
 
-  tabBtns.forEach(btn => {
+  const applyFilter = () => {
+    const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    let visible = 0;
+
+    faqItems.forEach((item) => {
+      const cat = item.dataset.category || '';
+      const matchesCat = activeCategory === 'all' || cat === activeCategory;
+      const matchesQuery = !query || item.textContent.toLowerCase().includes(query);
+      const show = matchesCat && matchesQuery;
+      item.style.display = show ? 'block' : 'none';
+      if (show) visible += 1;
+    });
+
+    if (countEl) {
+      countEl.textContent = 'Showing ' + visible + ' of ' + totalCount + ' questions';
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visible > 0;
+    }
+  };
+
+  tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      tabBtns.forEach(b => b.classList.remove('active'));
+      tabBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-
-      const target = btn.dataset.category;
-      faqItems.forEach(item => {
-        if (target === 'all' || item.dataset.category === target) {
-          item.style.display = 'block';
-        } else {
-          item.style.display = 'none';
-        }
-      });
+      activeCategory = btn.dataset.category || 'all';
+      applyFilter();
     });
   });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilter);
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      activeCategory = 'all';
+      if (searchInput) searchInput.value = '';
+      tabBtns.forEach((b) => b.classList.toggle('active', b.dataset.category === 'all'));
+      applyFilter();
+    });
+  }
 });
 </script>
 {{ end }}

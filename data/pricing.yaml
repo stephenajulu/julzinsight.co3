@@ -13,6 +13,7 @@ managed_services:
     duration: "4-Step Phased Rollout (~7 Weeks)"
     core_features:
       - "Unified Identity & Single Sign-On (SSO) with MFA"
+      - "Role-Scoped InsightOS™ Single-Pane Dashboard (After SSO)"
       - "Digital Workspace (Shared Files, Collaboration & Docs)"
       - "Encrypted Remote Access Mesh Connectivity"
       - "24/7 Infrastructure Monitoring & Health Telemetry"
@@ -38,7 +39,7 @@ managed_services:
     core_features:
       - "Enterprise Operations (Integrated ERP, CRM, Invoicing, Inventory & HR)"
       - "Structured Collaboration (Departmental Messaging & Channels)"
-      - "Enterprise Credential Vault & Access Audit Logs"
+      - "Living Institutional Documentation & SOP Playbooks"
       - "Digital Signatures & Contract Document Routing"
       - "Business Process Automation & Workflow Engine"
       - "Multi-Tier Approval Chains (Procurement, Leave, Purchase Orders)"
@@ -59,6 +60,7 @@ managed_services:
     duration: "4-Step Phased Rollout (~7 Weeks)"
     includes_previous: "Everything in Growth Operations, plus:"
     core_features:
+      - "Enterprise Credential Vault & Access Audit Logs"
       - "Institutional Knowledge Intelligence & Federated Search"
       - "Executive Business Intelligence & Real-Time Dashboards"
       - "Omnichannel Customer Engagement & Shared Helpdesk"

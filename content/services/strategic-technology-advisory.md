@@ -1,14 +1,14 @@
 ---
-title: "Strategic IT Advisory & Systems Leadership"
-description: "Supporting advisory engagement covering forensic software audits, vendor diligence, security governance, and architectural roadmaps that guide your transition to Managed Business Infrastructure."
-hero_eyebrow: "SUPPORTING SERVICE · EXECUTIVE ADVISORY"
+title: "Strategic IT Advisory & Fractional CIO"
+description: "Also delivered as Strategic Technology Advisory and Executive Technology Advisory: supporting fractional CIO leadership, forensic audits, vendor diligence, and security governance."
+hero_eyebrow: "SUPPORTING SERVICE · STRATEGIC / EXECUTIVE TECHNOLOGY ADVISORY"
 weight: 2
 price_setup: "From KES 20,000"
 price_monthly: "From KES 35,000 / month"
 duration: "5 Days to Quarterly Retainer"
 assurance: "KES 100K Efficiency Guarantee"
 category: "ADVISORY"
-badge: "SUPPORTING SERVICE"
+badge: "FRACTIONAL CIO · SUPPORTING"
 pillars_eyebrow: "ADVISORY MANDATE"
 pillars_heading: "Independent Executive Technology Leadership"
 pillars:
