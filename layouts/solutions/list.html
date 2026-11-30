@@ -19,14 +19,39 @@
     <!-- Solutions Problem-Oriented Grid -->
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; margin-bottom: 4.5rem;">
       {{- range .Pages -}}
-        <article class="card-elevated" style="padding: 2.25rem; border: 1px solid var(--border); background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;">
+        {{- $slug := .File.ContentBaseName -}}
+        {{- $accent := "#542bff" -}}
+        {{- if eq $slug "operational-visibility" -}}{{- $accent = "#0ea5e9" -}}
+        {{- else if eq $slug "knowledge-management" -}}{{- $accent = "#8b5cf6" -}}
+        {{- else if eq $slug "process-automation" -}}{{- $accent = "#f59e0b" -}}
+        {{- else if eq $slug "ai-enablement" -}}{{- $accent = "#ec4899" -}}
+        {{- else if eq $slug "resource-planning" -}}{{- $accent = "#10b981" -}}
+        {{- else if eq $slug "collaboration" -}}{{- $accent = "#542bff" -}}{{- end -}}
+
+        <article class="card-elevated" style="padding: 2.25rem; border: 1px solid var(--border); border-top: 3px solid {{ $accent }}; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
-            <div class="card-top" style="margin-bottom: 0.75rem;">
-              <span class="label-mono" style="color: var(--brand); font-size: 0.72rem;">{{ or .Params.challenge_category "OPERATIONAL CHALLENGE" }}</span>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.75rem;">
+              <div class="card-icon-badge" style="color: {{ $accent }}; margin-bottom: 0;" aria-hidden="true">
+                {{- if eq $slug "operational-visibility" -}}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                {{- else if eq $slug "knowledge-management" -}}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                {{- else if eq $slug "process-automation" -}}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6a3 3 0 0 1 3 3v6M6 9v6a3 3 0 0 0 3 3h6"/></svg>
+                {{- else if eq $slug "ai-enablement" -}}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 3 1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3Z"/><path d="M5 19h.01M19 5h.01"/></svg>
+                {{- else if eq $slug "resource-planning" -}}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                {{- else -}}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                {{- end -}}
+              </div>
               {{- if .Params.badge -}}
                 <span class="mono-tag" style="background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.7rem; padding: 2px 8px;">{{ .Params.badge }}</span>
               {{- end -}}
             </div>
+
+            <span class="label-mono" style="color: {{ $accent }}; font-size: 0.72rem; display: block; margin-bottom: 6px;">{{ or .Params.challenge_category "OPERATIONAL CHALLENGE" }}</span>
             <h2 style="font-size: 1.35rem; margin-bottom: 10px;">
               <a href="{{ .RelPermalink }}" style="color: var(--ink); text-decoration: none;">{{ .Title }}</a>
             </h2>
@@ -64,12 +89,4 @@
     </div>
   </div>
 </section>
-
-<style>
-@media (max-width: 768px) {
-  div[style*="grid-template-columns: 1fr auto"] {
-    grid-template-columns: 1fr !important;
-  }
-}
-</style>
 {{ end }}

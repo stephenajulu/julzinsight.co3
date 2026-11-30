@@ -20,23 +20,30 @@
   const mobileDrawer = document.getElementById('mobile-drawer');
 
   if (menuToggle && mobileDrawer) {
+    const closeMobileDrawer = () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      mobileDrawer.classList.remove('is-open');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
     menuToggle.addEventListener('click', () => {
       const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', String(!isExpanded));
-      mobileDrawer.classList.toggle('is-open', !isExpanded);
-      if (!isExpanded) {
-        document.body.style.overflow = 'hidden';
-      } else {
-        document.body.style.overflow = '';
-      }
+      const nextExpanded = !isExpanded;
+      menuToggle.setAttribute('aria-expanded', String(nextExpanded));
+      mobileDrawer.classList.toggle('is-open', nextExpanded);
+      mobileDrawer.setAttribute('aria-hidden', String(!nextExpanded));
+      document.body.style.overflow = nextExpanded ? 'hidden' : '';
+    });
+
+    mobileDrawer.querySelectorAll('a, [data-open-booking]').forEach((item) => {
+      item.addEventListener('click', () => closeMobileDrawer());
     });
 
     // Close on escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
-        menuToggle.setAttribute('aria-expanded', 'false');
-        mobileDrawer.classList.remove('is-open');
-        document.body.style.overflow = '';
+        closeMobileDrawer();
         menuToggle.focus();
       }
     });
@@ -221,7 +228,7 @@
         document.body.style.overflow = 'hidden';
       } else {
         // Fallback for older browsers
-        window.location.href = '/bottleneck-call/';
+        window.location.href = (modal && modal.getAttribute('data-fallback-url')) || '/contact/';
       }
     });
   });
@@ -276,6 +283,92 @@
           panel.style.display = 'none';
         }
       });
+    });
+  });
+
+  // 10. Assessment Forms Progressive Handler (mailto + copy + Cal.com shortcut)
+  const assessmentForms = document.querySelectorAll('form[data-assessment-form]');
+  assessmentForms.forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const title = form.getAttribute('data-form-title') || 'Infrastructure Assessment Request';
+      const org = (formData.get('organization') || '').toString().trim();
+      const name = (formData.get('name') || '').toString().trim();
+
+      const lines = [];
+      formData.forEach((value, key) => {
+        const cleanVal = String(value || '').trim();
+        if (cleanVal) {
+          const label = key.replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+          lines.push(label + ': ' + cleanVal);
+        }
+      });
+
+      const bodyText = lines.join('\n');
+      const subject = title + (org ? ' — ' + org : (name ? ' — ' + name : ''));
+      const mailtoHref = 'mailto:advisory@julzinsight.com?subject=' +
+        encodeURIComponent(subject) +
+        '&body=' +
+        encodeURIComponent(bodyText);
+
+      let statusBox = form.querySelector('.form-submit-status');
+      if (!statusBox) {
+        statusBox = document.createElement('div');
+        statusBox.className = 'form-submit-status';
+        statusBox.setAttribute('role', 'status');
+        statusBox.setAttribute('aria-live', 'polite');
+        form.appendChild(statusBox);
+      }
+
+      statusBox.textContent = '';
+
+      const heading = document.createElement('div');
+      heading.className = 'form-status-heading';
+      heading.textContent = 'Specification Ready for Advisory Dispatch';
+
+      const desc = document.createElement('p');
+      desc.className = 'form-status-desc';
+      desc.textContent = 'Send this formatted brief directly via your corporate email client, copy it, or choose a live session time right away.';
+
+      const actions = document.createElement('div');
+      actions.className = 'form-status-actions';
+
+      const mailBtn = document.createElement('a');
+      mailBtn.href = mailtoHref;
+      mailBtn.className = 'btn btn-primary';
+      mailBtn.textContent = 'Send via Email Client';
+      actions.appendChild(mailBtn);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'btn btn-outline';
+      copyBtn.textContent = 'Copy Brief';
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(subject + '\n\n' + bodyText).then(() => {
+            copyBtn.textContent = 'Copied';
+            setTimeout(() => { copyBtn.textContent = 'Copy Brief'; }, 2500);
+          }).catch(() => {});
+        }
+      });
+      actions.appendChild(copyBtn);
+
+      const calTabBtn = modal ? modal.querySelector('[data-dialog-tab="calendar"]') : null;
+      if (form.closest('#booking-modal') && calTabBtn) {
+        const calBtn = document.createElement('button');
+        calBtn.type = 'button';
+        calBtn.className = 'btn btn-outline';
+        calBtn.textContent = 'Switch to Live Calendar';
+        calBtn.addEventListener('click', () => calTabBtn.click());
+        actions.appendChild(calBtn);
+      }
+
+      statusBox.appendChild(heading);
+      statusBox.appendChild(desc);
+      statusBox.appendChild(actions);
+
+      window.location.href = mailtoHref;
     });
   });
 

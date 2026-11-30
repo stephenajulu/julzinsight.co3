@@ -3,7 +3,9 @@ title: "Business Infrastructure TCO & Financial Efficiency Model"
 description: "Quantify the operational and financial impact of consolidating fragmented software subscriptions into a unified managed business infrastructure."
 hero_eyebrow: "EXECUTIVE TCO EVALUATION"
 category: "ASSESSMENT"
+url: "/tco-model/"
 aliases:
+  - "/software-tax-assessment/"
   - "/assessment/"
 ---
 

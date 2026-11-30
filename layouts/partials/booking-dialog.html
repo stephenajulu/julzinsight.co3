@@ -1,4 +1,4 @@
-<dialog id="booking-modal" class="booking-modal" aria-labelledby="modal-title" aria-modal="true">
+<dialog id="booking-modal" class="booking-modal" aria-labelledby="modal-title" aria-modal="true" data-fallback-url="{{ "contact/" | relURL }}">
   <div class="modal-header">
     <div>
       <span class="label-mono">BUSINESS INFRASTRUCTURE ASSESSMENT</span>
@@ -33,7 +33,7 @@
         Prefer submitting your specifications in advance? Outline your current systems and operational priorities below for an executive review:
       </p>
 
-      <form action="https://formspree.io/f/advisory@julzinsight.com" method="POST" id="intake-form">
+      <form action="mailto:advisory@julzinsight.com" method="POST" enctype="text/plain" id="intake-form" data-assessment-form data-form-title="Executive Infrastructure Assessment Request">
         <div class="form-group">
           <label for="intake-name" class="form-label">Full Name & Executive Title *</label>
           <input type="text" id="intake-name" name="name" required class="form-input" placeholder="e.g. Stephen Kariuki, Managing Director">

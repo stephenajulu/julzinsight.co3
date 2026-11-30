@@ -1,49 +1,69 @@
-# Julz Insight — Comprehensive Context & Systems Architecture Manual
-> AI-Ready Sovereign Managed Business Infrastructure, Workflow Automation & Strategic Technology Advisory
-> Headquarters: Nairobi, Kenya | Parent R&D Group: JULZ | Founder: Stephen Ajulu
+# Julz Insight — Complete Managed Business Infrastructure Context Manual
+> Business Infrastructure. Managed.
 
-## 1. Executive Summary & Brand Identity
-Julz Insight is the Intelligent Operating Layer for African Enterprises. The firm replaces fragmented software subscriptions, disconnected spreadsheets, and manual processes with unified private-tenant business infrastructure, automated workflows, and executive technology advisory.
+## Executive Summary
+Julz Insight is a Managed Business Infrastructure company headquartered in Nairobi, Kenya, operating under JULZ R&D Group ("Illuminating Possibilities"). Led by Principal Systems Architect Stephen Ajulu, Julz Insight designs, deploys, manages, and continuously improves complete business operating environments for growth-stage SMEs, professional practices, logistics firms, multi-branch enterprises, and healthcare networks across East Africa.
 
-### Primary Tagline
-The Intelligent Operating Layer for African Enterprises.
+Instead of managing a patchwork of disconnected third-party tools, shadow spreadsheets, and manual coordination, organisations engage Julz Insight to operate one unified, private-tenant environment engineered around operational clarity, continuity, automation, and long-term control.
 
-### Core Value Proposition
-- Operational Visibility & Control
-- Digital Sovereignty & Regulatory Compliance (KDPA 2019)
-- Business Process Automation & Efficiency
-- Non-Leaking Private AI Foundation (Local RAG)
-- Predictable Economics at Scale (Flat-rate KES billing, zero per-seat taxes)
+---
 
-## 2. Core Service Pillars & Pricing (KES & USD)
+## Core Architecture: InsightOS™ Platform
 
-### Pillar 1: Sovereign Managed Business Systems (InsightOS)
-An all-in-one, fully hosted and managed enterprise software environment deployed on dedicated single-tenant infrastructure or hybrid InsightBox appliances.
-- **Insight Core Workplace:** KES 85,000 setup / KES 22,000 monthly managed service ($650 setup / $170/mo). Designed for 1–20 users. Includes Authentik SSO with MFA, Nextcloud Digital HQ, WireGuard/NetBird VPN, 24/7 monitoring, and automated encrypted off-site backups.
-- **Insight Growth Operations:** KES 185,000 setup / KES 48,000 monthly managed service ($1,420 setup / $370/mo). Designed for 10–100 users. Adds ERPNext (accounting, inventory, procurement, CRM), Mattermost War Room messaging, Vaultwarden credential security, and n8n workflow automation.
-- **Insight Enterprise Intelligence:** From KES 250,000 setup / Custom monthly quote from KES 85,000/mo ($1,920 setup / $650+/mo). Designed for 50–300+ users. Adds federated knowledge search, Metabase executive analytics, customer engagement helpdesk, and private non-leaking RAG AI assistants.
+Every managed environment integrates eight foundational business systems under one Single Sign-On (SSO) identity fabric and one unified control plane (**InsightOS™ Dashboard**):
 
-### Flagship Product: InsightBox™ Private Cloud Appliance
-Turnkey, whisper-quiet mini-PC private cloud appliance deployed inside client premises:
-- **InsightBox Core:** Fanless Aluminum NUC, 16GB DDR5, 1TB NVMe, dual 2.5GbE LAN, WireGuard mesh.
-- **InsightBox Operations:** Micro-Tower, 32GB DDR5, 2TB NVMe Raid-1 Mirror + dedicated backup SSD, dual 2.5GbE + 10GbE SFP+.
-- **InsightBox Enterprise:** 1U Rackmount or dual clustered node, 64GB–128GB ECC RAM, 4TB–16TB ZFS NVMe Mirror, local neural AI inference accelerator.
-- **Key Feature:** Offline Continuity Mode allows file editing, document OCR, ERP inventory updates, and billing to continue uninterrupted during internet fiber outages.
+1. **Files & Docs Workspace:** Unified corporate cloud drive, real-time document collaboration, client portals, and structured folder governance.
+2. **Enterprise ERP & Finance:** Double-entry ledger accounting, invoicing, procurement, multi-branch inventory tracking, CRM pipelines, and HR workflows.
+3. **Team Messaging:** Structured channel-based internal communications integrated with projects, documents, and notifications.
+4. **Customer Support Desk:** Shared inbox, ticket routing, SLA monitoring, and auditable resolution workflows.
+5. **Knowledge & SOP Hub:** Structured company wikis, standard operating procedures, onboarding playbooks, and institutional memory.
+6. **OCR Document Archive:** Automated optical character recognition indexing PDFs, receipts, scanned contracts, and compliance records for instant search.
+7. **Workflow Automation Engine:** Cross-system orchestrator connecting finance, approvals, documents, notifications, and reporting without manual copy-paste.
+8. **Enterprise AI Search:** Private retrieval-augmented assistant querying only verified internal SOPs, policy records, and documents with zero external model training on company data.
 
-### Pillar 2: Intelligent Workflow Automation & AI Readiness
-Self-hosted automation pipelines running 24/7 without per-task SaaS fees:
-- **Departmental Sprint:** KES 45,000 setup / KES 8,500 monthly retainer. Automates up to 3 core workflows (e.g., lead intake, invoice generation, leave approvals).
-- **Operations Auto-Pilot:** KES 95,000 setup / KES 15,000 monthly retainer. Automates up to 8 cross-departmental workflows (e.g., multi-branch inventory sync, client onboarding, PO approvals).
-- **Private Non-Leaking RAG:** From KES 150,000 setup. Connects private enterprise data (Nextcloud, Paperless-NGX, ERPNext) to local AI models with zero data leakage to public third parties.
+---
 
-### Pillar 3: Executive Technology Advisory & Fractional CIO
-- **5-Day Systems & Cost-Reduction Audit:** KES 20,000 fixed fee. 100% credited toward implementation within 30 days. Backed by a KES 100,000 annualized savings guarantee (or refund). Includes spend forensics, target architecture blueprint, 3-year TCO financial model, and a 45-minute executive presentation.
-- **Pre-Procurement Due Diligence:** KES 45,000. Independent validation of software/hardware vendor proposals and lock-in risks before capital deployment.
-- **Fractional CIO Retainer:** KES 35,000/month (3-month renewable retainer). Monthly executive reviews, IT budget optimization, vendor contract negotiations, and cybersecurity governance.
+## Infrastructure Delivery Models (/architecture/)
 
-## 3. Leadership & Headquarters
+Organisations choose the physical and cloud topology aligned with their connectivity, data custody, and multi-branch requirements:
+
+1. **InsightOS™ Managed Cloud:** Dedicated single-tenant virtual cloud environment isolated per organisation with 99.9% managed availability SLA and daily off-site encrypted snapshots.
+2. **InsightBox™ Hybrid Architecture:** Combines dedicated cloud availability with an in-office **InsightBox™ Appliance** synchronized bidirectionally—keeping branch offices working at LAN speeds even when fiber internet cuts out.
+3. **InsightBox™ Dedicated On-Premises:** Pre-configured enterprise hardware appliances deployed inside client facilities for maximum physical custody and low-latency clinical, legal, or industrial continuity.
+
+---
+
+## InsightBox™ Hardware Specifications
+
+Purpose-engineered 130mm x 127mm micro-workstation chassis shipped pre-configured, encrypted, and linked to managed telemetry:
+- **Compute:** 8-Core / 16-Thread enterprise processor with integrated hardware AI NPU acceleration.
+- **Memory & Storage:** 64GB DDR5-5600MHz ECC-grade memory and Dual PCIe 4.0 NVMe SSDs in hardware RAID-1 mirroring.
+- **Thermal Design:** Vapor-chamber passive-assisted silent thermal dissipation suited for quiet office environments.
+- **Connectivity:** Dual 2.5GbE LAN, USB4 40Gbps expansion, and automated encrypted cloud snapshot replication.
+
+---
+
+## Implementation & Service Pillars (/services/)
+
+1. **Managed Business Infrastructure:** 7-week phased zero-downtime migration, continuous 24/7 health telemetry, automated encrypted backups, and 99.9% operational SLA.
+2. **Workflow Automation:** Multi-tier expense and procurement approvals, invoice-to-ERP reconciliation, client onboarding workflows, and applied internal AI assistants.
+3. **Strategic Technology Advisory:** 5-day systems & topology diagnostic audit (KES 20,000, 100% credited to implementation), architecture roadmapping, and executive governance alignment.
+
+---
+
+## Engagement Plans & Financial Alignment (/pricing/)
+
+- **Foundation Managed Environment:** Unified workspace, core records, and managed cloud operations starting from KES 25,000 / month.
+- **Growth Operating Infrastructure:** Full ERP, document archive, cross-department automation, and hybrid branch synchronization starting from KES 65,000 / month.
+- **Enterprise Dedicated & Hybrid Fleet:** Multi-branch high-availability deployment with InsightBox™ hardware appliances, custom workflows, and dedicated architectural governance starting from KES 140,000 / month.
+- **Risk Mitigation:** Backed by transparent KES 100,000 Audit Guarantee and KDPA (Kenya Data Protection Act 2019), GDPR, WCAG 2.2 AA, and HIPAA-aligned operational controls.
+
+---
+
+## Leadership & Contact
+
 - **Founder & Principal Systems Architect:** Stephen Ajulu
-- **Bio:** Multidisciplinary Systems Architect, Enterprise Infrastructure Engineer, and Cybersecurity Practitioner based in Nairobi, Kenya. Experienced in national-scale digital repositories, enterprise SSO, and high-availability Linux/container infrastructure.
-- **Headquarters:** Nairobi Metropolitan Area, Kenya.
-- **Contact:** advisory@julzinsight.com | +254 712 345 678
-- **Direct Scheduling:** https://julzinsight.com/bottleneck-call/
+- **Headquarters:** Nairobi, Kenya
+- **Direct Advisory:** https://julzinsight.com/contact/
+- **Executive Assessment Scheduling:** https://julzinsight.com/infrastructure-assessment/
+- **TCO Financial Efficiency Model:** https://julzinsight.com/tco-model/

@@ -24,7 +24,7 @@
 
 <!-- PWA Manifest & App Icons -->
 <link rel="manifest" href="{{ "manifest.webmanifest" | relURL }}">
-<meta name="theme-color" content="{{ .Site.Params.themeColor }}">
+<meta name="theme-color" content="{{ or .Site.Params.brandColor "#542bff" }}">
 <meta name="application-name" content="{{ .Site.Params.siteName }}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">

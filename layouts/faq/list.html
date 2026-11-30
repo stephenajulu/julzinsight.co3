@@ -62,47 +62,6 @@
   </div>
 </section>
 
-<style>
-.faq-tab-btn {
-  background: transparent;
-  border: 1px solid transparent;
-  padding: 0.5rem 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-  cursor: pointer;
-  border-radius: 2px;
-  transition: all 0.2s ease;
-}
-.faq-tab-btn:hover {
-  color: var(--ink);
-  background: var(--surface-alt);
-}
-.faq-tab-btn.active {
-  background: #ffffff;
-  color: var(--brand);
-  border-color: var(--brand-border);
-  box-shadow: 0 2px 8px rgba(84, 43, 255, 0.08);
-  font-weight: 600;
-}
-.faq-item[open] {
-  border-color: var(--brand-border);
-  box-shadow: 0 6px 20px rgba(84, 43, 255, 0.05);
-}
-.faq-item[open] .faq-chevron {
-  transform: rotate(45deg);
-  background: var(--brand-dim);
-}
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-@media (max-width: 768px) {
-  div[style*="grid-template-columns: 1fr auto"] {
-    grid-template-columns: 1fr !important;
-  }
-}
-</style>
-
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const tabBtns = document.querySelectorAll('.faq-tab-btn');
