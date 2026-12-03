@@ -32,7 +32,7 @@ rail:
 hero:
   eyebrow: "MANAGED BUSINESS INFRASTRUCTURE · EAST AFRICA"
   headline_primary: "Run Your Entire Business"
-  headline_accent: "as One Integrated System."
+  headline_accent: " as One Integrated System."
   subtext: "We build and manage AI-ready operating environments—uniting ERP, records, comms, BI, and automation behind one role-scoped dashboard."
   primary_cta: "Request Infrastructure Assessment"
   secondary_cta: "See How InsightOS™ Works →"
