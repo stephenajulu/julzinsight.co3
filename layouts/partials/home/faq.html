@@ -1,129 +1,47 @@
 <!-- ==========================================================================
      SECTION 8: EXECUTIVE FAQ PREVIEW (Below Cal.com Embed, Above Footer)
      ========================================================================== -->
-<section id="faq" data-sec="FAQ" class="section" style="background: var(--surface-alt);">
-  <div class="container" style="max-width: 880px;">
-    <div style="text-align: center; margin-bottom: 2.5rem;">
-      <span class="label-mono" style="color: var(--brand);">FREQUENTLY ASKED QUESTIONS</span>
-      <h2 style="margin-top: 8px;">Key Answers Before We Speak.</h2>
+{{- $hf := .Params.home_faq -}}
+{{- $faqPage := site.GetPage "faq" -}}
+{{- $featuredFaqs := slice -}}
+{{- if $faqPage -}}
+  {{- $featuredFaqs = where $faqPage.Params.faqs "featured" true | first 7 -}}
+{{- end -}}
+<section id="faq" data-sec="FAQ" class="section section-alt">
+  <div class="container container-sm">
+    <div class="section-header-centered">
+      {{- with $hf.eyebrow -}}<span class="label-mono tone-label tone-brand">{{ . }}</span>{{- end -}}
+      {{- with $hf.heading -}}<h2>{{ . }}</h2>{{- end -}}
     </div>
 
     <div class="faq-accordion">
-      <!-- Q1 -->
+      {{- range $featuredFaqs -}}
       <div class="faq-item">
         <button type="button" class="faq-trigger" aria-expanded="false">
-          <span>What is AI-ready Managed Business Infrastructure, and how does it differ from SaaS or IT support?</span>
+          <span>{{ .question }}</span>
           <span class="faq-chevron" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </span>
         </button>
         <div class="faq-content">
-          <p>
-            Instead of stitching fragmented per-user subscriptions or waiting on break-fix IT tickets, Julz Insight builds, hardens, and operates one cohesive, AI-ready workplace uniting ERP, records, comms, BI, and private AI under a 99.9% SLA.
-          </p>
+          <p>{{ .answer | markdownify }}</p>
         </div>
       </div>
-
-      <!-- Q2 -->
-      <div class="faq-item">
-        <button type="button" class="faq-trigger" aria-expanded="false">
-          <span>What is InsightOS™, and how does the Dashboard adapt per employee?</span>
-          <span class="faq-chevron" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div class="faq-content">
-          <p>
-            <strong>InsightOS™</strong> is the productized view of our Managed Business Infrastructure. Right after SSO login, employees land on their <strong>InsightOS™ Dashboard</strong>—rendering only widgets and apps tied to their role (e.g., Finance sees ledgers and approvals; Operations sees inventory and SOPs).
-          </p>
-        </div>
-      </div>
-
-      <!-- Q3 -->
-      <div class="faq-item">
-        <button type="button" class="faq-trigger" aria-expanded="false">
-          <span>How do your three services—Keystone, Strategic IT Advisory, and Automation—work together?</span>
-          <span class="faq-chevron" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div class="faq-content">
-          <p>
-            <strong>Managed Business Infrastructure</strong> (InsightOS™) is our keystone service. <strong>Strategic IT Advisory</strong> (also Strategic / Executive Technology Advisory, including <strong>Fractional CIO</strong>) and <strong>Business Process Automation</strong> serve as focused entry diagnostics and workflow extensions around that core.
-          </p>
-        </div>
-      </div>
-
-      <!-- Q4 -->
-      <div class="faq-item">
-        <button type="button" class="faq-trigger" aria-expanded="false">
-          <span>Can we add custom systems for specialized hospitals, manufacturing, legal, libraries, or air-gapped teams?</span>
-          <span class="faq-chevron" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div class="faq-content">
-          <p>
-            Yes. Anyone on <strong>Insight Core</strong>, <strong>Growth</strong>, or <strong>Enterprise</strong> can request specialized add-on modules—such as EMR/EHR/HMIS, manufacturing BOM/MES, legal matter tracking, library cataloguing, fleet logistics, marketing automation, or defense air-gapped enclaves—billed cleanly per added system.
-          </p>
-        </div>
-      </div>
-
-      <!-- Q5 -->
-      <div class="faq-item">
-        <button type="button" class="faq-trigger" aria-expanded="false">
-          <span>What happens during an office fiber cut, and do we keep our corporate email?</span>
-          <span class="faq-chevron" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div class="faq-content">
-          <p>
-            With an on-premises or hybrid <strong>InsightBox™</strong> appliance, offices continue invoicing, editing files, and querying records at LAN speed during internet blackouts. Your existing Microsoft or Google corporate email stays completely untouched and links directly into InsightOS™.
-          </p>
-        </div>
-      </div>
-
-      <!-- Q6 -->
-      <div class="faq-item">
-        <button type="button" class="faq-trigger" aria-expanded="false">
-          <span>How predictable is pricing as teams grow, and who owns the data?</span>
-          <span class="faq-chevron" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div class="faq-content">
-          <p>
-            Monthly retainers are billed flat in Kenya Shillings rather than punishing per-seat fees as you hire. Every deployment runs in isolated single-tenant storage where your organisation holds 100% custody over standard databases and files.
-          </p>
-        </div>
-      </div>
-
-      <!-- Q7 -->
-      <div class="faq-item">
-        <button type="button" class="faq-trigger" aria-expanded="false">
-          <span>How does deployment avoid downtime, and where is the safest place to start?</span>
-          <span class="faq-chevron" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div class="faq-content">
-          <p>
-            We build and test your platform in parallel over 7 weeks with a scheduled weekend cutover so Monday resumes without interruption. Start with a 20-minute assessment or our <strong>5-Day Audit</strong> (KES 20,000, 100% credited to rollout).
-          </p>
-        </div>
-      </div>
+      {{- end -}}
     </div>
 
-    <!-- Explore Full FAQ CTA -->
-    <div style="margin-top: 2rem; padding: 1.35rem 1.75rem; background: #ffffff; border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-      <div>
-        <strong style="font-size: 0.95rem; color: var(--ink); display: block;">Have deeper technical, industry, or compliance questions?</strong>
-        <span style="font-size: 0.84rem; color: var(--ink-muted);">Explore 27 sorted FAQs or submit your specific question directly.</span>
+    {{- if $hf.cta_url -}}
+    <div class="callout-card-soft mt-md">
+      <div class="split-header">
+        <div>
+          <strong class="mono-val-ink">{{ $hf.cta_title }}</strong>
+          <p class="card-summary-text">{{ $hf.cta_subtitle }}</p>
+        </div>
+        <a href="{{ strings.TrimPrefix "/" $hf.cta_url | relURL }}" class="btn btn-outline">
+          {{ $hf.cta_label }}
+        </a>
       </div>
-      <a href="{{ "faq/" | relURL }}" class="btn btn-outline" style="white-space: nowrap;">
-        View All 27 FAQs &amp; Ask a Question &rarr;
-      </a>
     </div>
+    {{- end -}}
   </div>
 </section>

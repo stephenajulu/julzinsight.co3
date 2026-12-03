@@ -1,184 +1,76 @@
 <!-- ==========================================================================
      SECTION 4: SYSTEM SHOWCASE (Interactive Architecture & Interfaces)
      ========================================================================== -->
-<section id="demo" class="section" style="background: var(--surface-alt);">
+{{- $tabs := .Params.interactive_tabs -}}
+{{- if $tabs -}}
+<section id="demo" class="section section-alt">
   <div class="container">
-    <div style="max-width: 800px; margin: 0 auto 3rem auto; text-align: center;">
-      <span class="label-mono">ARCHITECTURE & INTERFACES</span>
-      <h2 style="margin-top: 8px;">Explore Your Private Business Operating Platform.</h2>
-      <p style="color: var(--ink-secondary); font-size: 1.1rem; margin-top: 10px;">
-        Inspect the enterprise interfaces, operational modules, and dedicated hardware appliances powering East African businesses today.
-      </p>
+    <div class="section-header-centered container-sm">
+      {{- with $tabs.eyebrow -}}<span class="label-mono">{{ . }}</span>{{- end -}}
+      {{- with $tabs.heading -}}<h2>{{ . }}</h2>{{- end -}}
+      {{- with $tabs.subtext -}}<p class="section-subtext">{{ . }}</p>{{- end -}}
 
-      <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
-        <button type="button" class="btn btn-primary is-active" data-tab-target="tab-workplace">Infrastructure & Files</button>
-        <button type="button" class="btn btn-outline" data-tab-target="tab-erp">Enterprise ERP</button>
-        <button type="button" class="btn btn-outline" data-tab-target="tab-automation">Automated Workflows</button>
-        <button type="button" class="btn btn-outline" data-tab-target="tab-hardware">InsightBox™ Appliance</button>
+      <div class="interactive-tabs-row">
+        {{- range $i, $tab := $tabs.panels -}}
+        <button type="button" class="btn {{ if eq $i 0 }}btn-primary is-active{{ else }}btn-outline{{ end }}" data-tab-target="{{ $tab.id }}">{{ $tab.button_label }}</button>
+        {{- end -}}
       </div>
     </div>
 
-    <!-- Panel 1: Managed Infrastructure & Files -->
-    <div data-tab-panel="tab-workplace" style="background: #ffffff; border: 1px solid var(--border); padding: clamp(1.5rem, 4vw, 3rem); box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; align-items: center;">
+    {{- range $i, $tab := $tabs.panels -}}
+    <div data-tab-panel="{{ $tab.id }}" class="interactive-tab-panel{{ if gt $i 0 }} is-hidden{{ end }}">
+      <div class="dual-grid">
         <div>
-          <span class="label-mono" style="color: var(--brand);">UNIFIED DIGITAL WORKSPACE & COLLABORATION</span>
-          <h3 style="font-size: 1.6rem; margin: 8px 0 12px 0;">All Your Documents, Spreadsheets & SOPs Under Your Control</h3>
-          <p style="font-size: 0.95rem; color: var(--ink-muted); line-height: 1.65; margin-bottom: 1.5rem;">
-            Equip your staff with an intuitive, modern workplace experience that scales seamlessly across your organisation. Collaborate on documents in real-time, link your existing corporate email domain, and maintain complete continuity and control over critical business information.
-          </p>
-          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--ink);">
-            <div><strong>Instant Document OCR:</strong> Search contracts and scanned receipts in under 2 seconds.</div>
-            <div><strong>Mobile Synchronization:</strong> Secure native apps for field teams and traveling leadership.</div>
-            <div><strong>Unified Single Sign-On:</strong> Single pane of glass dashboard access with granular access governance.</div>
+          <span class="label-mono tone-label tone-{{ or $tab.tone "brand" }}">{{ $tab.eyebrow }}</span>
+          <h3>{{ $tab.heading }}</h3>
+          <p class="card-summary-text">{{ $tab.description }}</p>
+          <div class="terminal-log-list">
+            {{- range $tab.highlights -}}
+            <div><strong>{{ .label }}:</strong> {{ .detail }}</div>
+            {{- end -}}
           </div>
+          {{- if and $tab.cta_label $tab.cta_url -}}
+          <div class="mt-sm">
+            <a href="{{ strings.TrimPrefix "/" $tab.cta_url | relURL }}" class="btn btn-primary">{{ $tab.cta_label }}</a>
+          </div>
+          {{- end -}}
         </div>
-        <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.78rem;">
-          <div style="border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between;">
-            <strong style="color: var(--ink);">PRIVATE CLOUD VAULT (BIOMETRIC SSO)</strong>
-            <span style="color: #059669;">● LIVE & ENCRYPTED</span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 10px; color: var(--ink-secondary);">
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              <span><strong>01_Executive_Board_Minutes</strong> (Partner Access Only)</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              <span><strong>02_Finance_Audited_Accounts_2025</strong> (CFO &amp; Audit Access)</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              <span><strong>03_Legal_Client_Contracts</strong> (Lawyer Access with Watermarking)</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              <span><strong>04_Operations_Living_SOPs</strong> (All Staff · Searchable AI Indexed)</span>
-            </div>
-          </div>
-          <div style="margin-top: 1.5rem; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--ink-dim);">
-            AES-256 Storage Encryption · Automated Nightly Snapshot Vault · 99% Managed SLA
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Panel 2: Enterprise ERP -->
-    <div data-tab-panel="tab-erp" style="display: none; background: #ffffff; border: 1px solid var(--border); padding: clamp(1.5rem, 4vw, 3rem); box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; align-items: center;">
-        <div>
-          <span class="label-mono" style="color: #059669;">INTEGRATED ENTERPRISE OPERATIONS & ERP</span>
-          <h3 style="font-size: 1.6rem; margin: 8px 0 12px 0;">One Single Source of Truth for Finance, Inventory, HR & CRM</h3>
-          <p style="font-size: 0.95rem; color: var(--ink-muted); line-height: 1.65; margin-bottom: 1.5rem;">
-            Stop managing inventory on loose spreadsheets while accounting uses separate software. Our integrated ERP connects your entire operational cycle: sales orders generate delivery notes, warehouse stock updates automatically, and invoices sync directly with regional tax authorities.
-          </p>
-          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--ink);">
-            <div><strong>Tax Authority Ready:</strong> Compliant invoice generation and automated VAT tracking.</div>
-            <div><strong>Multi-Branch Inventory:</strong> Real-time visibility across depots, shops, and warehouses.</div>
-            <div><strong>Integrated Payroll & HR:</strong> Automated statutory tax deductions, leave approvals, and employee records.</div>
+        {{- if eq $tab.type "dark_node" -}}
+        <div class="insightbox-node-card">
+          <div class="terminal-log-head">
+            <span>{{ $tab.console_title }}</span>
+            <span class="cal-status-live">{{ $tab.console_status }}</span>
+          </div>
+          <img src="{{ "brand/logo-horizontal-dark-transparent.webp" | relURL }}" alt="{{ $.Site.Title }}" class="insightbox-node-logo">
+          <div class="insightbox-node-title">{{ $tab.node_heading }}</div>
+          <div class="insightbox-node-specs">
+            {{- range $tab.console_lines -}}
+            <div>{{ . }}</div>
+            {{- end -}}
           </div>
         </div>
-        <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.78rem;">
-          <div style="border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between;">
-            <strong style="color: var(--ink);">ENTERPRISE ERP DASHBOARD</strong>
-            <span style="color: #059669;">● REGIONAL TAX COMPLIANT</span>
+        {{- else -}}
+        <div class="terminal-log-card">
+          <div class="terminal-log-head">
+            <strong>{{ $tab.console_title }}</strong>
+            <span class="text-emerald">{{ $tab.console_status }}</span>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 10px; color: var(--ink-secondary);">
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              <span><strong>Total Revenue (MTD):</strong> KES 14,820,000</span>
+          <div class="terminal-log-list">
+            {{- range $tab.console_lines -}}
+            <div class="terminal-log-item">
+              <span>{{ . | markdownify }}</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-              <span><strong>Stock Accuracy (4 Depots):</strong> 99.4% Synchronized</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span><strong>Average Order Dispatch:</strong> 15 Minutes (Down from 4 Days)</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span><strong>Tax Invoices Generated:</strong> 342 Issued · 0 Discrepancies</span>
-            </div>
+            {{- end -}}
           </div>
-          <div style="margin-top: 1.5rem; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--ink-dim);">
-            PostgreSQL Database · Single-Tenant Node · Zero Per-Seat User Limits
-          </div>
+          {{- with $tab.console_footer -}}
+          <div class="terminal-log-footer">{{ . }}</div>
+          {{- end -}}
         </div>
+        {{- end -}}
       </div>
     </div>
-
-    <!-- Panel 3: Automated Workflows & AI -->
-    <div data-tab-panel="tab-automation" style="display: none; background: #ffffff; border: 1px solid var(--border); padding: clamp(1.5rem, 4vw, 3rem); box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; align-items: center;">
-        <div>
-          <span class="label-mono" style="color: #0284c7;">WORKFLOW ORCHESTRATION & APPLIED AI</span>
-          <h3 style="font-size: 1.6rem; margin: 8px 0 12px 0;">Automate Repetitive Approvals & Query Records with Applied AI</h3>
-          <p style="font-size: 0.95rem; color: var(--ink-muted); line-height: 1.65; margin-bottom: 1.5rem;">
-            Eliminate hours of manual chasing. Connect payment gateways (mobile money, bank wires), ERP transactions, and messaging notifications into deterministic automations. Staff ask questions in plain English to retrieve company procedures, contracts, and records instantaneously.
-          </p>
-          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--ink);">
-            <div><strong>Mobile Money Reconciliation:</strong> Automated invoice matching to bank and mobile ledgers.</div>
-            <div><strong>Mobile Messaging Approvals:</strong> Directors approve payments and leave requests with one tap.</div>
-            <div><strong>Applied Enterprise AI:</strong> Retrieve verified answers grounded strictly in internal records with zero external data exposure.</div>
-          </div>
-        </div>
-        <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.78rem;">
-          <div style="border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between;">
-            <strong style="color: var(--ink);">ACTIVE AUTOMATION FLOW: PO APPROVAL</strong>
-            <span style="color: #059669;">● ACTIVE</span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 8px; color: var(--ink-secondary);">
-            <div>1. Supplier Submits Invoice (PDF via Email)</div>
-            <div>&darr; 2. OCR Extracts Amounts & Matches ERP Purchase Order</div>
-            <div>&darr; 3. If Match &lt; KES 50,000 &rarr; Auto-Approved</div>
-            <div>&darr; 4. If Match &gt; KES 50,000 &rarr; Direct Messaging Prompt to MD</div>
-            <div>&darr; 5. MD replies "YES" &rarr; Queued in Bank / Payment Portal</div>
-          </div>
-          <div style="margin-top: 1.5rem; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--ink-dim);">
-            Zero Manual Chasing · 15-Minute Turnaround · Complete Audit Trail
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Panel 4: InsightBox™ Hardware Appliance -->
-    <div data-tab-panel="tab-hardware" style="display: none; background: #ffffff; border: 1px solid var(--border); padding: clamp(1.5rem, 4vw, 3rem); box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; align-items: center;">
-        <div>
-          <span class="label-mono" style="color: var(--brand);">ON-PREMISES PRIVATE BUSINESS CLOUD</span>
-          <h3 style="font-size: 1.6rem; margin: 8px 0 12px 0;">InsightBox™: Enterprise Power in a Silent Mini-PC</h3>
-          <p style="font-size: 0.95rem; color: var(--ink-muted); line-height: 1.65; margin-bottom: 1.5rem;">
-            For businesses that require absolute data isolation or cannot afford downtime during fiber internet cuts. InsightBox sits silently in your office, running your entire operating platform locally with 24/7 remote monitoring and automated encrypted offsite backups.
-          </p>
-          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--ink);">
-            <div><strong>Offline Continuity:</strong> Office work continues seamlessly during fiber blackouts.</div>
-            <div><strong>Energy Efficient:</strong> Consumes only 25–45W; runs for hours on standard office UPS.</div>
-            <div><strong>Zero Server Room Needed:</strong> Silent, fanless aluminum chassis designed for any desk or shelf.</div>
-          </div>
-          <div style="margin-top: 1.5rem;">
-            <a href="{{ "product/" | relURL }}" class="btn btn-primary">
-              View InsightBox Specifications & Tiers
-            </a>
-          </div>
-        </div>
-        <div style="background: #111317; color: #ffffff; border: 1px solid var(--border); padding: 2rem; border-radius: var(--radius-sm); text-align: center;">
-          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #9ea5b6; margin-bottom: 1rem; display: flex; justify-content: space-between;">
-            <span>NODE STATUS: ONLINE</span>
-            <span style="color: #10b981;">● 24/7 MANAGED · 99% UPTIME</span>
-          </div>
-          <img src="{{ "brand/logo-horizontal-dark-transparent.webp" | relURL }}" alt="Julz Insight" style="height: 28px; width: auto; margin-bottom: 12px;">
-          <div style="font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.1em; color: #ffffff; margin-bottom: 1rem;">
-            INSIGHTBOX™ V1 APPLIANCE
-          </div>
-          <div style="background: rgba(255,255,255,0.06); padding: 12px; font-family: var(--font-mono); font-size: 0.75rem; text-align: left; display: flex; flex-direction: column; gap: 6px; color: #d1d5db;">
-            <div>CHASSIS: Fanless Aluminum Micro-Node</div>
-            <div>RAM: 16GB - 64GB DDR5 ECC</div>
-            <div>STORAGE: 1TB - 4TB NVMe Raid-1 Mirror</div>
-            <div>SECURITY: Dedicated Encrypted Site Mesh</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    {{- end -}}
   </div>
 </section>
+{{- end -}}

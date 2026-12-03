@@ -1,28 +1,29 @@
+{{- $f := hugo.Data.site.footer -}}
 <footer class="site-footer" role="contentinfo">
   <div class="container">
     <div class="footer-entry-grid">
       <!-- Col 1: Brand & Ethos -->
       <div>
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem;">
-          <img src="{{ "brand/logo-horizontal-dark-transparent.webp" | relURL }}" 
-               alt="Julz Insight" 
-               style="height: 46px; width: auto;">
+        <div class="footer-logo-wrap">
+          <img src="{{ "brand/logo-horizontal-dark-transparent.webp" | relURL }}"
+               alt="{{ or $f.copyright_name .Site.Params.siteName }}"
+               class="footer-logo-img">
         </div>
-        <p style="font-size: 0.88rem; line-height: 1.65; margin-bottom: 1.5rem; color: var(--dark-muted);">
-          {{ hugo.Data.site.footer.summary }}
+        <p class="footer-summary-text">
+          {{ $f.summary }}
         </p>
-        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: rgba(255,255,255,0.45); display: flex; flex-direction: column; gap: 4px;">
-          <span>HEADQUARTERS: {{ hugo.Data.site.footer.headquarters.city }}</span>
-          <span>REACH: {{ hugo.Data.site.footer.headquarters.region }}</span>
-          <span style="color: #9d85ff;">PARENT: {{ hugo.Data.site.footer.headquarters.parent }}</span>
+        <div class="footer-hq-meta">
+          <span>HEADQUARTERS: {{ $f.headquarters.city }}</span>
+          <span>REACH: {{ $f.headquarters.region }}</span>
+          <span class="footer-parent-line">PARENT: {{ $f.headquarters.parent }}</span>
         </div>
       </div>
 
-      <!-- Col 2: Infrastructure Models -->
+      <!-- Col 2: Platform & Infrastructure -->
       <div>
-        <h4 class="footer-col-title">Platform & Infrastructure</h4>
+        <h4 class="footer-col-title">{{ or $f.col_infrastructure_title "Platform & Infrastructure" }}</h4>
         <ul class="footer-nav-list">
-          {{- range hugo.Data.site.footer.links_infrastructure -}}
+          {{- range $f.links_infrastructure -}}
             <li><a href="{{ .url | relURL }}">{{ .label }}</a></li>
           {{- end -}}
         </ul>
@@ -30,9 +31,9 @@
 
       <!-- Col 3: Solutions -->
       <div>
-        <h4 class="footer-col-title">Solutions</h4>
+        <h4 class="footer-col-title">{{ or $f.col_solutions_title "Solutions" }}</h4>
         <ul class="footer-nav-list">
-          {{- range hugo.Data.site.footer.links_solutions -}}
+          {{- range $f.links_solutions -}}
             <li><a href="{{ .url | relURL }}">{{ .label }}</a></li>
           {{- end -}}
         </ul>
@@ -40,19 +41,19 @@
 
       <!-- Col 4: Capabilities -->
       <div>
-        <h4 class="footer-col-title">Capabilities</h4>
+        <h4 class="footer-col-title">{{ or $f.col_capabilities_title "Capabilities" }}</h4>
         <ul class="footer-nav-list">
-          {{- range hugo.Data.site.footer.links_capabilities -}}
+          {{- range $f.links_capabilities -}}
             <li><a href="{{ .url | relURL }}">{{ .label }}</a></li>
           {{- end -}}
         </ul>
       </div>
 
-      <!-- Col 5: Company & Trust -->
+      <!-- Col 5: Organisation -->
       <div>
-        <h4 class="footer-col-title">Organisation</h4>
+        <h4 class="footer-col-title">{{ or $f.col_company_title "Organisation" }}</h4>
         <ul class="footer-nav-list">
-          {{- range hugo.Data.site.footer.links_company -}}
+          {{- range $f.links_company -}}
             <li><a href="{{ .url | relURL }}">{{ .label }}</a></li>
           {{- end -}}
         </ul>
@@ -61,12 +62,12 @@
 
     <div class="footer-bottom-bar">
       <div>
-        &copy; {{ now.Format "2006" }} Julz Insight. All rights reserved.
+        &copy; {{ now.Format "2006" }} {{ or $f.copyright_name "Julz Insight" }}. All rights reserved.
       </div>
-      <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
-        <span>KDPA, GDPR, WCAG 2.2 AA and HIPAA Compliant</span>
-        <span style="color: rgba(255,255,255,0.3);">·</span>
-        <a href="{{ "contact/" | relURL }}" style="color: #9d85ff;">Infrastructure Assessment</a>
+      <div class="footer-bottom-links">
+        <span>{{ or $f.compliance_badge "KDPA, GDPR, WCAG 2.2 AA and HIPAA Compliant" }}</span>
+        <span class="footer-sep">&middot;</span>
+        <a href="{{ (or $f.cta_url "/contact/") | relURL }}" class="footer-cta-link">{{ or $f.cta_label "Infrastructure Assessment" }}</a>
       </div>
     </div>
   </div>

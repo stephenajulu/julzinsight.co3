@@ -37,7 +37,7 @@ params:
     phone: "+254 712 345 678"
     location: "Nairobi Metropolitan Area, Kenya"
     operatingHours: "Mon – Fri: 8:00 AM – 6:00 PM EAT"
-    bookingUrl: "/bottleneck-call/"
+    bookingUrl: "/infrastructure-assessment/"
   parentGroup:
     name: "JULZ"
     slogan: "Illuminating Possibilities"

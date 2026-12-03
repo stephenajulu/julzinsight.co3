@@ -18,7 +18,62 @@ nav:
 
 header_cta:
   label: "Request Assessment"
+  mobile_drawer_label: "Request Infrastructure Assessment"
   url: "/contact/"
+
+mobile_bar:
+  title: "Business Infrastructure. Managed."
+  subtitle: "99.9% Availability SLA"
+  cta_label: "Request Assessment"
+
+booking:
+  eyebrow: "BUSINESS INFRASTRUCTURE ASSESSMENT"
+  title: "Request an Infrastructure Assessment"
+  tab_calendar_label: "Select Available Time"
+  tab_form_label: "Submit Assessment Details"
+  calendar_intro: "Select an open 20-minute executive session directly with **Stephen Ajulu**, Principal Systems Architect, to evaluate your organisation's operational infrastructure requirements:"
+  form_intro: "Prefer submitting your specifications in advance? Outline your current systems and operational priorities below for an executive review:"
+  form_title: "Executive Infrastructure Assessment Request"
+  submit_label: "Submit Assessment Request"
+  cancel_label: "Cancel"
+  disclaimer: "Strictly a structured architectural evaluation. We evaluate systems topology, operational workflows, and deployment feasibility."
+  cal_link: "ajulu/discovery-strategy-call-with-stephen"
+  cal_ns_modal: "discovery-strategy-call-with-stephen"
+  cal_id_modal: "my-cal-inline-discovery-strategy-call-with-stephen"
+
+article_cta:
+  eyebrow: "NEXT STRATEGIC STEP"
+  heading: "Ready to Audit Your Business Systems?"
+  body: "Speak directly with Principal Systems Architect Stephen Ajulu in a 20-minute diagnostic session, or explore our guaranteed 5-Day Systems & Cost-Reduction Audit."
+  primary_label: "Request Infrastructure Assessment"
+  secondary_label: "Explore 5-Day Audit"
+  secondary_url: "/audit/"
+  about_author_eyebrow: "ABOUT THE ARCHITECT"
+  back_insights_label: "View All Insights"
+  back_top_label: "Back to top"
+
+legal_sidebar:
+  toc_title: "DOCUMENT SECTIONS"
+  desk_eyebrow: "COMPLIANCE & LEGAL DESK"
+  desk_body: "Questions regarding Data Processing Agreements (DPA), KDPA/GDPR compliance, or enterprise SLAs?"
+  privacy_label: "Privacy & Data Custody Policy"
+  terms_label: "Terms of Service & SLAs"
+  compliance_badges:
+    - label: "KDPA 2019 COMPLIANT"
+      tone: "emerald"
+    - label: "GDPR ALIGNED"
+      tone: "brand"
+    - label: "HIPAA SAFE ARCHITECTURE"
+      tone: "sky"
+    - label: "WCAG 2.2 AA ACCESSIBLE"
+      tone: "neutral"
+
+not_found:
+  eyebrow: "404 · PAGE NOT FOUND"
+  heading: "This Page Has Moved or Does Not Exist"
+  body: "Use the navigation bar above, return home, or request a Business Infrastructure Assessment directly."
+  home_label: "Return Home"
+  contact_label: "Contact Advisory"
 
 footer:
   summary: "Julz Insight provides Managed Business Infrastructure for high-performing organisations. We design, deploy, operate, and continuously enhance unified operating environments that give leadership operational clarity, continuity, and control."
@@ -26,6 +81,14 @@ footer:
     city: "Nairobi, Kenya"
     region: "East Africa & Regional Operations"
     parent: "A division of JULZ R&D Group"
+  col_infrastructure_title: "Platform & Infrastructure"
+  col_solutions_title: "Solutions"
+  col_capabilities_title: "Capabilities"
+  col_company_title: "Organisation"
+  compliance_badge: "KDPA, GDPR, WCAG 2.2 AA and HIPAA Compliant"
+  cta_label: "Infrastructure Assessment"
+  cta_url: "/contact/"
+  copyright_name: "Julz Insight"
   links_infrastructure:
     - label: "InsightOS Platform"
       url: "/product/"

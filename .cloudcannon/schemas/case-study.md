@@ -1,25 +1,30 @@
 ---
 title: "Case Study Title"
-description: "How the organization solved operational friction, cut recurring software waste, and maintained data sovereignty."
-sector: "LEGAL / LOGISTICS / HEALTHCARE"
-roi_metric: "KES 1.8M SAVED / YR"
+description: "How the organisation eliminated operational friction and improved continuity."
+sector: "INDUSTRY SECTOR"
+roi_metric: "VERIFIED OUTCOME"
+tone: "brand"
+featured: false
+featured_order: 4
+featured_badge: "OUTCOME METRIC"
+featured_summary: "One crisp sentence summarizing the operational result for homepage cards."
 metrics:
-  - label: "ANNUAL CASH SAVED"
-    value: "KES 1.8M"
+  - label: "CYCLE TIME"
+    value: "Reduced 90%"
   - label: "MIGRATION TIMELINE"
-    value: "14 Days"
-  - label: "SOVEREIGNTY"
-    value: "100% Private"
+    value: "7 Weeks"
+  - label: "UPTIME SLA"
+    value: "99.9% Managed"
 ---
 
 ## Executive Summary
-Brief summary of the client and their initial friction.
+Brief summary of the client and their initial operational friction.
 
 ## The Challenge
-Operational bottlenecks and escalating multi-tenant licensing costs.
+Disconnected systems, manual handoffs, or visibility gaps holding operations back.
 
 ## The Julz Insight Architecture
-How the sovereign solution was designed and deployed.
+How Managed Business Infrastructure was engineered and deployed.
 
 ## Measurable Business Outcomes
-Direct financial, operational, and governance results.
+Concrete operational, financial, and compliance results.

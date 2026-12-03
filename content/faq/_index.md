@@ -2,9 +2,36 @@
 title: "Frequently Asked Questions"
 description: "Concise answers for executive leadership evaluating AI-ready Managed Business Infrastructure, InsightOS™, modular per-system extensions, and Strategic IT Advisory."
 hero_eyebrow: "EXECUTIVE CLARITY & DILIGENCE"
+search_placeholder: "Filter by topic or keyword (e.g. InsightOS, Fractional CIO, fiber cut, vault, ERP, audit)..."
+empty_message: "No FAQ matched your filter—ask your specific question below and our systems team will send a direct answer."
+empty_reset_label: "Reset Topic Filter"
+categories:
+  - key: "infrastructure"
+    label: "Infrastructure & InsightOS™"
+  - key: "services"
+    label: "Services & Fractional CIO"
+  - key: "architecture"
+    label: "Cloud, Hybrid & InsightBox™"
+  - key: "security"
+    label: "Security, AI & Vault"
+  - key: "migration"
+    label: "Deployment & Operations"
+  - key: "commercials"
+    label: "Pricing, Audits & SLAs"
+ask_section:
+  eyebrow: "STILL HAVE AN UNANSWERED QUESTION?"
+  heading: "Ask Our Systems Architecture Team Directly."
+  body: "Every organisation carries specific constraints—legacy ERP databases, branch fiber reliability, statutory compliance rules, or budget questions. Send your specific question here for a prompt, plain-English technical response rather than waiting on a sales pitch."
+  response_label: "Response Standard"
+  response_value: "Within 1 Business Day"
+  reviewer_label: "Reviewed By"
+  reviewer_value: "Stephen Ajulu & Advisory Desk"
+  booking_btn_label: "Or Schedule a 20-Minute Live Call →"
+  submit_label: "Send Question for Quick Response"
 faqs:
   - category: "infrastructure"
     category_label: "Infrastructure & InsightOS™"
+    featured: true
     question: "What is AI-ready Managed Business Infrastructure, and how does it differ from SaaS or IT support?"
     answer: "Instead of stitching disconnected per-seat subscriptions or waiting on break-fix IT support, Julz Insight designs, hardens, and manages one cohesive, **AI-ready** workplace uniting ERP, files, comms, approvals, BI dashboards, and private AI retrieval under a 99.9% SLA."
 
@@ -15,6 +42,7 @@ faqs:
 
   - category: "infrastructure"
     category_label: "Infrastructure & InsightOS™"
+    featured: true
     question: "How does the InsightOS™ Dashboard personalize what each employee sees after login?"
     answer: "Immediately after SSO login, staff land on the **InsightOS™ Dashboard** single pane of glass populated dynamically from their unified identity profile: a Finance Officer sees receivables KPIs, ERP ledgers, and approvals linked to their clearance, while Sales, Operations, or Leadership see only their own authorized widgets and apps."
 
@@ -30,8 +58,9 @@ faqs:
 
   - category: "services"
     category_label: "Services & Fractional CIO"
+    featured: true
     question: "How are Julz Insight's three services structured?"
-    answer: "**Managed Business Infrastructure** (delivered via InsightOS™) is our keystone service. **Strategic IT Advisory** and **Business Process Automation** act as focused entry and extension services leading into or expanding that core platform."
+    answer: "**Managed Business Infrastructure** (delivered via InsightOS™) is our keystone service. **Strategic IT Advisory** (also delivered as Strategic or Executive Technology Advisory, including **Fractional CIO**) and **Business Process Automation** act as focused entry diagnostics and workflow extensions around that core platform."
 
   - category: "services"
     category_label: "Services & Fractional CIO"
@@ -55,8 +84,9 @@ faqs:
 
   - category: "architecture"
     category_label: "Cloud, Hybrid & InsightBox™"
-    question: "What happens during an internet blackout or regional fiber cut?"
-    answer: "On-premises and hybrid **InsightBox™** offices continue accessing files, scanning OCR records, updating stock, and issuing invoices at LAN speeds offline, automatically syncing encrypted offsite backups when fiber restores."
+    featured: true
+    question: "What happens during an internet blackout or regional fiber cut—and do we keep our corporate email?"
+    answer: "On-premises and hybrid **InsightBox™** offices continue accessing files, scanning OCR records, updating stock, and issuing invoices at LAN speeds offline, automatically syncing encrypted offsite backups when fiber restores. Your existing Microsoft or Google corporate email stays untouched and links straight into InsightOS™."
 
   - category: "architecture"
     category_label: "Cloud, Hybrid & InsightBox™"
@@ -95,8 +125,9 @@ faqs:
 
   - category: "migration"
     category_label: "Deployment & Operations"
-    question: "How does your 7-week rollout avoid business downtime?"
-    answer: "Our 4-phase methodology builds, hardens, and migrates historical records into parallel staging while staff keep operating normally—switching over cleanly over a scheduled weekend."
+    featured: true
+    question: "How does your 7-week rollout avoid business downtime—and where is the safest place to start?"
+    answer: "Our 4-phase methodology builds, hardens, and migrates historical records into parallel staging while staff keep operating normally—switching over cleanly over a scheduled weekend. Start with a 20-minute assessment or our **5-Day Audit** (KES 20,000, 100% credited to rollout)."
 
   - category: "migration"
     category_label: "Deployment & Operations"
@@ -120,13 +151,15 @@ faqs:
 
   - category: "commercials"
     category_label: "Pricing, Audits & SLAs"
+    featured: true
     question: "Can we request custom systems for specialized industries or defense / air-gapped use cases?"
     answer: "Yes. Clients on any tier can add custom systems tailored to specialized departments or industries—such as hospital EMR/EHR/HMIS, manufacturing BOM/MES, libraries, legal case ops, fleet logistics, marketing automation, or defense and air-gapped enclaves—charged transparently per system."
 
   - category: "commercials"
     category_label: "Pricing, Audits & SLAs"
-    question: "Why charge flat KES monthly infrastructure retainers instead of per-seat licensing?"
-    answer: "Flat KES retainers align with predictable infrastructure capacity so hiring operational or branch staff never triggers surprise per-seat dollar cost spikes."
+    featured: true
+    question: "Why charge flat KES monthly infrastructure retainers instead of per-seat licensing—and who owns the data?"
+    answer: "Flat KES retainers align with predictable infrastructure capacity so hiring operational or branch staff never triggers surprise per-seat dollar cost spikes. Every deployment runs in isolated single-tenant storage where your organisation holds 100% legal custody over standard databases and files."
 
   - category: "commercials"
     category_label: "Pricing, Audits & SLAs"

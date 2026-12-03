@@ -1,10 +1,10 @@
 {{- $id := or .id "cal-inline-embed" -}}
 {{- $ns := or .ns "discovery-strategy-call-with-stephen" -}}
-{{- $height := or .height "560px" -}}
-{{- $calLink := or .calLink "ajulu/discovery-strategy-call-with-stephen" -}}
+{{- $hKey := replace (or .height "560") "px" "" -}}
+{{- $calLink := or .calLink hugo.Data.site.booking.cal_link "ajulu/discovery-strategy-call-with-stephen" -}}
 
 <!-- Cal inline embed code begins -->
-<div style="width:100%;height:{{ $height }};min-height:{{ $height }};overflow:auto;border-radius:var(--radius-xs);background:#ffffff;" id="{{ $id }}"></div>
+<div class="cal-embed-surface cal-h-{{ $hKey }}" id="{{ $id }}"></div>
 <script type="text/javascript">
   (function (C, A, L) {
     let p = function (a, ar) { a.q.push(ar); };

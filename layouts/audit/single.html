@@ -1,85 +1,75 @@
 {{ define "main" }}
-<article class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
-  <div class="container" style="max-width: 960px;">
+{{- $email := or .Site.Params.contact.email "advisory@julzinsight.com" -}}
+<article class="section section-page" id="top">
+  <div class="container container-md">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
-      <span> / </span>
-      <span style="color: var(--brand);">5-Day Systems & Cost Audit</span>
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="{{ "" | relURL }}">Home</a>
+      <span>/</span>
+      <span class="breadcrumb-current">5-Day Systems &amp; Cost Audit</span>
     </nav>
 
-    <header style="margin-bottom: 3.5rem;">
-      <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px;">
-        <span class="label-mono">EXECUTIVE INFRASTRUCTURE DIAGNOSTIC</span>
-        <span class="mono-tag" style="background: var(--brand-subtle); color: var(--brand); border-color: var(--brand-border); font-weight: 600;">KES 100K EFFICIENCY GUARANTEE</span>
+    <header class="page-header">
+      <div class="header-badges-row">
+        <span class="label-mono">{{ or .Params.hero_eyebrow "EXECUTIVE INFRASTRUCTURE DIAGNOSTIC" }}</span>
+        {{- with .Params.badge -}}
+          <span class="mono-tag tone-pill tone-brand">{{ . }}</span>
+        {{- end -}}
       </div>
-      <h1 style="margin-bottom: 1.25rem;">The 5-Day Business Infrastructure & Systems Audit</h1>
-      <p style="font-size: 1.25rem; color: var(--ink-secondary); line-height: 1.65; max-width: 820px;">
-        A structured evaluation of your operational systems, workflow topology, and infrastructure requirements. We guarantee we will identify at least <strong>KES 100,000 in annualized efficiency and cost optimization</strong> in 5 days—or you pay nothing.
-      </p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description -}}
+        <p class="page-lead">{{ . }}</p>
+      {{- end -}}
 
-      <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; padding: 1.75rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(17,19,23,0.04);">
-        <div>
-          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); display: block;">FIXED INVESTMENT</span>
-          <strong style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--ink);">KES 20,000</strong>
+      {{- with .Params.stats -}}
+        <div class="audit-stats-bar">
+          {{- range $i, $stat := . -}}
+            <div class="tone-{{ or .tone "slate" }}{{ if gt $i 0 }} audit-stat-sep{{ end }}">
+              <span class="telemetry-stat-label">{{ .label }}</span>
+              <strong class="telemetry-stat-value tone-label">{{ .value }}</strong>
+            </div>
+          {{- end -}}
         </div>
-        <div style="border-left: 1px solid var(--border); padding-left: 1.5rem;">
-          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); display: block;">RISK REVERSAL</span>
-          <strong style="font-family: var(--font-mono); font-size: 1.15rem; color: #059669;">100% Credited Toward Setup</strong>
-        </div>
-        <div style="border-left: 1px solid var(--border); padding-left: 1.5rem;">
-          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); display: block;">DELIVERY WINDOW</span>
-          <strong style="font-family: var(--font-mono); font-size: 1.15rem; color: var(--brand);">5 Business Days</strong>
-        </div>
-      </div>
+      {{- end -}}
     </header>
 
-    <!-- The 3 Core Deliverables -->
-    <div style="margin-bottom: 4rem;">
-      <span class="label-mono">EXECUTIVE DELIVERABLES</span>
-      <h2 style="margin-top: 8px; margin-bottom: 2rem;">What Leadership Receives in 5 Days</h2>
-      <div class="grid-3">
-        <div class="card-elevated">
-          <span class="card-number">01</span>
-          <h3 style="margin: 10px 0 8px 0; font-size: 1.15rem;">Spend Forensic Report</h3>
-          <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
-            Line-by-line review of your credit card and bank statements for software, cloud hosting, email tiers, and duplicate SaaS subscriptions.
-          </p>
+    <!-- The Core Deliverables -->
+    {{- with .Params.deliverables -}}
+      <div class="mb-xl">
+        <div class="section-header">
+          <span class="label-mono">{{ $.Params.deliverables_eyebrow }}</span>
+          <h2>{{ $.Params.deliverables_heading }}</h2>
         </div>
-        <div class="card-elevated">
-          <span class="card-number">02</span>
-          <h3 style="margin: 10px 0 8px 0; font-size: 1.15rem;">Future-State Blueprint</h3>
-          <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
-            Exact architectural blueprint showing how documents, ERP, CRM, and approvals unify into a cohesive single-tenant operating environment.
-          </p>
-        </div>
-        <div class="card-elevated">
-          <span class="card-number">03</span>
-          <h3 style="margin: 10px 0 8px 0; font-size: 1.15rem;">3-Year TCO Financial Model</h3>
-          <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
-            Comparative financial spreadsheet detailing projected 3-year cash flow savings, ROI timeline, and payback period.
-          </p>
+        <div class="grid-3">
+          {{- range . -}}
+            <div class="card-elevated">
+              <span class="card-number">{{ .code }}</span>
+              <h3>{{ .title }}</h3>
+              <p class="card-summary-text">{{ .desc }}</p>
+            </div>
+          {{- end -}}
         </div>
       </div>
-    </div>
+    {{- end -}}
 
     <!-- Editorial Content -->
-    <div class="page-content" style="font-size: 1.05rem; line-height: 1.8; color: var(--ink-secondary);">
+    <div class="prose prose-article prose-card">
       {{ .Content }}
     </div>
 
     <!-- Direct Intake Form -->
-    <div style="margin-top: 4.5rem; padding: 2.5rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(17,19,23,0.05);">
-      <span class="label-mono">INITIATE AUDIT ENGAGEMENT</span>
-      <h2 style="margin-top: 6px; margin-bottom: 8px;">Claim Your Risk-Free 5-Day Audit</h2>
-      <p style="font-size: 0.95rem; color: var(--ink-muted); margin-bottom: 2rem;">
-        Submit your organization details below to schedule your 20-minute kickoff with Stephen Ajulu.
-      </p>
+    {{- with .Params.form -}}
+    <div class="surface-card-pad mt-lg">
+      <div class="section-header">
+        <span class="label-mono">{{ .eyebrow }}</span>
+        <h2>{{ .heading }}</h2>
+        <p class="section-subtext">{{ .intro }}</p>
+      </div>
 
-      <form action="mailto:advisory@julzinsight.com" method="POST" enctype="text/plain" data-assessment-form data-form-title="5-Day Systems & Architecture Audit Kickoff">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+      <form action="mailto:{{ $email }}" method="POST" enctype="text/plain" data-assessment-form data-form-title="5-Day Systems & Architecture Audit Kickoff">
+        <div class="form-grid-2">
           <div class="form-group">
-            <label for="audit-name" class="form-label">Full Name & Title *</label>
+            <label for="audit-name" class="form-label">Full Name &amp; Title *</label>
             <input type="text" id="audit-name" name="name" required class="form-input" placeholder="e.g. Stephen Kariuki, CEO">
           </div>
           <div class="form-group">
@@ -88,7 +78,7 @@
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+        <div class="form-grid-2">
           <div class="form-group">
             <label for="audit-email" class="form-label">Work Email *</label>
             <input type="email" id="audit-email" name="email" required class="form-input" placeholder="name@company.co.ke">
@@ -112,14 +102,15 @@
 
         <div class="form-group">
           <label for="audit-tools" class="form-label">Current Software Tools in Use (Optional)</label>
-          <textarea id="audit-tools" name="current_tools" rows="2" class="form-textarea" placeholder="e.g. Microsoft 365, external cloud drives, legacy accounting software, messaging groups, spreadsheets..."></textarea>
+          <textarea id="audit-tools" name="current_tools" rows="2" class="form-textarea" placeholder="e.g. Corporate email suites, external cloud drives, legacy accounting tools, messaging groups, spreadsheets..."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.9rem; font-size: 1rem; margin-top: 1rem;">
-          Request 5-Day Audit Kickoff (KES 20,000 · 100% Credited)
+        <button type="submit" class="btn btn-primary btn-block btn-lg mt-sm">
+          {{ .submit_label }}
         </button>
       </form>
     </div>
+    {{- end -}}
   </div>
 </article>
 {{ end }}

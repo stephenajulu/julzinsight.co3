@@ -1,88 +1,73 @@
 <!-- ==========================================================================
      HERO SECTION (Architectural Framing, Two-Tone Display & 4-Stat Strip)
      ========================================================================== -->
+{{- $h := .Params.hero -}}
 <section class="hero-section" id="hero" data-sec="START">
   <div class="container hero-container">
-    <div style="max-width: 1020px; margin: 0 auto; text-align: center;">
-      <div style="margin-bottom: 2.25rem;">
+    <div class="hero-inner-centered">
+      {{- with $h.eyebrow -}}
+      <div class="hero-eyebrow-wrap">
         <span class="hero-eyebrow-pill">
           <span class="hero-status-dot" aria-hidden="true"></span>
-          <span class="label-mono" style="color: var(--ink); font-weight: 600;">MANAGED BUSINESS INFRASTRUCTURE &middot; EAST AFRICA</span>
+          <span class="label-mono hero-eyebrow-label">{{ . }}</span>
         </span>
       </div>
+      {{- end -}}
 
-      <h1 class="hero-headline" style="margin-bottom: 1.85rem; text-wrap: balance; font-size: clamp(2.75rem, 5.6vw, 5.05rem); line-height: 1.07; letter-spacing: -0.025em; font-weight: 700;">
-        <span class="hero-headline-primary">Run Your Entire Business</span>
-        <span class="hero-headline-accent">as One Integrated System.</span>
+      <h1 class="hero-headline hero-headline-display">
+        {{- with $h.headline_primary -}}<span class="hero-headline-primary">{{ . }}</span>{{- end -}}
+        {{- with $h.headline_accent -}}<span class="hero-headline-accent">{{ . }}</span>{{- end -}}
       </h1>
 
-      <p class="hero-subtext" style="font-size: clamp(1.04rem, 1.6vw, 1.18rem); color: var(--ink-secondary); line-height: 1.65; margin-bottom: 2.5rem; text-wrap: balance; max-width: 740px; margin-left: auto; margin-right: auto;">
-        We build and manage AI-ready operating environments—uniting ERP, records, comms, BI, and automation behind one role-scoped dashboard.
-      </p>
+      {{- with $h.subtext -}}
+      <p class="hero-subtext hero-subtext-lead">{{ . }}</p>
+      {{- end -}}
 
-      <!-- Primary Conversion CTAs -->
-      <div class="hero-cta-group" style="display: flex; gap: 1.1rem; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 1.6rem;">
-        <button type="button" class="btn btn-primary" data-open-booking style="padding: 0.95rem 2rem; font-size: 1.02rem; box-shadow: 0 10px 25px rgba(84,43,255,0.22);">
+      <div class="hero-cta-row">
+        {{- with $h.primary_cta -}}
+        <button type="button" class="btn btn-primary hero-cta-primary" data-open-booking>
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          <span>Request Infrastructure Assessment</span>
+          <span>{{ . }}</span>
         </button>
+        {{- end -}}
 
-        <a href="#solution" class="btn btn-outline" style="padding: 0.95rem 1.5rem; font-size: 0.98rem;">
-          <span>See How InsightOS™ Works &rarr;</span>
+        {{- if and $h.secondary_cta $h.secondary_url -}}
+        <a href="{{ $h.secondary_url }}" class="btn btn-outline hero-cta-secondary">
+          <span>{{ $h.secondary_cta }}</span>
         </a>
+        {{- end -}}
       </div>
 
-      <p style="font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 0; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;">
+      {{- with $h.trust_note -}}
+      <p class="hero-trust-note">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>Direct consultation with Principal Systems Architect Stephen Ajulu &middot; Live scheduler or 2-minute diagnostic.</span>
+        <span>{{ . }}</span>
       </p>
+      {{- end -}}
 
-      <!-- 4-Column Architectural Stat Strip -->
+      {{- with $h.stats -}}
       <div class="fact-strip">
+        {{- range . -}}
         <div class="fact-card">
           <div class="fact-head">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            <span class="label-mono" style="font-size: 0.66rem; color: var(--brand);">UNIFIED PLATFORM</span>
+            {{ partial "icon.html" .icon }}
+            <span class="label-mono">{{ .label }}</span>
           </div>
-          <div class="fact-value">AI-Ready + SSO</div>
-          <span class="fact-label">Role-scoped InsightOS™ Dashboard</span>
+          <div class="fact-value">{{ .value }}</div>
+          <span class="fact-label">{{ .desc }}</span>
         </div>
-
-        <div class="fact-card">
-          <div class="fact-head">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/></svg>
-            <span class="label-mono" style="font-size: 0.66rem; color: var(--brand);">DEPLOYMENT MODES</span>
-          </div>
-          <div class="fact-value">Cloud or On-Prem</div>
-          <span class="fact-label">Dedicated cloud, hybrid &amp; InsightBox™</span>
-        </div>
-
-        <div class="fact-card">
-          <div class="fact-head">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            <span class="label-mono" style="font-size: 0.66rem; color: var(--brand);">ZERO-DOWNTIME</span>
-          </div>
-          <div class="fact-value">7-Week Rollout</div>
-          <span class="fact-label">Parallel build with weekend cutover</span>
-        </div>
-
-        <div class="fact-card">
-          <div class="fact-head">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span class="label-mono" style="font-size: 0.66rem; color: var(--brand);">MANAGED RELIABILITY</span>
-          </div>
-          <div class="fact-value">99.9% SLA</div>
-          <span class="fact-label">24/7 telemetry &amp; encrypted backups</span>
-        </div>
+        {{- end -}}
       </div>
+      {{- end -}}
 
-      <!-- Subtle Scroll Down Prompt -->
+      {{- with $h.scroll_label -}}
       <div class="hero-scroll-wrap">
-        <a href="#problem" class="hero-scroll-btn" aria-label="Scroll down to explore more">
-          <span>Scroll Down</span>
+        <a href="#problem" class="hero-scroll-btn" aria-label="{{ . }}">
+          <span>{{ . }}</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </a>
       </div>
+      {{- end -}}
     </div>
   </div>
 </section>

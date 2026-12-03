@@ -3,6 +3,12 @@ title: "Commercial Law Practice Unifies Matter Governance and Collapses Preceden
 description: "How a 35-lawyer Upper Hill firm eliminated document fragmentation, secured confidential matter records, and retained institutional knowledge in a unified operating environment."
 sector: "LEGAL & PROFESSIONAL SERVICES"
 roi_metric: "SEARCH: 4 HOURS &rarr; 4 SECS"
+tone: "brand"
+featured: true
+featured_order: 1
+featured_badge: "4 HRS → 4 SEC"
+featured_title: "Confidential Precedent Vault"
+featured_summary: "35-lawyer firm unified scattered laptop files into an indexed, role-scoped knowledge vault."
 metrics:
   - label: "PRECEDENT RETRIEVAL"
     value: "4 Hours &rarr; 4 Secs"

@@ -1,5 +1,30 @@
 ---
 title: "Business Infrastructure Assessment & Contact"
 description: "Request a Business Infrastructure Assessment or connect directly with Julz Insight systems architects. Nairobi headquarters, direct executive email, and calendar intake."
-hero_eyebrow: "EXECUTIVE CONSULTATION"
+hero_eyebrow: "BUSINESS INFRASTRUCTURE ASSESSMENT"
+channels:
+  - label: "EXECUTIVE ADVISORY"
+    value: "advisory@julzinsight.com"
+    href: "mailto:advisory@julzinsight.com"
+    note: "For systems audits & architecture"
+  - label: "GENERAL INQUIRIES"
+    value: "hello@julzinsight.com"
+    href: "mailto:hello@julzinsight.com"
+    note: "Corporate partnerships & media"
+  - label: "DIRECT MOBILE / MESSAGING"
+    value: "+254 712 345 678"
+    href: "tel:+254712345678"
+    note: "Mon–Fri: 8:00 AM – 6:00 PM EAT"
+  - label: "HEADQUARTERS"
+    value: "Nairobi, Kenya"
+    note: "Serving East & Regional Operations"
+calendar_panel:
+  eyebrow: "INSTANT SCHEDULING"
+  heading: "Schedule Assessment Session"
+  intro: "Select a 20-minute executive session with Principal Systems Architect Stephen Ajulu to evaluate your operational requirements and systems topology:"
+form_panel:
+  eyebrow: "EXECUTIVE INTAKE"
+  heading: "Submit Assessment Details"
+  intro: "Prefer submitting written specifications in advance? Outline your organisation's current systems and operational priorities:"
+  submit_label: "Submit Assessment Request"
 ---

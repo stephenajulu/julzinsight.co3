@@ -1,56 +1,88 @@
 {{ define "main" }}
-<article class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
-  <div class="container" style="max-width: 860px;">
+{{- $cta := hugo.Data.site.article_cta -}}
+{{- $founder := .Site.Params.founder -}}
+<article class="section section-page" id="top">
+  <div class="container container-sm">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
-      {{- if .Parent }}
-        <span> / </span>
-        <a href="{{ .Parent.RelPermalink }}" style="color: var(--ink-muted);">{{ .Parent.Title }}</a>
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="{{ "" | relURL }}">Home</a>
+      {{- if and .Parent (not .Parent.IsHome) }}
+        <span>/</span>
+        <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
       {{- end }}
-      <span> / </span>
-      <span style="color: var(--brand);">{{ .Title }}</span>
+      <span>/</span>
+      <span class="breadcrumb-current">{{ .Title }}</span>
     </nav>
 
-    <header style="margin-bottom: 3.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border);">
-      {{- if .Params.hero_eyebrow -}}
-        <span class="label-mono">{{ .Params.hero_eyebrow }}</span>
-      {{- else -}}
-        <span class="label-mono">JULZ INSIGHT KNOWLEDGE</span>
+    <header class="post-header">
+      <div class="header-badges-row">
+        <span class="label-mono tone-label tone-brand">{{ or .Params.hero_eyebrow "JULZ INSIGHT BRIEFING" }}</span>
+        {{- with .Params.badge -}}
+          <span class="mono-tag tone-pill tone-brand">{{ . }}</span>
+        {{- end -}}
+      </div>
+
+      <h1 class="post-title">{{ .Title }}</h1>
+
+      {{- with .Description -}}
+        <p class="post-lead">{{ . }}</p>
       {{- end -}}
-      <h1 style="margin-top: 10px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
-      {{- if .Description -}}
-        <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65;">
-          {{ .Description }}
-        </p>
-      {{- end -}}
-      {{- if .Date -}}
-        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-dim); margin-top: 1rem;">
-          PUBLISHED: {{ .Date.Format "January 2, 2006" }} · AUTHOR: {{ or .Params.author .Site.Params.founder.name }}
+
+      {{- if or .Date .ReadingTime -}}
+        <div class="post-meta-bar">
+          <div class="post-author-pill">
+            <span class="avatar-badge" aria-hidden="true">SA</span>
+            <span>{{ or .Params.author $founder.name }}</span>
+          </div>
+          {{- if not .Date.IsZero -}}
+            <span>·</span>
+            <span>{{ .Date.Format "January 2, 2006" }}</span>
+          {{- end -}}
+          {{- if .ReadingTime -}}
+            <span>·</span>
+            <span>{{ .ReadingTime }} min read</span>
+          {{- end -}}
         </div>
       {{- end -}}
     </header>
 
-    <div class="page-content" style="font-size: 1.05rem; line-height: 1.8; color: var(--ink-secondary);">
+    {{- with .Params.image -}}
+      <figure class="post-cover">
+        <img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="eager" decoding="sync">
+      </figure>
+    {{- end -}}
+
+    {{- if in .TableOfContents "<a " -}}
+      <details class="toc-box">
+        <summary>
+          <span>Table of Contents</span>
+          <span class="label-mono">Expand Sections</span>
+        </summary>
+        {{ .TableOfContents }}
+      </details>
+    {{- end -}}
+
+    <div class="prose prose-article prose-card">
       {{ .Content }}
     </div>
 
-    <!-- Bottom Action Card -->
-    <div style="margin-top: 4rem; padding: 2.5rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
-      <span class="label-mono">NEXT STRATEGIC STEP</span>
-      <h3 style="margin-top: 6px; margin-bottom: 8px;">Ready to Audit Your Business Systems?</h3>
-      <p style="font-size: 0.95rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
-        Speak directly with Principal Systems Architect Stephen Ajulu in a 20-minute diagnostic session, or explore our guaranteed 5-Day Systems & Cost-Reduction Audit.
-      </p>
-      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+    {{- with $cta -}}
+    <div class="cta-surface-card">
+      <span class="label-mono tone-label tone-brand">{{ .eyebrow }}</span>
+      <h3>{{ .heading }}</h3>
+      <p>{{ .body }}</p>
+      <div class="cta-actions-row">
         <button type="button" class="btn btn-primary" data-open-booking>
-          Request Infrastructure Assessment
+          {{ .primary_label }}
         </button>
-        <a href="{{ "audit/" | relURL }}" class="btn btn-outline">
-          Explore 5-Day Audit
+        {{- if and .secondary_label .secondary_url -}}
+        <a href="{{ strings.TrimPrefix "/" .secondary_url | relURL }}" class="btn btn-outline">
+          {{ .secondary_label }}
         </a>
+        {{- end -}}
       </div>
     </div>
+    {{- end -}}
   </div>
 </article>
 {{ end }}

@@ -1,46 +1,47 @@
+{{- $b := hugo.Data.site.booking -}}
 <dialog id="booking-modal" class="booking-modal" aria-labelledby="modal-title" aria-modal="true" data-fallback-url="{{ "contact/" | relURL }}">
   <div class="modal-header">
     <div>
-      <span class="label-mono">BUSINESS INFRASTRUCTURE ASSESSMENT</span>
-      <h3 id="modal-title" style="font-size: 1.25rem; margin-top: 4px;">Request an Infrastructure Assessment</h3>
+      <span class="label-mono">{{ or $b.eyebrow "BUSINESS INFRASTRUCTURE ASSESSMENT" }}</span>
+      <h3 id="modal-title">{{ or $b.title "Request an Infrastructure Assessment" }}</h3>
     </div>
-    <button type="button" class="modal-close-btn" data-close-booking aria-label="Close dialog">✕</button>
+    <button type="button" class="modal-close-btn" data-close-booking aria-label="Close dialog">&times;</button>
   </div>
 
   <div class="dialog-tabs-bar" role="tablist">
-    <button type="button" class="dialog-tab-btn is-active" data-dialog-tab="calendar" role="tab" aria-selected="true" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+    <button type="button" class="dialog-tab-btn dialog-tab-btn-flex is-active" data-dialog-tab="calendar" role="tab" aria-selected="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span>Select Available Time</span>
+      <span>{{ or $b.tab_calendar_label "Select Available Time" }}</span>
     </button>
-    <button type="button" class="dialog-tab-btn" data-dialog-tab="form" role="tab" aria-selected="false" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+    <button type="button" class="dialog-tab-btn dialog-tab-btn-flex" data-dialog-tab="form" role="tab" aria-selected="false">
       <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-      <span>Submit Assessment Details</span>
+      <span>{{ or $b.tab_form_label "Submit Assessment Details" }}</span>
     </button>
   </div>
 
-  <div class="modal-body" style="padding: 1.5rem;">
+  <div class="modal-body modal-body-pad">
     <!-- Panel 1: Live Cal.com Calendar -->
-    <div data-dialog-panel="calendar" style="display: block;">
-      <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1rem;">
-        Select an open 20-minute executive session directly with <strong>Stephen Ajulu</strong>, Principal Systems Architect, to evaluate your organisation's operational infrastructure requirements:
-      </p>
-      {{ partial "cal-embed.html" (dict "id" "my-cal-inline-discovery-strategy-call-with-stephen" "ns" "discovery-strategy-call-with-stephen" "height" "520px") }}
+    <div data-dialog-panel="calendar">
+      <div class="modal-intro-text">
+        {{ $b.calendar_intro | markdownify }}
+      </div>
+      {{ partial "cal-embed.html" (dict "id" (or $b.cal_id_modal "my-cal-inline-discovery-strategy-call-with-stephen") "ns" (or $b.cal_ns_modal "discovery-strategy-call-with-stephen") "height" "520") }}
     </div>
 
     <!-- Panel 2: Diagnostic Intake Form -->
-    <div data-dialog-panel="form" style="display: none;">
-      <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
-        Prefer submitting your specifications in advance? Outline your current systems and operational priorities below for an executive review:
+    <div data-dialog-panel="form" class="is-hidden">
+      <p class="modal-intro-text">
+        {{ $b.form_intro }}
       </p>
 
-      <form action="mailto:advisory@julzinsight.com" method="POST" enctype="text/plain" id="intake-form" data-assessment-form data-form-title="Executive Infrastructure Assessment Request">
+      <form action="mailto:{{ .Site.Params.contact.email }}" method="POST" enctype="text/plain" id="intake-form" data-assessment-form data-form-title="{{ or $b.form_title "Executive Infrastructure Assessment Request" }}">
         <div class="form-group">
-          <label for="intake-name" class="form-label">Full Name & Executive Title *</label>
+          <label for="intake-name" class="form-label">Full Name &amp; Executive Title *</label>
           <input type="text" id="intake-name" name="name" required class="form-input" placeholder="e.g. Stephen Kariuki, Managing Director">
         </div>
 
         <div class="form-group">
-          <label for="intake-org" class="form-label">Organisation Name & Domain *</label>
+          <label for="intake-org" class="form-label">Organisation Name &amp; Domain *</label>
           <input type="text" id="intake-org" name="organization" required class="form-input" placeholder="e.g. Apex Logistics, apexlogistics.co.ke">
         </div>
 
@@ -64,16 +65,16 @@
           <textarea id="intake-bottleneck" name="priority" rows="3" required class="form-textarea" placeholder="e.g. Unifying fragmented departmental records, automating manual approvals, multi-branch ERP coordination, establishing reliable offline business continuity..."></textarea>
         </div>
 
-        <div style="display: flex; gap: 12px; margin-top: 1.5rem;">
-          <button type="submit" class="btn btn-primary" style="flex: 1;">
-            Submit Assessment Request
+        <div class="modal-actions-row">
+          <button type="submit" class="btn btn-primary btn-block">
+            {{ or $b.submit_label "Submit Assessment Request" }}
           </button>
           <button type="button" class="btn btn-outline" data-close-booking>
-            Cancel
+            {{ or $b.cancel_label "Cancel" }}
           </button>
         </div>
-        <p style="font-size: 0.72rem; color: var(--ink-dim); margin-top: 10px; text-align: center;">
-          Strictly a structured architectural evaluation. We evaluate systems topology, operational workflows, and deployment feasibility.
+        <p class="modal-disclaimer">
+          {{ $b.disclaimer }}
         </p>
       </form>
     </div>

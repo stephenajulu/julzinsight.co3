@@ -1,151 +1,62 @@
 <!-- ==========================================================================
      SECTION 4: CORE BUSINESS CAPABILITIES (Concise Show-Don't-Tell Grid)
      ========================================================================== -->
+{{- $pl := .Params.pillars -}}
 <section id="capabilities" data-sec="CAPABILITIES" class="section">
   <div class="container">
-    <div style="max-width: 780px; margin-bottom: 3rem;">
-      <span class="label-mono">AI-READY INFRASTRUCTURE CAPABILITIES</span>
-      <h2 style="margin-top: 8px;">Six Core Pillars. Three Focused Services.</h2>
-      <p style="color: var(--ink-secondary); font-size: 1.05rem; margin-top: 10px; line-height: 1.6;">
-        Delivered through our keystone engagement—<strong>Managed Business Infrastructure</strong> (<a href="{{ "product/" | relURL }}" style="color: var(--brand); font-weight: 600;">InsightOS™</a>)—supported by <strong>Strategic IT Advisory / Fractional CIO</strong> and <strong>Business Process Automation</strong>.
-      </p>
+    <div class="section-header container-sm">
+      {{- with $pl.eyebrow -}}<span class="label-mono">{{ . }}</span>{{- end -}}
+      {{- with $pl.heading -}}<h2>{{ . }}</h2>{{- end -}}
+      {{- with $pl.intro -}}<p class="section-subtext">{{ . | markdownify }}</p>{{- end -}}
     </div>
 
-    <!-- The 6 Business Capabilities Grid -->
-    <div class="grid-3" style="margin-bottom: 3.5rem;">
-      <div class="card-elevated" style="border-top: 3px solid var(--brand); display: flex; flex-direction: column; justify-content: space-between;">
+    <div class="grid-3 mb-lg">
+      {{- range $pl.cards -}}
+      {{- $tone := or .tone "brand" -}}
+      <div class="card-elevated card-accent-top tone-{{ $tone }}">
         <div>
           <div class="card-top">
-            <span class="label-mono">01 · OPERATIONS</span>
-            <span class="mono-tag">ERP &amp; SUPPLY</span>
+            <span class="label-mono">{{ .code }}</span>
+            <span class="mono-tag tone-pill">{{ .tag }}</span>
           </div>
-          <h3 style="margin-bottom: 8px; font-size: 1.2rem;">Operations &amp; Resource Planning</h3>
-          <ul class="feature-list" style="margin-bottom: 1.25rem; font-size: 0.86rem;">
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Multi-branch ledger, invoicing &amp; tax</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Warehouse stock &amp; supplier procurement</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>HR records, CRM &amp; payroll</span></li>
+          <h3>{{ .title }}</h3>
+          <ul class="feature-list tier-list-margin">
+            {{- range .bullets -}}
+            <li class="feature-list-item">
+              <span class="check-icon tone-label">✓</span>
+              <span>{{ . }}</span>
+            </li>
+            {{- end -}}
           </ul>
         </div>
-        <a href="{{ "solutions/resource-planning/" | relURL }}" class="nav-link" style="font-size: 0.84rem; color: var(--brand); font-weight: 600; margin-top: auto;">
-          Resource Planning &rarr;
+        {{- if and .link_label .link_url -}}
+        <a href="{{ strings.TrimPrefix "/" .link_url | relURL }}" class="nav-link tone-link">
+          {{ .link_label }}
         </a>
+        {{- end -}}
       </div>
-
-      <div class="card-elevated" style="border-top: 3px solid #059669; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="label-mono">02 · KNOWLEDGE</span>
-            <span class="mono-tag" style="background: rgba(5,150,105,0.08); color: #059669; border-color: rgba(5,150,105,0.2);">RECORDS</span>
-          </div>
-          <h3 style="margin-bottom: 8px; font-size: 1.2rem;">Knowledge &amp; OCR Retention</h3>
-          <ul class="feature-list" style="margin-bottom: 1.25rem; font-size: 0.86rem;">
-            <li class="feature-list-item"><span class="check-icon" style="color: #059669;">✓</span><span>Encrypted vault &amp; digital signatures</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #059669;">✓</span><span>Automated OCR scanning &amp; archiving</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #059669;">✓</span><span>Living SOP handbooks &amp; policies</span></li>
-          </ul>
-        </div>
-        <a href="{{ "solutions/knowledge-management/" | relURL }}" class="nav-link" style="font-size: 0.84rem; color: #059669; font-weight: 600; margin-top: auto;">
-          Knowledge Management &rarr;
-        </a>
-      </div>
-
-      <div class="card-elevated" style="border-top: 3px solid #0284c7; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="label-mono">03 · COLLABORATION</span>
-            <span class="mono-tag" style="background: rgba(2,132,199,0.08); color: #0284c7; border-color: rgba(2,132,199,0.2);">WORKSPACES</span>
-          </div>
-          <h3 style="margin-bottom: 8px; font-size: 1.2rem;">Messaging &amp; Client Desk</h3>
-          <ul class="feature-list" style="margin-bottom: 1.25rem; font-size: 0.86rem;">
-            <li class="feature-list-item"><span class="check-icon" style="color: #0284c7;">✓</span><span>Departmental channels &amp; war rooms</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #0284c7;">✓</span><span>Real-time doc editing &amp; email link</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #0284c7;">✓</span><span>Omnichannel client support inbox</span></li>
-          </ul>
-        </div>
-        <a href="{{ "solutions/collaboration/" | relURL }}" class="nav-link" style="font-size: 0.84rem; color: #0284c7; font-weight: 600; margin-top: auto;">
-          Unified Collaboration &rarr;
-        </a>
-      </div>
-
-      <div class="card-elevated" style="border-top: 3px solid #ea580c; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="label-mono">04 · AUTOMATION</span>
-            <span class="mono-tag" style="background: rgba(234,88,12,0.08); color: #ea580c; border-color: rgba(234,88,12,0.2);">WORKFLOWS</span>
-          </div>
-          <h3 style="margin-bottom: 8px; font-size: 1.2rem;">Process Automation</h3>
-          <ul class="feature-list" style="margin-bottom: 1.25rem; font-size: 0.86rem;">
-            <li class="feature-list-item"><span class="check-icon" style="color: #ea580c;">✓</span><span>Multi-tier budget &amp; leave approvals</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #ea580c;">✓</span><span>Automated billing &amp; bank sync</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #ea580c;">✓</span><span>Contract routing &amp; event triggers</span></li>
-          </ul>
-        </div>
-        <a href="{{ "solutions/process-automation/" | relURL }}" class="nav-link" style="font-size: 0.84rem; color: #ea580c; font-weight: 600; margin-top: auto;">
-          Process Automation &rarr;
-        </a>
-      </div>
-
-      <div class="card-elevated" style="border-top: 3px solid #7c3aed; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="label-mono">05 · APPLIED AI</span>
-            <span class="mono-tag" style="background: rgba(124,58,237,0.08); color: #7c3aed; border-color: rgba(124,58,237,0.2);">AI-READY</span>
-          </div>
-          <h3 style="margin-bottom: 8px; font-size: 1.2rem;">Federated Enterprise AI</h3>
-          <ul class="feature-list" style="margin-bottom: 1.25rem; font-size: 0.86rem;">
-            <li class="feature-list-item"><span class="check-icon" style="color: #7c3aed;">✓</span><span>Private semantic Q&amp;A on SOPs &amp; PDFs</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #7c3aed;">✓</span><span>Role-scoped answers by clearance</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #7c3aed;">✓</span><span>Zero exposure to public AI models</span></li>
-          </ul>
-        </div>
-        <a href="{{ "solutions/ai-enablement/" | relURL }}" class="nav-link" style="font-size: 0.84rem; color: #7c3aed; font-weight: 600; margin-top: auto;">
-          Applied AI Search &rarr;
-        </a>
-      </div>
-
-      <div class="card-elevated" style="border-top: 3px solid #0f172a; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="label-mono">06 · VISIBILITY &amp; SECURITY</span>
-            <span class="mono-tag" style="background: rgba(15,23,42,0.08); color: #0f172a; border-color: rgba(15,23,42,0.2);">CONTROL</span>
-          </div>
-          <h3 style="margin-bottom: 8px; font-size: 1.2rem;">Executive BI &amp; Zero-Trust</h3>
-          <ul class="feature-list" style="margin-bottom: 1.25rem; font-size: 0.86rem;">
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Real-time BI KPIs &amp; 24/7 telemetry</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Zero-trust remote tunnel &amp; MFA SSO</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Credential vault &amp; offsite backups</span></li>
-          </ul>
-        </div>
-        <a href="{{ "solutions/operational-visibility/" | relURL }}" class="nav-link" style="font-size: 0.84rem; color: var(--ink); font-weight: 600; margin-top: auto;">
-          Operational Visibility &rarr;
-        </a>
-      </div>
+      {{- end -}}
     </div>
 
-    <!-- Concise Before vs After Comparison -->
+    {{- with $pl.comparison -}}
     <div class="before-after-grid">
       <div class="before-card">
-        <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: #dc2626; margin-bottom: 10px; letter-spacing: 0.05em;">
-          FRAGMENTED TOOLS
-        </div>
-        <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: #7f1d1d;">
-          <li>✕ Multiple logins, scattered files, and unverified chats</li>
-          <li>✕ Unpredictable per-seat fee spikes as teams expand</li>
-          <li>✕ Approvals stalled inside email threads and spreadsheets</li>
-          <li>✕ Branch work halts whenever office fiber drops</li>
+        <div class="label-mono eyebrow-danger">{{ .before_title }}</div>
+        <ul class="before-after-list before-list-ink">
+          {{- range .before_items -}}
+          <li>✕ {{ . }}</li>
+          {{- end -}}
         </ul>
       </div>
       <div class="after-card">
-        <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: #059669; margin-bottom: 10px; letter-spacing: 0.05em;">
-          JULZ INSIGHT (INSIGHTOS™)
-        </div>
-        <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: #064e3b;">
-          <li>✓ Role-scoped Single Sign-On pane tailored per employee</li>
-          <li>✓ Flat KES retainers plus modular add-ons per system</li>
-          <li>✓ Automated approvals with immutable audit trails</li>
-          <li>✓ Full local continuity on InsightBox™ during outages</li>
+        <div class="label-mono eyebrow-emerald">{{ .after_title }}</div>
+        <ul class="before-after-list after-list-ink">
+          {{- range .after_items -}}
+          <li>✓ {{ . }}</li>
+          {{- end -}}
         </ul>
       </div>
     </div>
+    {{- end -}}
   </div>
 </section>

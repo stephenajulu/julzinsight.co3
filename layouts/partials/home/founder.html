@@ -1,48 +1,41 @@
 <!-- ==========================================================================
      FOUNDER CREDIBILITY SECTION (Executive Memo by Stephen Ajulu)
      ========================================================================== -->
+{{- $aboutPage := site.GetPage "about" -}}
+{{- $fm := or .Params.founder_memo (and $aboutPage $aboutPage.Params.founder_memo) -}}
+{{- if $fm -}}
 <section id="founder" data-sec="FOUNDER" class="section">
   <div class="container">
     <div class="founder-memo-card">
-      <span class="label-mono" style="color: var(--brand);">EXECUTIVE PHILOSOPHY & LEADERSHIP</span>
-      <h2 style="font-size: clamp(1.8rem, 3.2vw, 2.6rem); margin-top: 10px; margin-bottom: 1.5rem; line-height: 1.25;">
-        "Business Infrastructure Should Be an Operational Multiplier, Not an Administrative Burden."
-      </h2>
+      {{- with $fm.eyebrow -}}<span class="label-mono tone-label tone-brand">{{ . }}</span>{{- end -}}
+      {{- with $fm.quote -}}<h2 class="founder-memo-quote">{{ . }}</h2>{{- end -}}
 
-      <div style="font-size: 1.05rem; line-height: 1.8; color: var(--ink-secondary); max-width: 900px; display: flex; flex-direction: column; gap: 1.25rem;">
-        <p>
-          For growing organisations, architectural complexity is the silent brake on execution. When operational tools are fragmented across separate platforms, teams spend more time chasing approvals and locating documents than serving clients and driving revenue.
-        </p>
-        <p>
-          Critical operational records, financial accounts, and standard procedures scatter across personal accounts, loose shared drives, and disconnected spreadsheets. A single staff departure risks freezing departmental workflows and erasing valuable institutional history.
-        </p>
-        <p>
-          Julz Insight was founded on a straightforward conviction: high-performing businesses deserve unified, dependable operational infrastructure that is managed end-to-end. Your enterprise should operate as one synchronized system—delivering real-time clarity to leadership, seamless coordination to staff, and the resilience to scale without administrative drag.
-        </p>
-        <p>
-          When you partner with us, you are not purchasing disjointed software tools off a shelf. You are establishing a long-term partnership with an engineering team personally committed to your operational continuity, system security, and organizational success.
-        </p>
+      <div class="founder-memo-body">
+        {{- range $fm.paragraphs -}}
+        <p>{{ . }}</p>
+        {{- end -}}
       </div>
 
       <div class="founder-profile-lockup">
         <div class="founder-avatar-initials">SA</div>
         <div>
-          <strong style="font-size: 1.15rem; color: var(--ink); display: block;">Stephen Ajulu</strong>
-          <span style="font-size: 0.85rem; color: var(--ink-muted); display: block;">Founder & Principal Systems Architect · Julz Insight</span>
-          <span style="font-size: 0.78rem; font-family: var(--font-mono); color: var(--brand); margin-top: 2px; display: block;">
-            Specialist in Managed Business Infrastructure, Enterprise Architecture & Operational Systems
-          </span>
+          {{- with $fm.name -}}<strong class="founder-identity-name">{{ . }}</strong>{{- end -}}
+          {{- with $fm.role -}}<span class="founder-identity-role">{{ . }}</span>{{- end -}}
+          {{- with $fm.specialty -}}<span class="founder-identity-specialty">{{ . }}</span>{{- end -}}
         </div>
       </div>
 
-      <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+      <div class="founder-memo-actions">
+        {{- with $fm.primary_cta -}}
         <button type="button" class="btn btn-primary" data-open-booking>
-          Request Infrastructure Assessment
+          {{ . }}
         </button>
+        {{- end -}}
         <a href="mailto:{{ .Site.Params.contact.email }}" class="btn btn-outline">
-          Direct Inquiries: {{ .Site.Params.contact.email }}
+          {{ or $fm.secondary_prefix "Direct Inquiries:" }} {{ .Site.Params.contact.email }}
         </a>
       </div>
     </div>
   </div>
 </section>
+{{- end -}}

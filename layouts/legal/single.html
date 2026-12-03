@@ -1,43 +1,46 @@
 {{ define "main" }}
-<article class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
-  <div class="container" style="max-width: 1080px;">
+{{- $ls := hugo.Data.site.legal_sidebar -}}
+{{- $cta := hugo.Data.site.article_cta -}}
+{{- $email := or .Site.Params.contact.email "advisory@julzinsight.com" -}}
+<article class="section section-page" id="top">
+  <div class="container container-lg">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
-      <span> / </span>
-      <span style="color: var(--brand);">{{ .Title }}</span>
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="{{ "" | relURL }}">Home</a>
+      <span>/</span>
+      <span class="breadcrumb-current">{{ .Title }}</span>
     </nav>
 
     <!-- Custom Legal & Governance Header -->
-    <header style="margin-bottom: 3rem;">
-      <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap;">
+    <header class="page-header">
+      <div class="header-badges-row">
         <span class="label-mono">{{ or .Params.hero_eyebrow "GOVERNANCE & COMPLIANCE" }}</span>
-        {{- if .Params.last_updated -}}
-          <span class="mono-tag">UPDATED: {{ .Params.last_updated }}</span>
+        {{- with .Params.last_updated -}}
+          <span class="mono-tag">UPDATED: {{ . }}</span>
         {{- end -}}
       </div>
-      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
-      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65; max-width: 840px;">
-        {{ .Description }}
-      </p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description -}}
+        <p class="page-lead">{{ . }}</p>
+      {{- end -}}
 
-      <!-- Compliance Assurance Strip -->
-      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem;">
-        <span class="mono-tag" style="background: rgba(5,150,105,0.08); color: #059669; border-color: rgba(5,150,105,0.22); font-weight: 600;">✓ KDPA 2019 COMPLIANT</span>
-        <span class="mono-tag" style="background: rgba(84,43,255,0.07); color: var(--brand); border-color: var(--brand-border); font-weight: 600;">✓ GDPR ALIGNED</span>
-        <span class="mono-tag" style="background: rgba(2,132,199,0.08); color: #0284c7; border-color: rgba(2,132,199,0.22); font-weight: 600;">✓ HIPAA SAFE ARCHITECTURE</span>
-        <span class="mono-tag" style="background: var(--surface-alt); color: var(--ink); border-color: var(--border); font-weight: 600;">✓ WCAG 2.2 AA ACCESSIBLE</span>
+      {{- with $ls.compliance_badges -}}
+      <div class="header-badges-row mt-sm">
+        {{- range . -}}
+        <span class="mono-tag tone-pill tone-{{ or .tone "neutral" }}">✓ {{ .label }}</span>
+        {{- end -}}
       </div>
+      {{- end -}}
     </header>
 
     <!-- Executive Summary Commitments -->
-    {{- if .Params.summary_cards -}}
-      <div class="grid-3" style="margin-bottom: 3.5rem;">
-        {{- range .Params.summary_cards -}}
-          <div class="card-elevated" style="padding: 1.5rem; border-top: 3px solid var(--brand);">
-            <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--brand); font-weight: 700; display: block; margin-bottom: 6px;">{{ .label }}</span>
-            <h3 style="font-size: 1.1rem; margin-bottom: 6px;">{{ .title }}</h3>
-            <p style="font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; margin: 0;">{{ .desc }}</p>
+    {{- with .Params.summary_cards -}}
+      <div class="grid-3 mb-xl">
+        {{- range . -}}
+          <div class="card-elevated card-accent-top tone-brand">
+            <span class="tone-code-mono tone-label">{{ .label }}</span>
+            <h3>{{ .title }}</h3>
+            <p class="card-summary-text">{{ .desc }}</p>
           </div>
         {{- end -}}
       </div>
@@ -45,50 +48,43 @@
 
     <!-- Two-Column Legal Document Grid -->
     <div class="legal-grid">
-      <!-- Sticky Sidebar -->
-      <aside style="position: sticky; top: calc(var(--header-height) + 24px);">
-        <div style="background: #ffffff; border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 16px rgba(17,19,23,0.03);">
-          <span class="label-mono" style="font-size: 0.7rem; margin-bottom: 12px;">DOCUMENT SECTIONS</span>
-          <div style="font-size: 0.88rem;">
-            {{ .TableOfContents }}
-          </div>
+      <aside class="legal-sidebar">
+        {{- if in .TableOfContents "<a " -}}
+        <div class="legal-card">
+          <span class="label-mono mb-xs">{{ or $ls.toc_title "DOCUMENT SECTIONS" }}</span>
+          {{ .TableOfContents }}
         </div>
+        {{- end -}}
 
-        <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.5rem;">
-          <span class="label-mono" style="font-size: 0.7rem; color: var(--brand); margin-bottom: 8px;">COMPLIANCE &amp; LEGAL DESK</span>
-          <p style="font-size: 0.84rem; color: var(--ink-muted); line-height: 1.55; margin-bottom: 1rem;">
-            Questions regarding Data Processing Agreements (DPA), KDPA/GDPR compliance, or enterprise SLAs?
-          </p>
-          <a href="mailto:advisory@julzinsight.com" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--brand); font-weight: 600; display: block; margin-bottom: 1rem;">
-            advisory@julzinsight.com &rarr;
-          </a>
-          <div style="border-top: 1px solid var(--border); padding-top: 0.85rem; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem;">
-            <a href="{{ "privacy/" | relURL }}" style="color: var(--ink-secondary); font-weight: 500;">Privacy &amp; Data Custody Policy &rarr;</a>
-            <a href="{{ "terms/" | relURL }}" style="color: var(--ink-secondary); font-weight: 500;">Terms of Service &amp; SLAs &rarr;</a>
+        <div class="legal-desk-card">
+          <span class="label-mono tone-label tone-brand mb-xs">{{ or $ls.desk_eyebrow "COMPLIANCE & LEGAL DESK" }}</span>
+          <p class="card-summary-text">{{ $ls.desk_body }}</p>
+          <a href="mailto:{{ $email }}" class="legal-desk-mail">{{ $email }} &rarr;</a>
+          <div class="legal-meta-links">
+            <a href="{{ "privacy/" | relURL }}">{{ or $ls.privacy_label "Privacy & Data Custody Policy" }} &rarr;</a>
+            <a href="{{ "terms/" | relURL }}">{{ or $ls.terms_label "Terms of Service & SLAs" }} &rarr;</a>
           </div>
         </div>
       </aside>
 
       <!-- Main Legal Sheet -->
-      <div style="background: #ffffff; border: 1px solid var(--border); padding: clamp(2rem, 4vw, 3.25rem); box-shadow: 0 8px 28px rgba(17,19,23,0.04);">
-        <div class="page-content" style="font-size: 1.02rem; line-height: 1.8;">
-          {{ .Content }}
-        </div>
+      <div class="prose prose-article prose-card">
+        {{ .Content }}
       </div>
     </div>
 
     <!-- Bottom Action Card -->
-    <div style="margin-top: 4rem; padding: 2.5rem; background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--brand); box-shadow: 0 8px 24px rgba(17,19,23,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
-      <div style="max-width: 620px;">
+    <div class="cta-split-box">
+      <div>
         <span class="label-mono">INFRASTRUCTURE GOVERNANCE</span>
-        <h3 style="margin-top: 6px; margin-bottom: 6px;">Need a Custom Data Processing Agreement or SLA Review?</h3>
-        <p style="font-size: 0.92rem; color: var(--ink-muted); margin: 0;">
-          Request a Business Infrastructure Assessment to review compliance posture across KDPA, GDPR, HIPAA, and WCAG standards.
-        </p>
+        <h3>Need a Custom Data Processing Agreement or SLA Review?</h3>
+        <p>Request a Business Infrastructure Assessment to review compliance posture across KDPA, GDPR, HIPAA, and WCAG standards.</p>
       </div>
-      <button type="button" class="btn btn-primary" data-open-booking style="white-space: nowrap;">
-        Request Infrastructure Assessment
-      </button>
+      <div>
+        <button type="button" class="btn btn-primary btn-lg" data-open-booking>
+          {{ or $cta.primary_label "Request Infrastructure Assessment" }}
+        </button>
+      </div>
     </div>
   </div>
 </article>

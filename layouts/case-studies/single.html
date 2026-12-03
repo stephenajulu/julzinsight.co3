@@ -1,57 +1,61 @@
 {{ define "main" }}
-<article class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
-  <div class="container" style="max-width: 920px;">
+{{- $cta := hugo.Data.site.article_cta -}}
+<article class="section section-page" id="top">
+  <div class="container container-md">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
-      <span> / </span>
-      <a href="{{ "case-studies/" | relURL }}" style="color: var(--ink-muted);">Case Studies</a>
-      <span> / </span>
-      <span style="color: var(--brand);">{{ .Title }}</span>
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="{{ "" | relURL }}">Home</a>
+      <span>/</span>
+      <a href="{{ "case-studies/" | relURL }}">Case Studies</a>
+      <span>/</span>
+      <span class="breadcrumb-current">{{ .Title }}</span>
     </nav>
 
-    <header style="margin-bottom: 3.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border);">
-      <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap;">
+    <header class="post-header">
+      <div class="header-badges-row">
         <span class="label-mono">{{ or .Params.sector "ENTERPRISE TRANSFORMATION" }}</span>
-        {{- if .Params.roi_metric -}}
-          <span class="mono-tag" style="background: rgba(16, 185, 129, 0.08); color: #059669; border-color: rgba(16, 185, 129, 0.25); font-weight: 600;">
-            {{ .Params.roi_metric }}
-          </span>
+        {{- with .Params.roi_metric -}}
+          <span class="mono-tag tone-pill tone-emerald">{{ . }}</span>
         {{- end -}}
       </div>
-      <h1 style="margin-bottom: 1.25rem;">{{ .Title }}</h1>
-      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65;">
-        {{ .Description }}
-      </p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description -}}
+        <p class="post-lead">{{ . }}</p>
+      {{- end -}}
 
-      <!-- Key Metrics Strip -->
-      {{- if .Params.metrics -}}
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.25rem; margin-top: 2rem; padding: 1.5rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(17,19,23,0.04);">
-          {{- range .Params.metrics -}}
+      {{- with .Params.metrics -}}
+        <div class="case-metrics-strip">
+          {{- range . -}}
             <div>
-              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); display: block;">{{ .label }}</span>
-              <strong style="font-family: var(--font-mono); font-size: 1.35rem; color: var(--brand);">{{ .value }}</strong>
+              <span class="mono-meta-line">{{ .label }}</span>
+              <strong class="case-metric-strip-val">{{ .value }}</strong>
             </div>
           {{- end -}}
         </div>
       {{- end -}}
     </header>
 
-    <div class="page-content prose" style="font-size: 1.05rem; line-height: 1.85; color: var(--ink);">
+    <div class="prose prose-article prose-card">
       {{ .Content }}
     </div>
 
-    <!-- CTA Box -->
-    <div style="margin-top: 4.5rem; padding: 2.5rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
-      <span class="label-mono">STRATEGIC OPERATIONAL OUTCOMES</span>
-      <h3 style="margin-top: 6px; margin-bottom: 8px;">Achieve Similar Operational Clarity for Your Organisation</h3>
-      <p style="font-size: 0.95rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
-        Speak directly with Principal Systems Architect Stephen Ajulu in a structured 20-minute diagnostic session to evaluate your current setup and explore a managed infrastructure transition.
-      </p>
-      <button type="button" class="btn btn-primary" data-open-booking>
-        Request Business Infrastructure Assessment
-      </button>
+    {{- with $cta -}}
+    <div class="cta-surface-card">
+      <span class="label-mono tone-label tone-brand">{{ .eyebrow }}</span>
+      <h3>{{ .heading }}</h3>
+      <p>{{ .body }}</p>
+      <div class="cta-actions-row">
+        <button type="button" class="btn btn-primary" data-open-booking>
+          {{ .primary_label }}
+        </button>
+        {{- if and .secondary_label .secondary_url -}}
+        <a href="{{ strings.TrimPrefix "/" .secondary_url | relURL }}" class="btn btn-outline">
+          {{ .secondary_label }}
+        </a>
+        {{- end -}}
+      </div>
     </div>
+    {{- end -}}
   </div>
 </article>
 {{ end }}

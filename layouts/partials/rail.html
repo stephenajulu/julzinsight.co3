@@ -1,53 +1,19 @@
-<!-- Executive Section Rail (Fixed Desktop Nav) -->
+<!-- Executive Section Rail (Fixed Desktop Nav · CMS Editable) -->
+{{- $items := .Params.rail -}}
+{{- if $items -}}
 <nav class="section-rail" aria-label="Page Sections">
   <ul class="rail-list">
-    <li>
-      <a href="#hero" class="rail-link is-active" data-rail-sec="START" aria-current="location">
-        <span class="rail-label">01 Overview</span>
-        <span class="rail-marker" aria-hidden="true"></span>
-      </a>
-    </li>
-    <li>
-      <a href="#problem" class="rail-link" data-rail-sec="CHALLENGE">
-        <span class="rail-label">02 Challenge</span>
-        <span class="rail-marker" aria-hidden="true"></span>
-      </a>
-    </li>
-    <li>
-      <a href="#solution" class="rail-link" data-rail-sec="PLATFORM">
-        <span class="rail-label">03 Platform</span>
-        <span class="rail-marker" aria-hidden="true"></span>
-      </a>
-    </li>
-    <li>
-      <a href="#capabilities" class="rail-link" data-rail-sec="CAPABILITIES">
-        <span class="rail-label">04 Capabilities</span>
-        <span class="rail-marker" aria-hidden="true"></span>
-      </a>
-    </li>
-    <li>
-      <a href="#proof" class="rail-link" data-rail-sec="OUTCOMES">
-        <span class="rail-label">05 Outcomes</span>
-        <span class="rail-marker" aria-hidden="true"></span>
-      </a>
-    </li>
-    <li>
-      <a href="#models" class="rail-link" data-rail-sec="MODELS">
-        <span class="rail-label">06 Models</span>
-        <span class="rail-marker" aria-hidden="true"></span>
-      </a>
-    </li>
-    <li>
-      <a href="#booking" class="rail-link" data-rail-sec="ASSESSMENT">
-        <span class="rail-label">07 Assessment</span>
-        <span class="rail-marker" aria-hidden="true"></span>
-      </a>
-    </li>
-    <li>
-      <a href="#faq" class="rail-link" data-rail-sec="FAQ">
-        <span class="rail-label">08 FAQ</span>
-        <span class="rail-marker" aria-hidden="true"></span>
-      </a>
-    </li>
+    {{- range $idx, $item := $items -}}
+      <li>
+        <a href="{{ $item.href }}"
+           class="rail-link{{ if eq $idx 0 }} is-active{{ end }}"
+           data-rail-sec="{{ $item.sec }}"
+           {{ if eq $idx 0 }}aria-current="location"{{ end }}>
+          <span class="rail-label">{{ $item.label }}</span>
+          <span class="rail-marker" aria-hidden="true"></span>
+        </a>
+      </li>
+    {{- end -}}
   </ul>
 </nav>
+{{- end -}}

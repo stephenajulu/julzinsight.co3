@@ -1,30 +1,33 @@
 <!-- ==========================================================================
      SECTION 7: DIRECT EXECUTIVE ASSESSMENT (Cal.com Scheduling Embed)
      ========================================================================== -->
-<section id="booking" data-sec="ASSESSMENT" class="section" style="background: #ffffff; border-bottom: 1px solid var(--border);">
-  <div class="container" style="max-width: 960px;">
-    <div style="text-align: center; margin-bottom: 2.5rem;">
-      <span class="label-mono" style="color: var(--brand);">EXECUTIVE ASSESSMENT</span>
-      <h2 style="margin-top: 8px;">Request a Business Infrastructure Assessment.</h2>
-      <p style="color: var(--ink-secondary); font-size: 1.02rem; margin-top: 10px; text-wrap: balance; max-width: 660px; margin-left: auto; margin-right: auto;">
-        Book a 20-minute session with Principal Systems Architect Stephen Ajulu to review your current stack and deployment roadmap.
-      </p>
+{{- $b := .Params.booking_section -}}
+<section id="booking" data-sec="ASSESSMENT" class="section section-white border-b-hairline">
+  <div class="container container-md">
+    <div class="section-header-centered">
+      {{- with $b.eyebrow -}}<span class="label-mono tone-label tone-brand">{{ . }}</span>{{- end -}}
+      {{- with $b.heading -}}<h2>{{ . }}</h2>{{- end -}}
+      {{- with $b.subtext -}}<p class="section-subtext container-xs">{{ . }}</p>{{- end -}}
     </div>
 
-    <!-- Styled Cal.com Embed Container -->
-    <div style="background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: clamp(1rem, 2.5vw, 2rem); box-shadow: 0 4px 20px rgba(17,19,23,0.04);">
-      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim); flex-wrap: wrap; gap: 0.5rem;">
-        <span style="color: var(--ink); font-weight: 600;">EVALUATION: 20-MINUTE INFRASTRUCTURE ASSESSMENT</span>
-        <span style="color: #059669;">● DIRECT WITH STEPHEN AJULU</span>
+    <div class="cal-shell">
+      <div class="cal-shell-bar">
+        <span>{{ $b.status_left }}</span>
+        <span class="cal-status-live">{{ $b.status_right }}</span>
       </div>
 
-      <div style="border: 1px solid var(--border); border-radius: var(--radius-xs); overflow: hidden; background: #ffffff;">
-        {{ partial "cal-embed.html" (dict "id" "cal-inline-home" "ns" "cal-home" "height" "660px") }}
+      <div class="cal-embed-box">
+        {{ partial "cal-embed.html" (dict "id" "cal-inline-home" "ns" "cal-home" "height" "660") }}
       </div>
 
-      <div style="margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--ink-muted); flex-wrap: wrap; gap: 0.75rem;">
-        <span>Prefer submitting written specifications? <a href="{{ "contact/" | relURL }}" style="color: var(--brand); font-weight: 600;">Fill out our assessment intake form &rarr;</a></span>
-        <span style="font-family: var(--font-mono); font-size: 0.75rem;">Timezone: Africa/Nairobi (EAT)</span>
+      <div class="cal-shell-footer">
+        <span>
+          {{ $b.form_prompt }}
+          {{- if and $b.form_link_label $b.form_link_url }}
+          <a href="{{ strings.TrimPrefix "/" $b.form_link_url | relURL }}" class="tone-link tone-brand">{{ $b.form_link_label }}</a>
+          {{- end -}}
+        </span>
+        <span class="label-mono">{{ $b.timezone_label }}</span>
       </div>
     </div>
   </div>

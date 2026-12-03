@@ -1,70 +1,45 @@
 <!-- ==========================================================================
      SECTION 5: PROVEN OPERATIONAL OUTCOMES (Concise Results)
      ========================================================================== -->
-<section id="proof" data-sec="OUTCOMES" class="section" style="background: var(--surface-alt);">
+{{- $o := .Params.outcomes -}}
+{{- $readLabel := or $o.read_label "Read Case Brief →" -}}
+{{- $csSection := site.GetPage "case-studies" -}}
+{{- $featured := slice -}}
+{{- if $csSection -}}
+  {{- $featured = sort (where $csSection.Pages ".Params.featured" true) ".Params.featured_order" "asc" | first 3 -}}
+{{- end -}}
+<section id="proof" data-sec="OUTCOMES" class="section section-alt">
   <div class="container">
-    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3rem;">
-      <div style="max-width: 680px;">
-        <span class="label-mono">DOCUMENTED OUTCOMES</span>
-        <h2 style="margin-top: 8px;">Measured Operational Results.</h2>
+    <div class="split-header">
+      <div class="container-xs">
+        {{- with $o.eyebrow -}}<span class="label-mono">{{ . }}</span>{{- end -}}
+        {{- with $o.heading -}}<h2>{{ . }}</h2>{{- end -}}
       </div>
-      <a href="{{ "case-studies/" | relURL }}" class="btn btn-outline">
-        <span>All Case Studies</span>
+      {{- if and $o.cta_label $o.cta_url -}}
+      <a href="{{ strings.TrimPrefix "/" $o.cta_url | relURL }}" class="btn btn-outline">
+        <span>{{ $o.cta_label }}</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
+      {{- end -}}
     </div>
 
-    <div class="grid-3" style="align-items: stretch;">
-      <!-- Case 1 -->
-      <div class="card-elevated" style="display: flex; flex-direction: column; justify-content: space-between;">
+    <div class="grid-3">
+      {{- range $featured -}}
+      {{- $tone := or .Params.tone "brand" -}}
+      <div class="card-elevated card-accent-top tone-{{ $tone }}">
         <div>
           <div class="card-top">
-            <span class="label-mono">LEGAL PRACTICE</span>
-            <span class="mono-tag">4 HRS &rarr; 4 SEC</span>
+            <span class="label-mono">{{ or .Params.industry "CASE STUDY" }}</span>
+            <span class="mono-tag tone-pill">{{ or .Params.featured_badge .Params.roi_metric }}</span>
           </div>
-          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Confidential Precedent Vault</h3>
-          <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.55; margin-bottom: 1.15rem;">
-            35-lawyer firm unified scattered laptop files into an indexed, role-scoped knowledge vault.
-          </p>
+          <h3>{{ or .Params.featured_title .Title }}</h3>
+          <p class="card-summary-text">{{ or .Params.featured_summary .Description }}</p>
         </div>
-        <a href="{{ "case-studies/legal-practice-document-governance/" | relURL }}" class="nav-link" style="font-size: 0.86rem; color: var(--brand); font-weight: 600; margin-top: auto;">
-          Read Case Brief &rarr;
+        <a href="{{ .RelPermalink }}" class="nav-link tone-link">
+          {{ $readLabel }}
         </a>
       </div>
-
-      <!-- Case 2 -->
-      <div class="card-elevated" style="display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="label-mono">LOGISTICS &amp; FLEET</span>
-            <span class="mono-tag">4 DAYS &rarr; 15 MIN</span>
-          </div>
-          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Multi-Depot Dispatch ERP</h3>
-          <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.55; margin-bottom: 1.15rem;">
-            4-hub distributor eliminated warehouse variance and manual re-entry with automated dispatch workflows.
-          </p>
-        </div>
-        <a href="{{ "case-studies/logistics-fleet-erp-automation/" | relURL }}" class="nav-link" style="font-size: 0.86rem; color: #059669; font-weight: 600; margin-top: auto;">
-          Read Case Brief &rarr;
-        </a>
-      </div>
-
-      <!-- Case 3 -->
-      <div class="card-elevated" style="display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="label-mono">HEALTHCARE NETWORK</span>
-            <span class="mono-tag">100% UPTIME</span>
-          </div>
-          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">6-Clinic Clinical Continuity</h3>
-          <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.55; margin-bottom: 1.15rem;">
-            Outpatient clinics run locally through fiber cuts while syncing patient records across branches.
-          </p>
-        </div>
-        <a href="{{ "case-studies/healthcare-clinical-continuity/" | relURL }}" class="nav-link" style="font-size: 0.86rem; color: #0284c7; font-weight: 600; margin-top: auto;">
-          Read Case Brief &rarr;
-        </a>
-      </div>
+      {{- end -}}
     </div>
   </div>
 </section>

@@ -5,6 +5,9 @@ services:
     buildCommand: bash build.sh
     staticPublishPath: public
     pullRequestPreviewsEnabled: true
+    envVars:
+      - key: HUGO_VERSION
+        value: "0.160.1"
     headers:
       - path: /*
         name: X-Frame-Options

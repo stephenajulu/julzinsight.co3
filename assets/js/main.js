@@ -182,11 +182,7 @@
       btn.classList.remove('btn-outline');
 
       specDisplays.forEach((spec) => {
-        if (spec.getAttribute('data-model-spec') === target) {
-          spec.style.display = 'block';
-        } else {
-          spec.style.display = 'none';
-        }
+        spec.classList.toggle('is-hidden', spec.getAttribute('data-model-spec') !== target);
       });
     });
   });
@@ -206,11 +202,7 @@
       btn.classList.remove('btn-outline');
 
       tabPanels.forEach((panel) => {
-        if (panel.getAttribute('data-tab-panel') === target) {
-          panel.style.display = 'block';
-        } else {
-          panel.style.display = 'none';
-        }
+        panel.classList.toggle('is-hidden', panel.getAttribute('data-tab-panel') !== target);
       });
     });
   });

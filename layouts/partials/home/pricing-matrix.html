@@ -1,143 +1,79 @@
 <!-- ==========================================================================
      SECTION 6: INFRASTRUCTURE ENGAGEMENT MODELS + MODULAR EXTENSIONS
      ========================================================================== -->
+{{- $home := site.GetPage "/" -}}
+{{- $m := or .Params.models (and $home $home.Params.models) -}}
+{{- $pricing := hugo.Data.pricing -}}
 <section id="models" data-sec="MODELS" class="section">
   <div class="container">
-    <div style="max-width: 760px; margin: 0 auto 3rem auto; text-align: center;">
-      <span class="label-mono" style="color: var(--brand);">SCALABLE TECHNOLOGY ECONOMICS</span>
-      <h2 style="margin-top: 8px;">Structured Tiers. Modular Add-Ons.</h2>
-      <p style="color: var(--ink-secondary); font-size: 1.05rem; margin-top: 10px; text-wrap: balance;">
-        Predictable KES monthly retainers—extend any tier with custom industry or departmental systems billed per system.
-      </p>
+    <div class="section-header-centered container-xs">
+      {{- with $m.eyebrow -}}<span class="label-mono tone-label tone-brand">{{ . }}</span>{{- end -}}
+      {{- with $m.heading -}}<h2>{{ . }}</h2>{{- end -}}
+      {{- with $m.subtext -}}<p class="section-subtext">{{ . }}</p>{{- end -}}
     </div>
 
-    <!-- Symmetrical 3-Tier Investment Grid -->
-    <div class="grid-3" style="margin-bottom: 2.5rem; align-items: stretch;">
-      <!-- Tier 1: Insight Core -->
-      <div class="card-elevated" style="border-top: 3px solid var(--border); display: flex; flex-direction: column; justify-content: space-between;">
+    <div class="grid-3 mb-md">
+      {{- range $i, $tier := $pricing.managed_services -}}
+      {{- $tone := "neutral" -}}
+      {{- if $tier.popular -}}
+        {{- $tone = "brand" -}}
+      {{- else if eq $i 2 -}}
+        {{- $tone = "dark" -}}
+      {{- end -}}
+      <div class="card-elevated {{ if $tier.popular }}card-popular{{ else }}card-accent-top tone-{{ $tone }}{{ end }}">
         <div>
           <div class="card-top">
-            <span class="label-mono">TIER 01 · 1–20 USERS</span>
-            <span class="mono-tag">FOUNDATION</span>
+            <span class="label-mono {{ if $tier.popular }}tone-label tone-brand{{ end }}">{{ $tier.tier_code }}</span>
+            <span class="mono-tag {{ if $tier.popular }}tone-pill tone-brand{{ end }}">{{ $tier.badge }}</span>
           </div>
-          <h3 style="font-size: 1.3rem; margin-bottom: 4px;">Insight Core</h3>
-          <p style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 1.25rem;">
-            Unified workplace, zero-trust connectivity, and encrypted recovery.
-          </p>
+          <h3>{{ $tier.name }}</h3>
+          <p class="card-summary-text">{{ $tier.tagline }}</p>
 
-          <div style="background: var(--surface-alt); padding: 1.1rem; border-radius: var(--radius-xs); border: 1px solid var(--border); margin-bottom: 1.25rem;">
-            <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--ink-dim); text-transform: uppercase;">Deployment Setup</div>
-            <div style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: 6px;">KES 85,000</div>
-            <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--ink-dim); text-transform: uppercase;">Managed Retainer</div>
-            <div style="font-size: 1.2rem; font-weight: 700; color: var(--brand);">KES 22,000 <span style="font-size: 0.8rem; font-weight: 400; color: var(--ink-muted);">/ month</span></div>
+          <div class="{{ if $tier.popular }}pricing-price-box-popular{{ else }}pricing-price-box{{ end }}">
+            <div class="pricing-label-mono">Deployment Setup</div>
+            <div class="pricing-setup-val">{{ $tier.price_kes_setup }}</div>
+            <div class="pricing-label-mono">Managed Retainer</div>
+            {{- $monthly := split $tier.price_kes_monthly " / " -}}
+            <div class="pricing-monthly-val">
+              {{ index $monthly 0 }}{{- if gt (len $monthly) 1 }} <span>/ {{ index $monthly 1 }}</span>{{- end -}}
+            </div>
           </div>
 
-          <ul class="feature-list" style="margin-bottom: 1.5rem; font-size: 0.85rem;">
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>SSO with MFA &amp; Role-Scoped Dashboard</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Digital Workspace, Shared Files &amp; Docs</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Zero-Trust Mesh VPN Tunnel</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>24/7 Infrastructure Telemetry</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Daily Off-Site Encrypted Backups (99.9% SLA)</span></li>
+          {{- with $tier.includes_previous -}}
+          <div class="pricing-includes-prefix">{{ . }}</div>
+          {{- end -}}
+          <ul class="feature-list tier-list-margin">
+            {{- range $tier.core_features -}}
+            <li class="feature-list-item"><span class="check-icon">✓</span><span>{{ . }}</span></li>
+            {{- end -}}
           </ul>
         </div>
 
-        <button type="button" class="btn btn-outline" data-open-booking style="width: 100%; margin-top: auto;">
-          Scope Insight Core
+        <button type="button" class="btn {{ if $tier.popular }}btn-primary{{ else }}btn-outline{{ end }} btn-block" data-open-booking>
+          {{ or $tier.cta_label (printf "Scope %s" $tier.name) }}
         </button>
       </div>
-
-      <!-- Tier 2: Insight Growth -->
-      <div class="card-elevated" style="border-top: 3px solid var(--brand); box-shadow: 0 10px 30px rgba(84,43,255,0.08); display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="label-mono" style="color: var(--brand);">TIER 02 · 10–100 USERS</span>
-            <span class="mono-tag" style="background: var(--brand); color: #fff; border-color: var(--brand);">MOST POPULAR</span>
-          </div>
-          <h3 style="font-size: 1.3rem; margin-bottom: 4px;">Insight Growth</h3>
-          <p style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 1.25rem;">
-            Full operations suite, departmental comms, e-signatures, and automation.
-          </p>
-
-          <div style="background: rgba(84,43,255,0.04); padding: 1.1rem; border-radius: var(--radius-xs); border: 1px solid var(--brand-border); margin-bottom: 1.25rem;">
-            <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--brand); text-transform: uppercase;">Deployment Setup</div>
-            <div style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: 6px;">KES 185,000</div>
-            <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--brand); text-transform: uppercase;">Managed Retainer</div>
-            <div style="font-size: 1.2rem; font-weight: 700; color: var(--brand);">KES 48,000 <span style="font-size: 0.8rem; font-weight: 400; color: var(--ink-muted);">/ month</span></div>
-          </div>
-
-          <div style="font-size: 0.78rem; font-weight: 600; color: var(--ink); margin-bottom: 8px;">Everything in Core, plus:</div>
-          <ul class="feature-list" style="margin-bottom: 1.5rem; font-size: 0.85rem;">
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>ERP: Finance, HR, Inventory &amp; Supply Chain</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Departmental Messaging &amp; Channels</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Digital Signatures &amp; Contract Routing</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Living Institutional Documentation &amp; SOPs</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Business Process Automation Engine</span></li>
-          </ul>
-        </div>
-
-        <button type="button" class="btn btn-primary" data-open-booking style="width: 100%; margin-top: auto;">
-          Scope Insight Growth
-        </button>
-      </div>
-
-      <!-- Tier 3: Insight Enterprise -->
-      <div class="card-elevated" style="border-top: 3px solid #111317; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="label-mono">TIER 03 · 50–300+ USERS</span>
-            <span class="mono-tag">ENTERPRISE</span>
-          </div>
-          <h3 style="font-size: 1.3rem; margin-bottom: 4px;">Insight Enterprise</h3>
-          <p style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 1.25rem;">
-            Federated AI intelligence, BI analytics, helpdesk, vault, and regulatory archiving.
-          </p>
-
-          <div style="background: var(--surface-alt); padding: 1.1rem; border-radius: var(--radius-xs); border: 1px solid var(--border); margin-bottom: 1.25rem;">
-            <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--ink-dim); text-transform: uppercase;">Deployment Setup</div>
-            <div style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: 6px;">From KES 250,000</div>
-            <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--ink-dim); text-transform: uppercase;">Managed Retainer</div>
-            <div style="font-size: 1.2rem; font-weight: 700; color: var(--ink);">From KES 85,000 <span style="font-size: 0.8rem; font-weight: 400; color: var(--ink-muted);">/ month</span></div>
-          </div>
-
-          <div style="font-size: 0.78rem; font-weight: 600; color: var(--ink); margin-bottom: 8px;">Everything in Growth, plus:</div>
-          <ul class="feature-list" style="margin-bottom: 1.5rem; font-size: 0.85rem;">
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Enterprise Credential Vault &amp; Audit Logs</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Knowledge Intelligence &amp; Applied AI Search</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Executive BI &amp; Real-Time Dashboards</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Omnichannel Customer Support Helpdesk</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Automated OCR &amp; Retention Archive</span></li>
-          </ul>
-        </div>
-
-        <button type="button" class="btn btn-outline" data-open-booking style="width: 100%; margin-top: auto;">
-          Scope Insight Enterprise
-        </button>
-      </div>
+      {{- end -}}
     </div>
 
-    <!-- Compact Modular Per-System Extensions Callout -->
-    <div style="background: var(--surface-alt); border: 1px solid var(--border); border-left: 4px solid var(--brand); padding: 1.75rem 2rem; border-radius: var(--radius-sm); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
+    {{- with $pricing.modular_extensions -}}
+    <div class="cta-split-box">
       <div>
-        <span class="label-mono" style="color: var(--brand); font-size: 0.72rem;">CUSTOM MODULAR EXPANSION · BILLED PER SYSTEM</span>
-        <h4 style="font-size: 1.12rem; margin: 6px 0 8px 0; color: var(--ink);">Add Specialized Industry &amp; Departmental Systems to Any Tier</h4>
-        <p style="font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.55; margin-bottom: 0.9rem; max-width: 720px;">
-          Start on any tier above and request custom purpose-built systems tailored to specialized departments or regulated industries—priced transparently per added system.
-        </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-          <span class="mono-tag" style="background: #ffffff; border: 1px solid var(--border); font-size: 0.72rem; padding: 4px 10px;">Clinical EMR / EHR / HMIS</span>
-          <span class="mono-tag" style="background: #ffffff; border: 1px solid var(--border); font-size: 0.72rem; padding: 4px 10px;">Manufacturing &amp; BOM</span>
-          <span class="mono-tag" style="background: #ffffff; border: 1px solid var(--border); font-size: 0.72rem; padding: 4px 10px;">Libraries &amp; Cataloguing</span>
-          <span class="mono-tag" style="background: #ffffff; border: 1px solid var(--border); font-size: 0.72rem; padding: 4px 10px;">Legal Case &amp; Matter Ops</span>
-          <span class="mono-tag" style="background: #ffffff; border: 1px solid var(--border); font-size: 0.72rem; padding: 4px 10px;">Logistics &amp; Fleet Dispatch</span>
-          <span class="mono-tag" style="background: #ffffff; border: 1px solid var(--border); font-size: 0.72rem; padding: 4px 10px;">Marketing Analytics</span>
-          <span class="mono-tag" style="background: #ffffff; border: 1px solid var(--border); font-size: 0.72rem; padding: 4px 10px;">Defense &amp; Air-Gapped Enclaves</span>
+        <span class="label-mono tone-label tone-brand">{{ .eyebrow }}</span>
+        <h4>{{ .title }}</h4>
+        <p>{{ .desc }}</p>
+        <div class="modular-tags-row">
+          {{- range .modules -}}
+          <span class="mono-tag modular-tag">{{ . }}</span>
+          {{- end -}}
         </div>
       </div>
-      <div style="flex-shrink: 0;">
-        <button type="button" class="btn btn-primary" data-open-booking style="padding: 0.85rem 1.5rem; white-space: nowrap;">
-          Scope Custom Modules
+      <div>
+        <button type="button" class="btn btn-primary btn-md" data-open-booking>
+          {{ .cta_label }}
         </button>
       </div>
     </div>
+    {{- end -}}
   </div>
 </section>

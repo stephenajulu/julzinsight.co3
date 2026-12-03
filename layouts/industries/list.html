@@ -1,73 +1,74 @@
 {{ define "main" }}
-<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
-  <div class="container" style="max-width: 1080px;">
+<section class="section section-page">
+  <div class="container container-lg">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
-      <span> / </span>
-      <span style="color: var(--brand);">Industries</span>
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="{{ "" | relURL }}">Home</a>
+      <span>/</span>
+      <span class="breadcrumb-current">Industries</span>
     </nav>
 
-    <header style="max-width: 860px; margin-bottom: 3.5rem;">
+    <header class="page-header container-sm">
       <span class="label-mono">{{ or .Params.hero_eyebrow "TAILORED OPERATING ENVIRONMENTS" }}</span>
-      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
-      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65;">
-        {{ .Description }}
-      </p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description -}}
+        <p class="page-lead">{{ . }}</p>
+      {{- end -}}
     </header>
 
     <!-- Industries Grid -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 4.5rem;">
+    <div class="grid-auto-lg mb-xl">
       {{- range .Pages -}}
         {{- $slug := .File.ContentBaseName -}}
-        {{- $accent := "#542bff" -}}
-        {{- if eq $slug "healthcare-medical-networks" -}}{{- $accent = "#0ea5e9" -}}
-        {{- else if eq $slug "legal-professional-services" -}}{{- $accent = "#8b5cf6" -}}
-        {{- else if eq $slug "logistics-supply-chain" -}}{{- $accent = "#f59e0b" -}}
-        {{- else if eq $slug "commercial-multi-branch" -}}{{- $accent = "#10b981" -}}{{- end -}}
+        {{- $tone := .Params.tone -}}
+        {{- if not $tone -}}
+          {{- if eq $slug "healthcare-medical-networks" -}}{{- $tone = "sky" -}}
+          {{- else if eq $slug "legal-professional-services" -}}{{- $tone = "violet" -}}
+          {{- else if eq $slug "logistics-supply-chain" -}}{{- $tone = "amber" -}}
+          {{- else -}}{{- $tone = "emerald" -}}{{- end -}}
+        {{- end -}}
+        {{- $icon := .Params.icon -}}
+        {{- if not $icon -}}
+          {{- if eq $slug "healthcare-medical-networks" -}}{{- $icon = "medical" -}}
+          {{- else if eq $slug "legal-professional-services" -}}{{- $icon = "file" -}}
+          {{- else if eq $slug "logistics-supply-chain" -}}{{- $icon = "truck" -}}
+          {{- else -}}{{- $icon = "building" -}}{{- end -}}
+        {{- end -}}
 
-        <article class="card-elevated" style="padding: 2.25rem; border: 1px solid var(--border); border-top: 3px solid {{ $accent }}; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;">
+        <article class="card-elevated card-accent-top tone-{{ $tone }}">
           <div>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.75rem;">
-              <div class="card-icon-badge" style="color: {{ $accent }}; margin-bottom: 0;" aria-hidden="true">
-                {{- if eq $slug "healthcare-medical-networks" -}}
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v20M2 12h20"/><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
-                {{- else if eq $slug "legal-professional-services" -}}
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                {{- else if eq $slug "logistics-supply-chain" -}}
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                {{- else -}}
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
-                {{- end -}}
+            <div class="card-top">
+              <div class="card-icon-badge tone-label" aria-hidden="true">
+                {{ partial "icon.html" $icon }}
               </div>
-              {{- if .Params.badge -}}
-                <span class="mono-tag" style="background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.7rem; padding: 2px 8px;">{{ .Params.badge }}</span>
+              {{- with .Params.badge -}}
+                <span class="mono-tag">{{ . }}</span>
               {{- end -}}
             </div>
 
-            <span class="label-mono" style="color: {{ $accent }}; font-size: 0.72rem; display: block; margin-bottom: 6px;">{{ or .Params.industry_sector "INDUSTRY ENVIRONMENT" }}</span>
-            <h2 style="font-size: 1.4rem; margin-bottom: 10px;">
-              <a href="{{ .RelPermalink }}" style="color: var(--ink); text-decoration: none;">{{ .Title }}</a>
+            <span class="tone-code-mono tone-label">{{ or .Params.industry_sector "INDUSTRY ENVIRONMENT" }}</span>
+            <h2>
+              <a href="{{ .RelPermalink }}" class="card-title-link">{{ .Title }}</a>
             </h2>
-            <p style="font-size: 0.95rem; color: var(--ink-secondary); line-height: 1.65; margin-bottom: 1.5rem;">
-              {{ .Description }}
-            </p>
+            <p class="card-summary-text">{{ .Description }}</p>
 
-            <div style="background: var(--surface-alt); padding: 14px; border: 1px solid var(--border); margin-bottom: 1.5rem;">
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); text-transform: uppercase; display: block; margin-bottom: 6px;">KEY OPERATIONAL CAPABILITIES</span>
+            {{- with .Params.key_outcomes -}}
+            <div class="capability-pill-list">
+              <span class="mono-meta-line">KEY OPERATIONAL CAPABILITIES</span>
               <ul class="svg-check-list">
-                {{- range .Params.key_outcomes -}}
+                {{- range . -}}
                   <li class="svg-check-item">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="color: {{ $accent }};"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                     <span>{{ . }}</span>
                   </li>
                 {{- end -}}
               </ul>
             </div>
+            {{- end -}}
           </div>
 
-          <div style="border-top: 1px solid var(--border); padding-top: 1rem; margin-top: auto;">
-            <a href="{{ .RelPermalink }}" class="nav-link" style="font-size: 0.88rem; color: var(--brand); font-weight: 600;">
+          <div class="card-footer-link">
+            <a href="{{ .RelPermalink }}" class="nav-link tone-link tone-brand">
               View Industry Operating Environment &rarr;
             </a>
           </div>
@@ -75,21 +76,20 @@
       {{- end -}}
     </div>
 
-    <!-- Assessment Callout Card -->
-    <div style="padding: 2.75rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(17,19,23,0.05); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
+    {{- with .Params.cta -}}
+    <div class="cta-split-box">
       <div>
-        <span class="label-mono" style="color: var(--brand);">SPECIALIZED OPERATIONAL REQUIREMENTS?</span>
-        <h3 style="margin-top: 8px; margin-bottom: 8px;">Request an Industry Infrastructure Assessment</h3>
-        <p style="font-size: 0.95rem; color: var(--ink-muted); margin: 0; line-height: 1.6; max-width: 640px;">
-          Explore how Julz Insight configures an operating environment specifically aligned with your sector's regulatory standards, multi-branch workflow, and data custody needs.
-        </p>
+        <span class="label-mono tone-label tone-brand">{{ .eyebrow }}</span>
+        <h3>{{ .heading }}</h3>
+        <p>{{ .desc }}</p>
       </div>
-      <div style="flex-shrink: 0;">
-        <button type="button" class="btn btn-primary" data-open-booking style="white-space: nowrap; padding: 0.95rem 1.75rem;">
-          Request Infrastructure Assessment
+      <div>
+        <button type="button" class="btn btn-primary btn-lg" data-open-booking>
+          {{ .button_label }}
         </button>
       </div>
     </div>
+    {{- end -}}
   </div>
 </section>
 {{ end }}

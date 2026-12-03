@@ -1,65 +1,57 @@
 {{ define "main" }}
-<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
-  <div class="container" style="max-width: 1080px;">
+{{- $email := or .Site.Params.contact.email "advisory@julzinsight.com" -}}
+<section class="section section-page">
+  <div class="container container-lg">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
-      <span> / </span>
-      <span style="color: var(--brand);">Infrastructure Assessment</span>
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="{{ "" | relURL }}">Home</a>
+      <span>/</span>
+      <span class="breadcrumb-current">Infrastructure Assessment</span>
     </nav>
 
-    <header style="margin-bottom: 3.5rem;">
-      <span class="label-mono">BUSINESS INFRASTRUCTURE ASSESSMENT</span>
-      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">Request a Business Infrastructure Assessment</h1>
-      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65; max-width: 820px;">
-        A structured 20-minute architectural consultation with Stephen Ajulu, Principal Systems Architect. Evaluate operational continuity, identify workflow bottlenecks, and define your unified infrastructure roadmap.
-      </p>
+    <header class="page-header container-sm">
+      <span class="label-mono">{{ or .Params.hero_eyebrow "BUSINESS INFRASTRUCTURE ASSESSMENT" }}</span>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description -}}
+        <p class="page-lead">{{ . }}</p>
+      {{- end -}}
     </header>
 
-    <!-- Call What to Expect Strip -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-bottom: 3.5rem; background: #ffffff; border: 1px solid var(--border); padding: 1.75rem; box-shadow: 0 4px 16px rgba(17,19,23,0.03);">
-      <div>
-        <strong style="display: block; color: var(--ink); margin-bottom: 4px;">1. Operational Review</strong>
-        <p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0;">Evaluate system fragmentation, departmental workflows, and information continuity.</p>
+    {{- with .Params.expectations -}}
+      <div class="strip-card-4">
+        {{- range . -}}
+          <div>
+            <strong class="strip-item-value">{{ .title }}</strong>
+            <p class="strip-item-note">{{ .desc }}</p>
+          </div>
+        {{- end -}}
       </div>
-      <div>
-        <strong style="display: block; color: var(--ink); margin-bottom: 4px;">2. Architecture Mapping</strong>
-        <p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0;">Determine optimal delivery alignment across Cloud, Hybrid, or On-Premises models.</p>
-      </div>
-      <div>
-        <strong style="display: block; color: var(--ink); margin-bottom: 4px;">3. Deployment Roadmap</strong>
-        <p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0;">Establish feasibility for a 7-week phased rollout and comprehensive 5-Day Systems Audit.</p>
-      </div>
-    </div>
+    {{- end -}}
 
-    <!-- Dual Action: Cal.com Live Embed & Diagnostic Form -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2.5rem; align-items: start;">
-      <!-- Column 1: Live Cal.com Calendar -->
-      <div style="background: #ffffff; border: 1px solid var(--border); padding: 2rem; box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
-        <span class="label-mono" style="color: var(--brand);">INSTANT CALENDAR ACCESS</span>
-        <h3 style="margin-top: 6px; margin-bottom: 8px;">Select an Available Session</h3>
-        <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
-          Pick a 20-minute slot directly on Stephen Ajulu's calendar:
-        </p>
-        {{ partial "cal-embed.html" (dict "id" "cal-inline-assessment" "ns" "cal-assessment" "height" "560px") }}
+    <div class="dual-grid">
+      {{- with .Params.calendar_panel -}}
+      <div class="surface-card-pad">
+        <span class="label-mono tone-label tone-brand">{{ .eyebrow }}</span>
+        <h3>{{ .heading }}</h3>
+        <p class="card-summary-text">{{ .intro }}</p>
+        {{ partial "cal-embed.html" (dict "id" "cal-inline-assessment" "ns" "cal-assessment" "height" "560") }}
       </div>
+      {{- end -}}
 
-      <!-- Column 2: Diagnostic Intake Form -->
-      <div style="background: #ffffff; border: 1px solid var(--border); padding: 2rem; box-shadow: 0 8px 24px rgba(17,19,23,0.04);">
-        <span class="label-mono">EXECUTIVE INTAKE</span>
-        <h3 style="margin-top: 6px; margin-bottom: 8px;">Submit Assessment Details</h3>
-        <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
-          Prefer submitting your operational specifications first? Stephen will review your team structure and infrastructure priorities ahead of the session:
-        </p>
+      {{- with .Params.form_panel -}}
+      <div class="surface-card-pad">
+        <span class="label-mono">{{ .eyebrow }}</span>
+        <h3>{{ .heading }}</h3>
+        <p class="card-summary-text">{{ .intro }}</p>
 
-        <form action="mailto:advisory@julzinsight.com" method="POST" enctype="text/plain" data-assessment-form data-form-title="Executive Assessment Specification">
+        <form action="mailto:{{ $email }}" method="POST" enctype="text/plain" data-assessment-form data-form-title="Executive Assessment Specification">
           <div class="form-group">
-            <label for="b-name" class="form-label">Full Name & Title *</label>
+            <label for="b-name" class="form-label">Full Name &amp; Title *</label>
             <input type="text" id="b-name" name="name" required class="form-input" placeholder="e.g. Stephen Kariuki, Managing Director">
           </div>
 
           <div class="form-group">
-            <label for="b-org" class="form-label">Organisation Name & Domain *</label>
+            <label for="b-org" class="form-label">Organisation Name &amp; Domain *</label>
             <input type="text" id="b-org" name="organization" required class="form-input" placeholder="e.g. Savannah Logix, savannah.co.ke">
           </div>
 
@@ -74,7 +66,7 @@
           </div>
 
           <div class="form-group">
-            <label for="b-team-size" class="form-label">Active Computer & Smartphone Users *</label>
+            <label for="b-team-size" class="form-label">Active Computer &amp; Smartphone Users *</label>
             <select id="b-team-size" name="team_size" required class="form-select">
               <option value="1-10">1 – 10 Staff</option>
               <option value="11-25" selected>11 – 25 Staff</option>
@@ -88,11 +80,12 @@
             <textarea id="b-frustration" name="priority" rows="3" required class="form-textarea" placeholder="e.g. Unifying fragmented departmental records, automating manual approvals, multi-branch ERP coordination, offline operational continuity..."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.9rem;">
-            Confirm Assessment Request
+          <button type="submit" class="btn btn-primary btn-block btn-md">
+            {{ .submit_label }}
           </button>
         </form>
       </div>
+      {{- end -}}
     </div>
   </div>
 </section>

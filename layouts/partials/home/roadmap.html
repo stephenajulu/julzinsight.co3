@@ -1,63 +1,43 @@
 <!-- ==========================================================================
      PHASED ZERO-DOWNTIME ROADMAP (4 Steps / ~7 Weeks)
      ========================================================================== -->
-<section id="roadmap" data-sec="ROADMAP" class="section" style="background: var(--surface-alt);">
+{{- $roadmap := hugo.Data.roadmap -}}
+<section id="roadmap" data-sec="ROADMAP" class="section section-alt">
   <div class="container">
-    {{ $roadmap := hugo.Data.roadmap }}
-    <div style="max-width: 820px; margin-bottom: 3.5rem;">
-      <span class="label-mono">THE ZERO-DOWNTIME DEPLOYMENT METHODOLOGY</span>
-      <h2 style="margin-top: 8px;">{{ or $roadmap.subtitle "How We Deploy Your Operating Environment in 4 Phased Steps (~7 Weeks)." }}</h2>
-      <p style="color: var(--ink-secondary); font-size: 1.1rem; margin-top: 12px; line-height: 1.65;">
-        {{ or $roadmap.description "The primary priority during infrastructure transitions is operational continuity. Our phased deployment runs entirely in parallel with your live operations so your business never experiences disruption." }}
-      </p>
+    <div class="section-header container-sm">
+      <span class="label-mono">{{ or $roadmap.eyebrow "THE ZERO-DOWNTIME DEPLOYMENT METHODOLOGY" }}</span>
+      <h2>{{ or $roadmap.subtitle "How We Deploy Your Operating Environment in 4 Phased Steps (~7 Weeks)." }}</h2>
+      <p class="section-subtext">{{ $roadmap.description }}</p>
     </div>
 
-    <!-- Symmetrical 4-Card Deployment Grid -->
     <div class="roadmap-grid">
-      {{ range $roadmap.steps }}
-        <div class="roadmap-card" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <span class="roadmap-step-pill">{{ .timeline }}</span>
-            <h3 style="font-size: 1.2rem; margin-bottom: 8px;">{{ .title }}</h3>
-            <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
-              {{ .description }}
-            </p>
-          </div>
-          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--brand); margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 8px;">
-            {{ .deliverable }}
-          </div>
+      {{- range $roadmap.steps -}}
+      <div class="roadmap-card">
+        <div>
+          <span class="roadmap-step-pill">{{ .timeline }}</span>
+          <h3>{{ .title }}</h3>
+          <p class="card-summary-text">{{ .description }}</p>
         </div>
-      {{ end }}
+        <div class="roadmap-deliverable">{{ .deliverable }}</div>
+      </div>
+      {{- end -}}
     </div>
 
-    <!-- 5 Trust Anchors -->
-    <div style="margin-top: 4rem;">
-      <div style="text-align: center; margin-bottom: 2rem;">
-        <span class="label-mono">ENTERPRISE RISK MITIGATION</span>
-        <h3 style="margin-top: 6px;">Contractual Assurances & Operational Governance</h3>
+    {{- with $roadmap.trust_anchors -}}
+    <div class="mt-xl">
+      <div class="section-header-centered mb-md">
+        <span class="label-mono">{{ or $roadmap.trust_eyebrow "ENTERPRISE RISK MITIGATION" }}</span>
+        <h3>{{ or $roadmap.trust_heading "Contractual Assurances & Operational Governance" }}</h3>
       </div>
       <div class="trust-anchor-grid">
+        {{- range . -}}
         <div class="trust-anchor-item">
-          <h4>1. Predictable Economics</h4>
-          <p>Flat-rate local currency retainers that scale predictably without compounding per-user fees.</p>
+          <h4>{{ .title }}</h4>
+          <p>{{ .description }}</p>
         </div>
-        <div class="trust-anchor-item">
-          <h4>2. Complete Records Custody</h4>
-          <p>Built on non-proprietary enterprise formats. Your organisation maintains 100% control of all records.</p>
-        </div>
-        <div class="trust-anchor-item">
-          <h4>3. Dedicated Systems Command</h4>
-          <p>Direct access and phone escalation to senior systems architects—not an outsourced overseas call queue.</p>
-        </div>
-        <div class="trust-anchor-item">
-          <h4>4. Offline Continuity</h4>
-          <p>Your office stays productive through external fiber cuts via local on-premises appliance resilience.</p>
-        </div>
-        <div class="trust-anchor-item">
-          <h4>5. Contractual SLAs</h4>
-          <p>Contractually backed by our 99.9% availability SLA and continuous 24/7 automated health telemetry.</p>
-        </div>
+        {{- end -}}
       </div>
     </div>
+    {{- end -}}
   </div>
 </section>

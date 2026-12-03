@@ -1,118 +1,33 @@
 <!-- ==========================================================================
      SECTION 2: THE CHALLENGE (Concise Problem -> Managed Outcome)
      ========================================================================== -->
-<section id="problem" data-sec="CHALLENGE" class="section" style="background: var(--surface-alt);">
+{{- $p := .Params.problem -}}
+{{- $fixPrefix := or $p.fix_prefix "Unified Fix:" -}}
+<section id="problem" data-sec="CHALLENGE" class="section section-alt">
   <div class="container">
-    <div style="max-width: 720px; margin-bottom: 3rem;">
-      <span class="label-mono">THE OPERATIONAL DRAG</span>
-      <h2 style="margin-top: 8px;">Disconnected Tools Slow Growing Organisations.</h2>
-      <p style="color: var(--ink-secondary); font-size: 1.05rem; margin-top: 10px; line-height: 1.6;">
-        Scaling breaks down when records sit in personal silos, approvals wait on chat threads, and leadership lacks live visibility.
-      </p>
+    <div class="section-header">
+      {{- with $p.eyebrow -}}<span class="label-mono">{{ . }}</span>{{- end -}}
+      {{- with $p.heading -}}<h2>{{ . }}</h2>{{- end -}}
+      {{- with $p.subtext -}}<p class="section-subtext">{{ . }}</p>{{- end -}}
     </div>
 
     <div class="grid-3">
-      <!-- Card 1 -->
-      <div class="card-elevated" style="border-top: 3px solid #dc2626; display: flex; flex-direction: column; justify-content: space-between;">
+      {{- range $p.cards -}}
+      {{- $tone := or .tone "brand" -}}
+      <div class="card-elevated card-accent-top tone-{{ $tone }}">
         <div>
           <div class="card-top">
-            <span class="card-number" style="color: #dc2626;">01</span>
-            <span class="mono-tag" style="background: #fee2e2; color: #991b1b; border-color: #fecaca;">RECORDS SILOS</span>
+            <span class="card-number tone-label">{{ .number }}</span>
+            <span class="mono-tag tone-pill">{{ .tag }}</span>
           </div>
-          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Scattered Files &amp; Lost Context</h3>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-            Contracts, invoices, and SOPs across personal drives vanish when key staff exit.
-          </p>
+          <h3>{{ .title }}</h3>
+          <p class="card-summary-text">{{ .desc }}</p>
         </div>
-        <div style="background: var(--surface-alt); border-left: 2px solid var(--brand); padding: 10px 12px; font-size: 0.84rem; color: var(--ink-secondary); margin-top: auto;">
-          <strong>Unified Fix:</strong> Indexed vault, OCR search, and living SOPs under your control.
+        <div class="card-fix-note">
+          <strong>{{ $fixPrefix }}</strong> {{ .fix }}
         </div>
       </div>
-
-      <!-- Card 2 -->
-      <div class="card-elevated" style="border-top: 3px solid #ea580c; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="card-number" style="color: #ea580c;">02</span>
-            <span class="mono-tag" style="background: #ffedd5; color: #9a3412; border-color: #fed7aa;">APPROVAL FRICTION</span>
-          </div>
-          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Manual Follow-Ups &amp; Re-Entry</h3>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-            Purchases, reconciliations, and client handoffs stall inside inbox threads and spreadsheets.
-          </p>
-        </div>
-        <div style="background: var(--surface-alt); border-left: 2px solid var(--brand); padding: 10px 12px; font-size: 0.84rem; color: var(--ink-secondary); margin-top: auto;">
-          <strong>Unified Fix:</strong> Automated cross-department routing with verified audit logs.
-        </div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="card-elevated" style="border-top: 3px solid #7c3aed; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="card-number" style="color: #7c3aed;">03</span>
-            <span class="mono-tag" style="background: #ede9fe; color: #5b21b6; border-color: #ddd6fe;">SCALING DRAG</span>
-          </div>
-          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Brittle Growth &amp; Connectivity Risk</h3>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-            New branches expose fragile per-seat fees, scattered logins, and fiber-cut downtime.
-          </p>
-        </div>
-        <div style="background: var(--surface-alt); border-left: 2px solid var(--brand); padding: 10px 12px; font-size: 0.84rem; color: var(--ink-secondary); margin-top: auto;">
-          <strong>Unified Fix:</strong> SSO access, flat retainers, and cloud or on-prem continuity.
-        </div>
-      </div>
-
-      <!-- Card 4 -->
-      <div class="card-elevated" style="border-top: 3px solid #d97706; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="card-number" style="color: #d97706;">04</span>
-            <span class="mono-tag" style="background: #fef3c7; color: #92400e; border-color: #fde68a;">BLIND REPORTING</span>
-          </div>
-          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Delayed Cash &amp; Branch Visibility</h3>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-            Leadership waits days for consolidated receivables, margins, and depot stock counts.
-          </p>
-        </div>
-        <div style="background: var(--surface-alt); border-left: 2px solid var(--brand); padding: 10px 12px; font-size: 0.84rem; color: var(--ink-secondary); margin-top: auto;">
-          <strong>Unified Fix:</strong> Live BI dashboards unifying cashflow, stock, and branch KPIs.
-        </div>
-      </div>
-
-      <!-- Card 5 -->
-      <div class="card-elevated" style="border-top: 3px solid #0284c7; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="card-number" style="color: #0284c7;">05</span>
-            <span class="mono-tag" style="background: #e0f2fe; color: #075985; border-color: #bae6fd;">ACCESS EXPOSURE</span>
-          </div>
-          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Shared Logins &amp; Audit Gaps</h3>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-            Passed-around credentials and slow offboarding risk leaks and KDPA non-compliance.
-          </p>
-        </div>
-        <div style="background: var(--surface-alt); border-left: 2px solid var(--brand); padding: 10px 12px; font-size: 0.84rem; color: var(--ink-secondary); margin-top: auto;">
-          <strong>Unified Fix:</strong> MFA governance, audited credential vault, and instant revocation.
-        </div>
-      </div>
-
-      <!-- Card 6 -->
-      <div class="card-elevated" style="border-top: 3px solid #0f172a; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div class="card-top">
-            <span class="card-number" style="color: #0f172a;">06</span>
-            <span class="mono-tag" style="background: #f1f5f9; color: #1e293b; border-color: #cbd5e1;">TOOL SPRAWL</span>
-          </div>
-          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Escalating FX &amp; License Waste</h3>
-          <p style="font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-            Overlapping USD seat fees drain budgets while disconnected tools drift out of sync.
-          </p>
-        </div>
-        <div style="background: var(--surface-alt); border-left: 2px solid var(--brand); padding: 10px 12px; font-size: 0.84rem; color: var(--ink-secondary); margin-top: auto;">
-          <strong>Unified Fix:</strong> Predictable KES retainers unifying finance, inventory, and teams.
-        </div>
-      </div>
+      {{- end -}}
     </div>
   </div>
 </section>

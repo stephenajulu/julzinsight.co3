@@ -1,17 +1,32 @@
 # CloudCannon Configuration for Julz Insight
-# Git-based headless and visual CMS configuration
+# Structured Git-based CMS setup for non-technical editors
 
 source: ""
 output: "public"
 
+paths:
+  uploads: "static/images"
+  static: "static"
+
 collections_config:
-  pages:
+  home:
     path: "content"
-    glob: "*.md"
-    url: "/[slug]/"
+    glob: "_index.md"
+    url: "/"
     output: true
-    icon: "wysiwyg"
-    subpath: ""
+    icon: "home"
+    disable_add: true
+    disable_add_folder: true
+
+  product:
+    path: "content/product"
+    glob: "_index.md"
+    url: "/product/"
+    output: true
+    icon: "developer_board"
+    disable_add: true
+    disable_add_folder: true
+
   services:
     path: "content/services"
     glob: "**/*.md"
@@ -21,6 +36,27 @@ collections_config:
     schemas:
       default:
         path: ".cloudcannon/schemas/service.md"
+
+  solutions:
+    path: "content/solutions"
+    glob: "**/*.md"
+    url: "/solutions/[slug]/"
+    output: true
+    icon: "extension"
+    schemas:
+      default:
+        path: ".cloudcannon/schemas/solution.md"
+
+  industries:
+    path: "content/industries"
+    glob: "**/*.md"
+    url: "/industries/[slug]/"
+    output: true
+    icon: "domain"
+    schemas:
+      default:
+        path: ".cloudcannon/schemas/industry.md"
+
   case_studies:
     path: "content/case-studies"
     glob: "**/*.md"
@@ -30,6 +66,7 @@ collections_config:
     schemas:
       default:
         path: ".cloudcannon/schemas/case-study.md"
+
   insights:
     path: "content/insights"
     glob: "**/*.md"
@@ -40,44 +77,138 @@ collections_config:
       default:
         path: ".cloudcannon/schemas/insight.md"
 
+  comparisons:
+    path: "content/comparisons"
+    glob: "**/*.md"
+    url: "/comparisons/[slug]/"
+    output: true
+    icon: "compare_arrows"
+    schemas:
+      default:
+        path: ".cloudcannon/schemas/page.md"
+
+  key_sections:
+    path: "content"
+    glob: "{about,architecture,audit,bottleneck-call,contact,faq,pricing,software-tax-assessment}/_index.md"
+    output: true
+    icon: "settings"
+    disable_add: true
+    disable_add_folder: true
+
+  pages:
+    path: "content"
+    glob: "*.md"
+    url: "/[slug]/"
+    output: true
+    icon: "wysiwyg"
+    schemas:
+      default:
+        path: ".cloudcannon/schemas/page.md"
+
 data_config:
   site:
     path: "data/site.yaml"
+    comment: "Global navigation, header/footer text, booking modal copy, compliance badges, and article CTAs."
   pricing:
     path: "data/pricing.yaml"
-  stack:
-    path: "data/stack.yaml"
-  faqs:
-    path: "data/faqs.yaml"
+    comment: "Insight Core, Growth, and Enterprise pricing tiers, comparison matrix, InsightBox™ specs, and advisory tiers."
   roadmap:
     path: "data/roadmap.yaml"
+    comment: "4-Step Zero-Downtime 7-week rollout steps."
+  stack:
+    path: "data/stack.yaml"
+    comment: "Architectural capabilities inventory."
+  faqs:
+    path: "data/faqs.yaml"
+    comment: "Legacy FAQ reference data."
 
 _inputs:
-  image:
-    type: image
-    comment: "Featured article banner or preview image."
   title:
     type: text
-    comment: "The main page or entry headline."
+    comment: "Main page, post, or card headline."
   description:
     type: textarea
-    comment: "Meta description for SEO and GEO/AEO cards (140-160 characters)."
+    comment: "Concise executive summary and SEO/meta description (130-160 characters)."
   hero_eyebrow:
     type: text
-    comment: "Small uppercase category tag above the main heading."
-  cta_text:
+    comment: "Small uppercase category label displayed above the main heading."
+  badge:
     type: text
-  cta_url:
+    comment: "Short uppercase pill badge displayed next to eyebrow or card title."
+  image:
+    type: image
+    comment: "Featured banner image stored under static/images/."
+  date:
+    type: datetime
+    comment: "Publication date shown on Insight essays and regular pages."
+  author:
     type: text
-  price_setup:
+    comment: "Author full name (defaults to Stephen Ajulu)."
+  category:
     type: text
-  price_monthly:
-    type: text
-  duration:
-    type: text
+  featured:
+    type: switch
+    comment: "Enable to feature this entry on the homepage."
+  featured_order:
+    type: number
+    comment: "Sort order on homepage (1 appears first)."
+  popular:
+    type: switch
+    comment: "Highlight this pricing card as Most Popular."
+  show_toc:
+    type: switch
+    comment: "Show an outline table of contents box above article prose."
+  tone:
+    type: select
+    options:
+      values:
+        - brand
+        - emerald
+        - sky
+        - amber
+        - violet
+        - orange
+        - red
+        - pink
+        - slate
+    comment: "Accent color token from the Julz Insight design system."
+  icon:
+    type: select
+    options:
+      values:
+        - grid
+        - server
+        - activity
+        - shield
+        - folder
+        - chart
+        - chat
+        - zap
+        - book
+        - search
+        - file
+        - briefcase
+        - headset
+        - scan
+        - eye
+        - git
+        - sparkles
+        - users
+        - medical
+        - truck
+        - building
+    comment: "Built-in geometric SVG icon."
+  answer:
+    type: markdown
+  body:
+    type: markdown
   deliverables:
     type: array
   outcomes:
     type: array
-  client_type:
-    type: text
+  metrics:
+    type: array
+  tags:
+    type: array
+  aliases:
+    type: array

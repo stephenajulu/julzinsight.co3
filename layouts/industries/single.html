@@ -1,29 +1,30 @@
 {{ define "main" }}
-<article class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
-  <div class="container" style="max-width: 920px;">
+{{- $cta := hugo.Data.site.article_cta -}}
+<article class="section section-page" id="top">
+  <div class="container container-md">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
-      <span> / </span>
-      <a href="{{ "industries/" | relURL }}" style="color: var(--ink-muted);">Industries</a>
-      <span> / </span>
-      <span style="color: var(--brand);">{{ .Title }}</span>
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="{{ "" | relURL }}">Home</a>
+      <span>/</span>
+      <a href="{{ "industries/" | relURL }}">Industries</a>
+      <span>/</span>
+      <span class="breadcrumb-current">{{ .Title }}</span>
     </nav>
 
-    <header style="margin-bottom: 3.5rem;">
+    <header class="page-header">
       <span class="label-mono">{{ or .Params.hero_eyebrow "INDUSTRY OPERATING ENVIRONMENT" }}</span>
-      <h1 style="margin-top: 10px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
-      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65;">
-        {{ .Description }}
-      </p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description -}}
+        <p class="page-lead">{{ . }}</p>
+      {{- end -}}
 
-      {{- if .Params.key_outcomes -}}
-        <div style="margin-top: 2rem; padding: 1.5rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(17,19,23,0.03);">
-          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--brand); font-weight: 700; display: block; margin-bottom: 8px;">CORE OPERATIONAL CAPABILITIES INCLUDED</span>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
-            {{- range .Params.key_outcomes -}}
-              <div style="font-size: 0.88rem; color: var(--ink); display: flex; align-items: baseline; gap: 8px;">
-                <span style="color: #059669; font-weight: bold;">✓</span>
+      {{- with .Params.key_outcomes -}}
+        <div class="capability-pill-list mt-md">
+          <span class="tone-code-mono tone-label tone-brand">CORE OPERATIONAL CAPABILITIES INCLUDED</span>
+          <div class="principles-grid">
+            {{- range . -}}
+              <div class="cta-link-row">
+                <span class="text-emerald">✓</span>
                 <span>{{ . }}</span>
               </div>
             {{- end -}}
@@ -32,22 +33,19 @@
       {{- end -}}
     </header>
 
-    <div class="page-content" style="font-size: 1.05rem; line-height: 1.8; color: var(--ink-secondary);">
+    <div class="prose prose-article prose-card">
       {{ .Content }}
     </div>
 
-    <!-- Executive Assessment CTA Card -->
-    <div style="margin-top: 4.5rem; padding: 2.75rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(17,19,23,0.05); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
+    <div class="cta-split-box">
       <div>
-        <span class="label-mono" style="color: var(--brand);">SECTOR-SPECIFIC ARCHITECTURE</span>
-        <h3 style="margin-top: 8px; margin-bottom: 8px;">Request an Industry Infrastructure Assessment</h3>
-        <p style="font-size: 0.95rem; color: var(--ink-muted); margin: 0; line-height: 1.6; max-width: 600px;">
-          Meet with Principal Systems Architect Stephen Ajulu in a structured 20-minute consultation to review your organisation's workflows, compliance requirements, and deployment model.
-        </p>
+        <span class="label-mono tone-label tone-brand">SECTOR-SPECIFIC ARCHITECTURE</span>
+        <h3>Request an Industry Infrastructure Assessment</h3>
+        <p>{{ $cta.body }}</p>
       </div>
-      <div style="flex-shrink: 0;">
-        <button type="button" class="btn btn-primary" data-open-booking style="white-space: nowrap; padding: 0.95rem 1.75rem;">
-          Request Assessment
+      <div>
+        <button type="button" class="btn btn-primary btn-lg" data-open-booking>
+          {{ or $cta.primary_label "Request Assessment" }}
         </button>
       </div>
     </div>

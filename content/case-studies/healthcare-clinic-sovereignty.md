@@ -3,6 +3,12 @@ title: "Outpatient Clinic Network Achieves 100% Clinical Continuity Across 6 Fac
 description: "How a medical network deployed hybrid on-premises infrastructure to guarantee zero downtime during internet outages, synchronize patient records, and protect health data."
 sector: "HEALTHCARE & MEDICAL NETWORKS"
 roi_metric: "100% UPTIME CONTINUITY"
+tone: "sky"
+featured: true
+featured_order: 3
+featured_badge: "100% UPTIME"
+featured_title: "6-Clinic Clinical Continuity"
+featured_summary: "Outpatient clinics run locally through fiber cuts while syncing patient records across branches."
 url: "/case-studies/healthcare-clinical-continuity/"
 aliases:
   - "/case-studies/healthcare-clinic-sovereignty/"

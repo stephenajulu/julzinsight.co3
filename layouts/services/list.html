@@ -1,197 +1,117 @@
 {{ define "main" }}
-<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
-  <div class="container" style="max-width: 1080px;">
+<section class="section section-page">
+  <div class="container container-lg">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
-      <span> / </span>
-      <span style="color: var(--brand);">What We Do</span>
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="{{ "" | relURL }}">Home</a>
+      <span>/</span>
+      <span class="breadcrumb-current">What We Do</span>
     </nav>
 
-    <header style="max-width: 880px; margin-bottom: 3.5rem;">
+    <header class="page-header container-sm">
       <span class="label-mono">{{ or .Params.hero_eyebrow "BUSINESS INFRASTRUCTURE. MANAGED." }}</span>
-      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">{{ .Title }}</h1>
-      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65;">
-        {{ .Description }}
-      </p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description -}}
+        <p class="page-lead">{{ . }}</p>
+      {{- end -}}
     </header>
 
     <!-- Foundational Capabilities Introduction -->
-    <div style="background: #ffffff; border: 1px solid var(--border); padding: 2.25rem; margin-bottom: 3.5rem; box-shadow: 0 4px 20px rgba(17,19,23,0.03);">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+    {{- with .Params.outcome_pillars -}}
+    <div class="principles-panel">
+      <div class="principles-grid">
+        {{- range . -}}
         <div>
-          <span class="label-mono" style="color: var(--brand);">THE OUTCOME FOCUS</span>
-          <h3 style="margin-top: 6px; margin-bottom: 8px; font-size: 1.25rem;">Capability Over Tools</h3>
-          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.65; margin: 0;">
-            Growing businesses do not need more software licenses; they need dependable operational capabilities. We deliver cohesive environments that automate coordination, eliminate administrative friction, and scale cleanly.
-          </p>
+          <span class="label-mono tone-label tone-brand">{{ .eyebrow }}</span>
+          <h3>{{ .title }}</h3>
+          <p class="card-summary-text">{{ .desc }}</p>
         </div>
-        <div>
-          <span class="label-mono" style="color: var(--brand);">THE UNIFIED MODEL</span>
-          <h3 style="margin-top: 6px; margin-bottom: 8px; font-size: 1.25rem;">One Operating System</h3>
-          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.65; margin: 0;">
-            Instead of managing five vendor contracts and six disconnected logins, your entire organization works inside a synchronized operating environment with unified Single Sign-On and consistent access control.
-          </p>
-        </div>
-        <div>
-          <span class="label-mono" style="color: var(--brand);">THE PARTNERSHIP</span>
-          <h3 style="margin-top: 6px; margin-bottom: 8px; font-size: 1.25rem;">Continuously Managed</h3>
-          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.65; margin: 0;">
-            We don't simply deploy software and walk away. Julz Insight operates as your long-term infrastructure partner—handling 24/7 monitoring, security updates, daily backups, and ongoing workflow enhancements.
-          </p>
-        </div>
+        {{- end -}}
       </div>
     </div>
+    {{- end -}}
 
     <!-- The 6 Business Capabilities Detailed Breakdown -->
-    <div style="margin-bottom: 4rem;">
-      <div style="margin-bottom: 2rem;">
-        <span class="label-mono">CORE CAPABILITIES</span>
-        <h2 style="margin-top: 6px;">Six Pillars of Modern Business Infrastructure</h2>
+    {{- with .Params.capabilities -}}
+    <div class="mb-xl">
+      <div class="section-header">
+        <span class="label-mono">{{ $.Params.capabilities_eyebrow }}</span>
+        <h2>{{ $.Params.capabilities_heading }}</h2>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
-        <!-- Capability 1 -->
-        <div class="card-elevated" style="border-top: 3px solid var(--brand); padding: 2rem;">
-          <span class="label-mono" style="color: var(--brand);">01 · OPERATIONS</span>
-          <h3 style="font-size: 1.3rem; margin: 8px 0 10px 0;">Operations & Resource Planning</h3>
-          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-            A centralized operational engine linking financial ledgers, invoicing, procurement, inventory tracking, and payroll into one unified source of truth.
-          </p>
-          <ul class="feature-list" style="font-size: 0.86rem;">
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Multi-branch inventory & real-time stock tracking</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Accounts receivable, supplier AP & automated billing</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Integrated HR records, timesheets & payroll</span></li>
-          </ul>
+      <div class="grid-auto-lg">
+        {{- range . -}}
+        {{- $tone := or .tone "brand" -}}
+        <div class="card-elevated card-accent-top tone-{{ $tone }}">
+          <div>
+            <span class="label-mono tone-label">{{ .eyebrow }}</span>
+            <h3>{{ .title }}</h3>
+            <p class="card-summary-text">{{ .desc }}</p>
+            <ul class="feature-list">
+              {{- range .bullets -}}
+              <li class="feature-list-item"><span class="check-icon tone-label">✓</span><span>{{ . }}</span></li>
+              {{- end -}}
+            </ul>
+          </div>
         </div>
-
-        <!-- Capability 2 -->
-        <div class="card-elevated" style="border-top: 3px solid #059669; padding: 2rem;">
-          <span class="label-mono" style="color: #059669;">02 · KNOWLEDGE</span>
-          <h3 style="font-size: 1.3rem; margin: 8px 0 10px 0;">Knowledge Management & Records</h3>
-          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-            Preserve institutional memory and protect confidential corporate documents in an organized, indexed, and encrypted repository.
-          </p>
-          <ul class="feature-list" style="font-size: 0.86rem;">
-            <li class="feature-list-item"><span class="check-icon" style="color: #059669;">✓</span><span>Automated document ingestion with full-text OCR indexing</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #059669;">✓</span><span>Structured Standard Operating Procedures (SOPs)</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #059669;">✓</span><span>Granular departmental folder permissions & audit trails</span></li>
-          </ul>
-        </div>
-
-        <!-- Capability 3 -->
-        <div class="card-elevated" style="border-top: 3px solid #0284c7; padding: 2rem;">
-          <span class="label-mono" style="color: #0284c7;">03 · COLLABORATION</span>
-          <h3 style="font-size: 1.3rem; margin: 8px 0 10px 0;">Collaboration & Communication</h3>
-          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-            Keep teams focused and coordinated in structured workspaces without the chaos and security vulnerabilities of consumer chat apps.
-          </p>
-          <ul class="feature-list" style="font-size: 0.86rem;">
-            <li class="feature-list-item"><span class="check-icon" style="color: #0284c7;">✓</span><span>Departmental channels, project rooms & direct team messaging</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #0284c7;">✓</span><span>Real-time spreadsheet and document collaboration</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #0284c7;">✓</span><span>Seamless corporate email linking into unified workspaces</span></li>
-          </ul>
-        </div>
-
-        <!-- Capability 4 -->
-        <div class="card-elevated" style="border-top: 3px solid #ea580c; padding: 2rem;">
-          <span class="label-mono" style="color: #ea580c;">04 · AUTOMATION</span>
-          <h3 style="font-size: 1.3rem; margin: 8px 0 10px 0;">Business Process Automation</h3>
-          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-            Connect your operations, eliminate manual handoffs, and ensure approvals move swiftly between departments with zero friction.
-          </p>
-          <ul class="feature-list" style="font-size: 0.86rem;">
-            <li class="feature-list-item"><span class="check-icon" style="color: #ea580c;">✓</span><span>Automated multi-tier purchase, invoice & leave approvals</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #ea580c;">✓</span><span>Automated financial reconciliation & bank data mapping</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #ea580c;">✓</span><span>Instant alerts and notifications on critical operational events</span></li>
-          </ul>
-        </div>
-
-        <!-- Capability 5 -->
-        <div class="card-elevated" style="border-top: 3px solid #7c3aed; padding: 2rem;">
-          <span class="label-mono" style="color: #7c3aed;">05 · APPLIED AI</span>
-          <h3 style="font-size: 1.3rem; margin: 8px 0 10px 0;">Applied Intelligence & Search</h3>
-          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-            Empower your team with semantic query capabilities that search years of contracts, procedures, and company knowledge in seconds.
-          </p>
-          <ul class="feature-list" style="font-size: 0.86rem;">
-            <li class="feature-list-item"><span class="check-icon" style="color: #7c3aed;">✓</span><span>Natural-language queries grounded strictly in internal documents</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #7c3aed;">✓</span><span>Zero data leakage to public third-party AI models</span></li>
-            <li class="feature-list-item"><span class="check-icon" style="color: #7c3aed;">✓</span><span>Instant answers to client queries, contract clauses & SOPs</span></li>
-          </ul>
-        </div>
-
-        <!-- Capability 6 -->
-        <div class="card-elevated" style="border-top: 3px solid #0f172a; padding: 2rem;">
-          <span class="label-mono" style="color: #0f172a;">06 · REPORTING</span>
-          <h3 style="font-size: 1.3rem; margin: 8px 0 10px 0;">Executive Reporting & Visibility</h3>
-          <p style="font-size: 0.92rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.25rem;">
-            Gain continuous operational clarity with leadership dashboards reflecting real-time performance indicators and cash health.
-          </p>
-          <ul class="feature-list" style="font-size: 0.86rem;">
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Single-screen executive view of company operational health</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Real-time receivables, cash flow, and inventory metrics</span></li>
-            <li class="feature-list-item"><span class="check-icon">✓</span><span>Automated weekly executive operational summaries</span></li>
-          </ul>
-        </div>
+        {{- end -}}
       </div>
     </div>
+    {{- end -}}
 
     <!-- Managed Service Model: 1 Keystone + 2 Supporting Services -->
-    <div style="margin-bottom: 4rem;">
-      <div style="margin-bottom: 2rem;">
-        <span class="label-mono">SERVICE MODEL · KEYSTONE &amp; SUPPORTING ENGAGEMENTS</span>
-        <h2 style="margin-top: 6px;">Three Focused Services Built Around Your Operations</h2>
-        <p style="font-size: 0.96rem; color: var(--ink-muted); max-width: 820px; margin-top: 8px; line-height: 1.6;">
-          <strong>AI-ready Managed Business Infrastructure</strong> (productized as our <a href="{{ "product/" | relURL }}" style="color: var(--brand); font-weight: 600;">InsightOS™ Platform</a> &amp; paired with the role-scoped InsightOS Dashboard) is our keystone engagement. <strong>Strategic IT Advisory</strong> (also known as Strategic Technology Advisory / Executive Technology Advisory, providing <strong>Fractional CIO</strong> leadership) and <strong>Business Process Automation</strong> operate as structured diagnostic and orchestration entry points that lead into or extend your core environment.
-        </p>
+    <div class="mb-xl">
+      {{- with .Params.service_model -}}
+      <div class="section-header container-sm">
+        <span class="label-mono">{{ .eyebrow }}</span>
+        <h2>{{ .heading }}</h2>
+        <p class="section-subtext">{{ .intro }}</p>
       </div>
+      {{- end -}}
 
-      <div style="display: flex; flex-direction: column; gap: 2rem;">
+      <div class="stack-col-lg">
         {{- range .Pages.ByWeight -}}
-          <article class="card-elevated" style="padding: 2.25rem; border: 1px solid var(--border); {{ if eq .Weight 1 }}border-top: 3px solid var(--brand);{{ else }}border-top: 3px solid var(--border-strong);{{ end }} background: #ffffff; box-shadow: 0 4px 18px rgba(17,19,23,0.03); display: grid; grid-template-columns: 1fr 300px; gap: 2.5rem; align-items: start;">
+          <article class="card-elevated {{ if eq .Weight 1 }}card-accent-top tone-brand{{ else }}card-accent-top tone-neutral{{ end }} service-overview-grid">
             <div>
-              <div class="card-top" style="margin-bottom: 0.75rem;">
-                <span class="label-mono" style="color: var(--brand); font-size: 0.72rem;">{{ or .Params.hero_eyebrow .Params.category }}</span>
-                {{- if .Params.badge -}}
-                  <span class="mono-tag" style="background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.7rem; padding: 2px 8px;">{{ .Params.badge }}</span>
+              <div class="card-top">
+                <span class="label-mono tone-label tone-brand">{{ or .Params.hero_eyebrow .Params.category }}</span>
+                {{- with .Params.badge -}}
+                  <span class="mono-tag">{{ . }}</span>
                 {{- end -}}
               </div>
-              <h3 style="font-size: 1.45rem; margin-bottom: 10px;">
-                <a href="{{ .RelPermalink }}" style="color: var(--ink); text-decoration: none;">{{ .Title }}</a>
+              <h3>
+                <a href="{{ .RelPermalink }}" class="card-title-link">{{ .Title }}</a>
               </h3>
-              <p style="font-size: 1rem; color: var(--ink-secondary); line-height: 1.65; margin-bottom: 1.5rem;">
-                {{ .Description }}
-              </p>
+              <p class="card-summary-text">{{ .Description }}</p>
 
-              <a href="{{ .RelPermalink }}" class="btn btn-outline" style="font-size: 0.85rem; padding: 0.65rem 1.25rem; font-weight: 600;">
+              <a href="{{ .RelPermalink }}" class="btn btn-outline btn-sm">
                 Review Engagement Scope &rarr;
               </a>
             </div>
 
-            <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.5rem;">
-              {{- if .Params.price_setup -}}
-                <div style="margin-bottom: 0.85rem;">
-                  <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-dim); display: block; text-transform: uppercase;">ENGINEERING DEPLOYMENT</span>
-                  <strong style="font-family: var(--font-mono); font-size: 1.15rem; color: var(--ink);">{{ .Params.price_setup }}</strong>
+            <div class="service-retainer-box">
+              {{- with .Params.price_setup -}}
+                <div class="service-retainer-item">
+                  <span class="mono-meta-line">ENGINEERING DEPLOYMENT</span>
+                  <strong class="mono-val-ink">{{ . }}</strong>
                 </div>
               {{- end -}}
 
-              {{- if .Params.price_monthly -}}
-                <div style="margin-bottom: 0.85rem; border-top: 1px solid var(--border); padding-top: 0.75rem;">
-                  <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-dim); display: block; text-transform: uppercase;">MANAGED RETAINER</span>
-                  <strong style="font-family: var(--font-mono); font-size: 1.15rem; color: var(--brand);">{{ .Params.price_monthly }}</strong>
+              {{- with .Params.price_monthly -}}
+                <div class="service-retainer-item">
+                  <span class="mono-meta-line">MANAGED RETAINER</span>
+                  <strong class="mono-val-brand">{{ . }}</strong>
                 </div>
               {{- end -}}
 
-              {{- if .Params.duration -}}
-                <div style="border-top: 1px solid var(--border); padding-top: 0.75rem; margin-bottom: 1.25rem;">
-                  <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-dim); display: block; text-transform: uppercase;">TIMELINE</span>
-                  <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-secondary); font-weight: 600;">{{ .Params.duration }}</span>
+              {{- with .Params.duration -}}
+                <div class="service-retainer-item">
+                  <span class="mono-meta-line">TIMELINE</span>
+                  <span class="mono-meta-line">{{ . }}</span>
                 </div>
               {{- end -}}
 
-              <button type="button" class="btn btn-primary" style="width: 100%; font-size: 0.82rem; padding: 0.7rem;" data-open-booking>
+              <button type="button" class="btn btn-primary btn-block btn-sm" data-open-booking>
                 Scope Engagement
               </button>
             </div>
@@ -201,20 +121,20 @@
     </div>
 
     <!-- Consultation CTA -->
-    <div style="padding: 2.75rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(17,19,23,0.05); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
+    {{- with .Params.cta -}}
+    <div class="cta-split-box">
       <div>
-        <span class="label-mono" style="color: var(--brand);">EXECUTIVE INFRASTRUCTURE EVALUATION</span>
-        <h3 style="margin-top: 8px; margin-bottom: 8px;">Request a Business Infrastructure Assessment</h3>
-        <p style="font-size: 0.95rem; color: var(--ink-muted); margin: 0; line-height: 1.6; max-width: 640px;">
-          Meet directly with Principal Systems Architect Stephen Ajulu in a structured 20-minute session to evaluate your current systems topology and define a scalable infrastructure plan.
-        </p>
+        <span class="label-mono tone-label tone-brand">{{ .eyebrow }}</span>
+        <h3>{{ .heading }}</h3>
+        <p>{{ .desc }}</p>
       </div>
-      <div style="flex-shrink: 0;">
-        <button type="button" class="btn btn-primary" data-open-booking style="white-space: nowrap; padding: 0.95rem 1.75rem;">
-          Request Infrastructure Assessment
+      <div>
+        <button type="button" class="btn btn-primary btn-lg" data-open-booking>
+          {{ .button_label }}
         </button>
       </div>
     </div>
+    {{- end -}}
   </div>
 </section>
 {{ end }}

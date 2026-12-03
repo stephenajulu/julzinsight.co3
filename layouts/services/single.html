@@ -1,70 +1,71 @@
 {{ define "main" }}
-<article class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
-  <div class="container" style="max-width: 1080px;">
+{{- $cta := hugo.Data.site.article_cta -}}
+<article class="section section-page" id="top">
+  <div class="container container-lg">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
-      <span> / </span>
-      <a href="{{ "services/" | relURL }}" style="color: var(--ink-muted);">What We Do</a>
-      <span> / </span>
-      <span style="color: var(--brand);">{{ .Title }}</span>
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="{{ "" | relURL }}">Home</a>
+      <span>/</span>
+      <a href="{{ "services/" | relURL }}">What We Do</a>
+      <span>/</span>
+      <span class="breadcrumb-current">{{ .Title }}</span>
     </nav>
 
     <!-- Custom Executive Service Header -->
-    <header style="margin-bottom: 3.5rem;">
-      <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap;">
+    <header class="page-header">
+      <div class="header-badges-row">
         <span class="label-mono">{{ or .Params.hero_eyebrow "MANAGED CAPABILITY PILLAR" }}</span>
-        {{- if .Params.badge -}}
-          <span class="mono-tag" style="background: var(--brand-subtle); color: var(--brand); border-color: var(--brand-border); font-weight: 600;">{{ .Params.badge }}</span>
+        {{- with .Params.badge -}}
+          <span class="mono-tag tone-pill tone-brand">{{ . }}</span>
         {{- end -}}
       </div>
-      <h1 style="margin-top: 8px; margin-bottom: 1.25rem; max-width: 900px;">{{ .Title }}</h1>
-      <p style="font-size: 1.22rem; color: var(--ink-secondary); line-height: 1.65; max-width: 840px; text-wrap: balance;">
-        {{ .Description }}
-      </p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description -}}
+        <p class="page-lead">{{ . }}</p>
+      {{- end -}}
 
       {{- if or .Params.price_setup .Params.price_monthly .Params.duration -}}
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 2.25rem; padding: 1.5rem 2rem; background: #ffffff; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(17,19,23,0.04);">
-          {{- if .Params.price_setup -}}
+        <div class="telemetry-strip">
+          {{- with .Params.price_setup -}}
             <div>
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block;">DEPLOYMENT INVESTMENT</span>
-              <strong style="font-family: var(--font-mono); font-size: 1.35rem; color: var(--ink);">{{ .Params.price_setup }}</strong>
+              <span class="telemetry-stat-label">DEPLOYMENT INVESTMENT</span>
+              <strong class="mono-val-ink">{{ . }}</strong>
             </div>
           {{- end -}}
-          {{- if .Params.price_monthly -}}
+          {{- with .Params.price_monthly -}}
             <div>
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block;">MANAGED RETAINER</span>
-              <strong style="font-family: var(--font-mono); font-size: 1.35rem; color: var(--brand);">{{ .Params.price_monthly }}</strong>
+              <span class="telemetry-stat-label">MANAGED RETAINER</span>
+              <strong class="mono-val-brand">{{ . }}</strong>
             </div>
           {{- end -}}
-          {{- if .Params.duration -}}
+          {{- with .Params.duration -}}
             <div>
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block;">DELIVERY TIMELINE</span>
-              <strong style="font-family: var(--font-mono); font-size: 1.15rem; color: var(--ink-secondary);">{{ .Params.duration }}</strong>
+              <span class="telemetry-stat-label">DELIVERY TIMELINE</span>
+              <strong class="telemetry-stat-value">{{ . }}</strong>
             </div>
           {{- end -}}
           <div>
-            <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-dim); display: block;">OPERATIONAL ASSURANCE</span>
-            <strong style="font-family: var(--font-mono); font-size: 1.15rem; color: #059669;">{{ or .Params.assurance "99.9% Managed SLA" }}</strong>
+            <span class="telemetry-stat-label">OPERATIONAL ASSURANCE</span>
+            <strong class="mono-val-emerald">{{ or .Params.assurance "99.9% Managed SLA" }}</strong>
           </div>
         </div>
       {{- end -}}
     </header>
 
     <!-- Visual Capability / Pillars Grid (Driven by Frontmatter) -->
-    {{- if .Params.pillars -}}
-      <div style="margin-bottom: 4.5rem;">
-        <div style="margin-bottom: 2rem;">
-          <span class="label-mono" style="color: var(--brand);">{{ or .Params.pillars_eyebrow "ARCHITECTURAL SCOPE" }}</span>
-          <h2 style="margin-top: 6px; font-size: 1.85rem;">{{ or .Params.pillars_heading "Included Capabilities & Functional Modules" }}</h2>
+    {{- with .Params.pillars -}}
+      <div class="mb-xl">
+        <div class="section-header">
+          <span class="label-mono tone-label tone-brand">{{ or $.Params.pillars_eyebrow "ARCHITECTURAL SCOPE" }}</span>
+          <h2>{{ or $.Params.pillars_heading "Included Capabilities & Functional Modules" }}</h2>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.35rem;">
-          {{- range .Params.pillars -}}
-            <div class="card-elevated" style="padding: 1.65rem; border-top: 2px solid var(--brand);">
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--brand); font-weight: 700; display: block; margin-bottom: 6px;">{{ .code }}</span>
-              <h3 style="font-size: 1.15rem; margin-bottom: 8px;">{{ .title }}</h3>
-              <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; margin: 0;">{{ .desc }}</p>
+        <div class="grid-auto-md">
+          {{- range . -}}
+            <div class="card-elevated card-accent-top tone-brand">
+              <span class="tone-code-mono tone-label">{{ .code }}</span>
+              <h3>{{ .title }}</h3>
+              <p class="card-summary-text">{{ .desc }}</p>
             </div>
           {{- end -}}
         </div>
@@ -73,40 +74,36 @@
 
     <!-- Specific Layout for Managed Business Infrastructure -->
     {{- if in .RelPermalink "managed-business-infrastructure" -}}
-      <div style="margin-bottom: 4.5rem;">
+      <div class="mb-xl">
         <span class="label-mono">DEPLOYMENT PACKAGES</span>
-        <h2 style="margin-top: 8px; margin-bottom: 2rem;">Scalable Infrastructure Tiers</h2>
+        <h2 class="mb-md">Scalable Infrastructure Tiers</h2>
         <div class="grid-3">
           {{- range hugo.Data.pricing.managed_services -}}
-            <div class="card-elevated" id="{{ .id }}" {{ if .popular }}style="border-top: 3px solid var(--brand); box-shadow: 0 10px 30px rgba(84, 43, 255, 0.08);"{{ else }}style="border-top: 3px solid var(--border);"{{ end }}>
+            <div class="card-elevated {{ if .popular }}card-popular{{ else }}card-accent-top tone-neutral{{ end }}" id="{{ .id }}">
               <div>
                 <div class="card-top">
-                  <span class="label-mono" style="font-size: 0.7rem;">{{ .id | upper }}</span>
+                  <span class="label-mono">{{ .id | upper }}</span>
                   {{- if .popular -}}<span class="card-badge-popular">MOST POPULAR</span>{{- end -}}
                 </div>
-                <h3 style="font-size: 1.3rem; margin-bottom: 6px;">{{ .name }}</h3>
-                <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.25rem;">
-                  {{ .tagline }}
-                </p>
-                <div style="background: var(--surface-alt); padding: 14px; border: 1px solid var(--border); margin-bottom: 1.25rem;">
-                  <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim);">DEPLOYMENT SETUP:</div>
-                  <strong style="font-family: var(--font-mono); font-size: 1.2rem; color: var(--ink);">{{ .price_kes_setup }}</strong>
-                  <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); margin-top: 8px;">MONTHLY RETAINER:</div>
-                  <strong style="font-family: var(--font-mono); font-size: 1.2rem; color: var(--brand);">{{ .price_kes_monthly }}</strong>
+                <h3>{{ .name }}</h3>
+                <p class="card-summary-text">{{ .tagline }}</p>
+                <div class="{{ if .popular }}pricing-price-box-popular{{ else }}pricing-price-box{{ end }}">
+                  <div class="pricing-label-mono">DEPLOYMENT SETUP:</div>
+                  <strong class="mono-val-ink">{{ .price_kes_setup }}</strong>
+                  <div class="pricing-label-mono mt-sm">MONTHLY RETAINER:</div>
+                  <strong class="mono-val-brand">{{ .price_kes_monthly }}</strong>
                 </div>
-                <div style="font-size: 0.82rem; color: var(--ink-dim); margin-bottom: 1rem;">
-                  <strong>Target:</strong> {{ .target_audience }}
-                </div>
-                <ul class="feature-list" style="margin: 1rem 0;">
+                <p class="card-summary-text"><strong>Target:</strong> {{ .target_audience }}</p>
+                <ul class="feature-list tier-list-margin">
                   {{- range .core_features -}}
-                    <li class="feature-list-item" style="font-size: 0.85rem;">
+                    <li class="feature-list-item">
                       <span class="check-icon">✓</span>
                       <span>{{ . }}</span>
                     </li>
                   {{- end -}}
                 </ul>
               </div>
-              <button type="button" class="btn {{ if .popular }}btn-primary{{ else }}btn-outline{{ end }}" style="width: 100%; margin-top: 1.25rem;" data-open-booking>
+              <button type="button" class="btn {{ if .popular }}btn-primary{{ else }}btn-outline{{ end }} btn-block" data-open-booking>
                 Scope {{ .name }}
               </button>
             </div>
@@ -115,43 +112,43 @@
       </div>
 
       <!-- 7-Week Deployment Roadmap -->
-      <div style="margin-bottom: 4.5rem;">
+      <div class="mb-xl">
         {{ partial "home/roadmap.html" . }}
       </div>
     {{- end -}}
 
     <!-- Specific Layout for Workflow Automation -->
     {{- if in .RelPermalink "workflow-automation" -}}
-      {{- if .Params.tiers -}}
-        <div style="margin-bottom: 4.5rem;">
+      {{- with .Params.tiers -}}
+        <div class="mb-xl">
           <span class="label-mono">ORCHESTRATION TIERS</span>
-          <h2 style="margin-top: 8px; margin-bottom: 2rem;">Automation &amp; Applied AI Engagements</h2>
+          <h2 class="mb-md">Automation &amp; Applied AI Engagements</h2>
           <div class="grid-3">
-            {{- range .Params.tiers -}}
-              <div class="card-elevated" id="{{ .id }}" {{ if .popular }}style="border-top: 3px solid var(--brand); box-shadow: 0 10px 30px rgba(84, 43, 255, 0.08);"{{ else }}style="border-top: 3px solid var(--border);"{{ end }}>
+            {{- range . -}}
+              <div class="card-elevated {{ if .popular }}card-popular{{ else }}card-accent-top tone-neutral{{ end }}" id="{{ .id }}">
                 <div>
                   <div class="card-top">
-                    <span class="label-mono" style="font-size: 0.7rem;">{{ .badge }}</span>
+                    <span class="label-mono">{{ .badge }}</span>
                     {{- if .popular -}}<span class="card-badge-popular">RECOMMENDED</span>{{- end -}}
                   </div>
-                  <h3 style="font-size: 1.3rem; margin-bottom: 6px;">{{ .name }}</h3>
-                  <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.25rem;">{{ .summary }}</p>
-                  <div style="background: var(--surface-alt); padding: 14px; border: 1px solid var(--border); margin-bottom: 1.25rem;">
-                    <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim);">DEPLOYMENT SETUP:</div>
-                    <strong style="font-family: var(--font-mono); font-size: 1.2rem; color: var(--ink);">{{ .setup }}</strong>
-                    <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); margin-top: 8px;">MANAGED RETAINER:</div>
-                    <strong style="font-family: var(--font-mono); font-size: 1.2rem; color: var(--brand);">{{ .monthly }}</strong>
+                  <h3>{{ .name }}</h3>
+                  <p class="card-summary-text">{{ .summary }}</p>
+                  <div class="{{ if .popular }}pricing-price-box-popular{{ else }}pricing-price-box{{ end }}">
+                    <div class="pricing-label-mono">DEPLOYMENT SETUP:</div>
+                    <strong class="mono-val-ink">{{ .setup }}</strong>
+                    <div class="pricing-label-mono mt-sm">MANAGED RETAINER:</div>
+                    <strong class="mono-val-brand">{{ .monthly }}</strong>
                   </div>
-                  <ul class="feature-list" style="margin: 1rem 0;">
+                  <ul class="feature-list tier-list-margin">
                     {{- range .features -}}
-                      <li class="feature-list-item" style="font-size: 0.85rem;">
+                      <li class="feature-list-item">
                         <span class="check-icon">✓</span>
                         <span>{{ . }}</span>
                       </li>
                     {{- end -}}
                   </ul>
                 </div>
-                <button type="button" class="btn {{ if .popular }}btn-primary{{ else }}btn-outline{{ end }}" style="width: 100%; margin-top: 1.25rem;" data-open-booking>
+                <button type="button" class="btn {{ if .popular }}btn-primary{{ else }}btn-outline{{ end }} btn-block" data-open-booking>
                   Scope {{ .name }}
                 </button>
               </div>
@@ -163,38 +160,36 @@
 
     <!-- Specific Layout for Strategic Technology Advisory -->
     {{- if in .RelPermalink "strategic-technology-advisory" -}}
-      <div style="margin-bottom: 4.5rem;">
+      <div class="mb-xl">
         <span class="label-mono">EXECUTIVE ADVISORY ENGAGEMENTS</span>
-        <h2 style="margin-top: 8px; margin-bottom: 2rem;">Leadership &amp; Governance Models</h2>
+        <h2 class="mb-md">Leadership &amp; Governance Models</h2>
         <div class="grid-3">
           {{- range hugo.Data.pricing.advisory_services -}}
-            <div class="card-elevated" id="{{ .id }}" {{ if eq .id "fractional-cio" }}style="border-top: 3px solid var(--brand); box-shadow: 0 10px 30px rgba(84, 43, 255, 0.08);"{{ else }}style="border-top: 3px solid var(--border);"{{ end }}>
+            <div class="card-elevated {{ if eq .id "fractional-cio" }}card-popular{{ else }}card-accent-top tone-neutral{{ end }}" id="{{ .id }}">
               <div>
                 <div class="card-top">
-                  <span class="label-mono" style="font-size: 0.7rem;">{{ .duration | upper }}</span>
+                  <span class="label-mono">{{ .duration | upper }}</span>
                   <span class="mono-tag">{{ .type }}</span>
                 </div>
-                <h3 style="font-size: 1.3rem; margin-bottom: 6px;">{{ .title }}</h3>
-                <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.25rem;">
-                  {{ .headline }}
-                </p>
-                <div style="background: var(--surface-alt); padding: 14px; border: 1px solid var(--border); margin-bottom: 1.25rem;">
-                  <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim);">INVESTMENT:</div>
-                  <strong style="font-family: var(--font-mono); font-size: 1.3rem; color: var(--brand);">{{ .price }}</strong>
-                  {{- if .guarantee -}}
-                    <div style="font-size: 0.78rem; color: #059669; font-weight: 600; margin-top: 6px;">{{ .guarantee }}</div>
+                <h3>{{ .title }}</h3>
+                <p class="card-summary-text">{{ .headline }}</p>
+                <div class="{{ if eq .id "fractional-cio" }}pricing-price-box-popular{{ else }}pricing-price-box{{ end }}">
+                  <div class="pricing-label-mono">INVESTMENT:</div>
+                  <strong class="mono-val-brand">{{ .price }}</strong>
+                  {{- with .guarantee -}}
+                    <div class="audit-check-row">{{ . }}</div>
                   {{- end -}}
                 </div>
-                <ul class="feature-list" style="margin: 1rem 0;">
+                <ul class="feature-list tier-list-margin">
                   {{- range .deliverables -}}
-                    <li class="feature-list-item" style="font-size: 0.85rem;">
+                    <li class="feature-list-item">
                       <span class="check-icon">✓</span>
                       <span>{{ . }}</span>
                     </li>
                   {{- end -}}
                 </ul>
               </div>
-              <button type="button" class="btn {{ if eq .id "fractional-cio" }}btn-primary{{ else }}btn-outline{{ end }}" style="width: 100%; margin-top: 1.25rem;" data-open-booking>
+              <button type="button" class="btn {{ if eq .id "fractional-cio" }}btn-primary{{ else }}btn-outline{{ end }} btn-block" data-open-booking>
                 Inquire About {{ .title }}
               </button>
             </div>
@@ -203,29 +198,21 @@
       </div>
     {{- end -}}
 
-    <!-- Structured Editorial Detail -->
     {{- if .Content -}}
-      <div style="background: #ffffff; border: 1px solid var(--border); padding: clamp(2rem, 4vw, 3.25rem); box-shadow: 0 6px 24px rgba(17,19,23,0.03); margin-bottom: 4rem;">
-        <div class="page-content" style="font-size: 1.04rem; line-height: 1.8;">
-          {{ .Content }}
-        </div>
+      <div class="prose prose-article prose-card">
+        {{ .Content }}
       </div>
     {{- end -}}
 
-    <!-- Executive CTA Box -->
-    <div style="padding: 2.75rem; background: var(--dark-void); color: #ffffff; border-radius: var(--radius-sm); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;">
-      <div>
-        <span class="label-mono" style="color: #a78bfa;">ARCHITECTURE CONSULTATION</span>
-        <h3 style="color: #ffffff; margin-top: 8px; margin-bottom: 8px;">Plan Your Operating Environment with Stephen</h3>
-        <p style="font-size: 0.95rem; color: var(--dark-muted); margin: 0; line-height: 1.6; max-width: 620px;">
-          Schedule a 20-minute Business Infrastructure Assessment with Principal Systems Architect Stephen Ajulu to evaluate your current systems, branch topology, and operational roadmap.
-        </p>
+    <div class="cta-split-dark">
+      <div class="container-xs">
+        <span class="label-mono dark-eyebrow">{{ or $cta.eyebrow "ARCHITECTURE CONSULTATION" }}</span>
+        <h3>Plan Your Operating Environment with {{ .Site.Params.founder.name }}</h3>
+        <p>{{ $cta.body }}</p>
       </div>
-      <div style="flex-shrink: 0;">
-        <button type="button" class="btn btn-primary" data-open-booking style="background: #ffffff; color: #111317; border-color: #ffffff; white-space: nowrap; padding: 0.95rem 1.75rem;">
-          Request Business Infrastructure Assessment
-        </button>
-      </div>
+      <button type="button" class="btn btn-white-invert btn-lg" data-open-booking>
+        {{ or $cta.primary_label "Request Infrastructure Assessment" }}
+      </button>
     </div>
   </div>
 </article>

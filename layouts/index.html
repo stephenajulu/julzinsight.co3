@@ -10,13 +10,14 @@
   {{ partial "home/faq.html" . }}
 
   <!-- Mobile Sticky Conversion Bar -->
+  {{- $mb := hugo.Data.site.mobile_bar -}}
   <div class="mobile-sticky-bar">
     <div class="mobile-sticky-info">
-      <div>Business Infrastructure. Managed.</div>
-      <span>99.9% Availability SLA</span>
+      <div>{{ or $mb.title "Business Infrastructure. Managed." }}</div>
+      <span>{{ or $mb.subtitle "99.9% Availability SLA" }}</span>
     </div>
-    <button type="button" class="btn btn-primary" data-open-booking style="font-size: 0.82rem; padding: 8px 14px;">
-      Request Assessment
+    <button type="button" class="btn btn-primary btn-sm" data-open-booking>
+      {{ or $mb.cta_label "Request Assessment" }}
     </button>
   </div>
 {{ end }}

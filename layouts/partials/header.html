@@ -1,19 +1,20 @@
+{{- $siteData := hugo.Data.site -}}
 <header class="site-header" role="banner">
   <div class="container header-inner">
-    <a href="{{ "" | relURL }}" class="brand-logo-link" aria-label="Julz Insight — Home">
-      <img src="{{ "brand/logo-horizontal-light-transparent.webp" | relURL }}" 
-           alt="Julz Insight" 
-           class="brand-logo-img" 
-           width="260" 
+    <a href="{{ "" | relURL }}" class="brand-logo-link" aria-label="{{ .Site.Params.siteName }} — Home">
+      <img src="{{ "brand/logo-horizontal-light-transparent.webp" | relURL }}"
+           alt="{{ .Site.Params.siteName }}"
+           class="brand-logo-img"
+           width="260"
            height="46"
            loading="eager"
            decoding="sync">
     </a>
 
     <nav class="nav-desktop" aria-label="Main Navigation">
-      {{- range hugo.Data.site.nav -}}
-        <a href="{{ .url | relURL }}" 
-           class="nav-link" 
+      {{- range $siteData.nav -}}
+        <a href="{{ .url | relURL }}"
+           class="nav-link"
            {{ if eq $.RelPermalink .url }}aria-current="page"{{ end }}>
           <span>{{ .label }}</span>
           {{- if .badge -}}
@@ -26,14 +27,14 @@
     <div class="header-actions">
       <button type="button" class="btn btn-dark" data-open-booking aria-haspopup="dialog">
         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-        <span>Request Assessment</span>
+        <span>{{ or $siteData.header_cta.label "Request Assessment" }}</span>
       </button>
 
-      <button type="button" 
-              id="menu-toggle" 
-              class="menu-toggle" 
-              aria-label="Open mobile navigation" 
-              aria-expanded="false" 
+      <button type="button"
+              id="menu-toggle"
+              class="menu-toggle"
+              aria-label="Open mobile navigation"
+              aria-expanded="false"
               aria-controls="mobile-drawer">
         <span></span>
         <span></span>
@@ -45,7 +46,7 @@
   <!-- Mobile Drawer -->
   <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label="Mobile Navigation">
     <ul class="mobile-nav-list">
-      {{- range hugo.Data.site.nav -}}
+      {{- range $siteData.nav -}}
         <li>
           <a href="{{ .url | relURL }}" class="mobile-nav-link">
             <span>{{ .label }}</span>
@@ -54,9 +55,9 @@
         </li>
       {{- end -}}
     </ul>
-    <div style="margin-top: 2rem;">
-      <button type="button" class="btn btn-primary" style="width: 100%;" data-open-booking>
-        Request Infrastructure Assessment
+    <div class="mobile-cta-wrap">
+      <button type="button" class="btn btn-primary btn-block" data-open-booking>
+        {{ or $siteData.header_cta.mobile_drawer_label "Request Infrastructure Assessment" }}
       </button>
     </div>
   </div>

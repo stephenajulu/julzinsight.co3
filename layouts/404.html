@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{- $nf := hugo.Data.site.not_found -}}
+<section class="section section-page section-alt">
+  <div class="container">
+    <div class="not-found-box">
+      <span class="label-mono tone-label tone-brand">{{ or $nf.eyebrow "404 · PAGE NOT FOUND" }}</span>
+      <h1 class="mt-sm">{{ or $nf.heading "This Page Has Moved or Does Not Exist" }}</h1>
+      <p>{{ or $nf.body "Use the navigation bar above, return home, or request a Business Infrastructure Assessment directly." }}</p>
+      <div class="hero-cta-row">
+        <a href="{{ "" | relURL }}" class="btn btn-primary">{{ or $nf.home_label "Return Home" }}</a>
+        <a href="{{ "contact/" | relURL }}" class="btn btn-outline">{{ or $nf.contact_label "Contact Advisory" }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

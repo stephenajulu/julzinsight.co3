@@ -3,6 +3,12 @@ title: "Regional Logistics SME Accelerates Order Dispatch from 4 Days to 15 Minu
 description: "How a 4-branch FMCG distribution network eliminated multi-depot stock discrepancies, automated dispatch workflows, and gained real-time financial visibility."
 sector: "LOGISTICS & FLEET DISTRIBUTION"
 roi_metric: "CYCLE TIME: 4 DAYS &rarr; 15 MINS"
+tone: "emerald"
+featured: true
+featured_order: 2
+featured_badge: "4 DAYS → 15 MIN"
+featured_title: "Multi-Depot Dispatch ERP"
+featured_summary: "4-hub distributor eliminated warehouse variance and manual re-entry with automated dispatch workflows."
 metrics:
   - label: "ORDER DISPATCH"
     value: "4 Days &rarr; 15 Mins"

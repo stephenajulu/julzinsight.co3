@@ -1,74 +1,69 @@
 {{ define "main" }}
-<section class="section" style="padding-top: clamp(3.5rem, 6vw, 5.5rem);">
+<section class="section section-page">
   <div class="container">
     <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 1.5rem; color: var(--ink-dim);">
-      <a href="{{ "" | relURL }}" style="color: var(--ink-muted);">Home</a>
-      <span> / </span>
-      <span style="color: var(--brand);">Case Studies</span>
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="{{ "" | relURL }}">Home</a>
+      <span>/</span>
+      <span class="breadcrumb-current">{{ .Title }}</span>
     </nav>
 
-    <header style="max-width: 860px; margin-bottom: 3.5rem;">
-      <span class="label-mono">VERIFIED OPERATIONAL OUTCOMES</span>
-      <h1 style="margin-top: 8px; margin-bottom: 1.25rem;">Documented Organisational Outcomes</h1>
-      <p style="font-size: 1.2rem; color: var(--ink-secondary); line-height: 1.65; text-wrap: balance;">
-        Objective, measurable performance summaries detailing how growing East African organisations achieved operational clarity, cycle-time collapse, and uninterrupted continuity.
-      </p>
+    <header class="page-header container-sm">
+      <span class="label-mono">{{ or .Params.hero_eyebrow "VERIFIED OPERATIONAL OUTCOMES" }}</span>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description -}}
+        <p class="page-lead">{{ . }}</p>
+      {{- end -}}
     </header>
 
-    <!-- Symmetrical Case Studies Grid -->
-    <div class="grid-3" style="align-items: stretch; margin-bottom: 4rem;">
-      {{ range (where .Pages "Section" "case-studies") }}
-        <article class="card-elevated" style="display: flex; flex-direction: column; justify-content: space-between;">
+    <div class="grid-3 mb-xl">
+      {{- range (where .Pages "Section" "case-studies") -}}
+        <article class="card-elevated card-accent-top tone-{{ or .Params.tone "emerald" }}">
           <div>
-            <div class="card-top" style="margin-bottom: 12px;">
-              <span class="label-mono" style="font-size: 0.7rem;">{{ or .Params.sector "ENTERPRISE" }}</span>
-              <span class="mono-tag" style="background: rgba(16,185,129,0.1); color: #059669; border-color: rgba(16,185,129,0.25);">
-                {{ .Params.roi_metric }}
-              </span>
+            <div class="card-top">
+              <span class="label-mono">{{ or .Params.sector "ENTERPRISE" }}</span>
+              {{- with .Params.roi_metric -}}
+              <span class="mono-tag tone-pill tone-emerald">{{ . }}</span>
+              {{- end -}}
             </div>
 
-            <h3 style="font-size: 1.3rem; margin-bottom: 10px; line-height: 1.35;">
-              <a href="{{ .RelPermalink }}" style="color: var(--ink);">{{ .Title }}</a>
+            <h3>
+              <a href="{{ .RelPermalink }}" class="card-title-link">{{ .Title }}</a>
             </h3>
 
-            <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.5rem;">
-              {{ .Description }}
-            </p>
+            <p class="card-summary-text">{{ .Description }}</p>
 
-            <!-- Metrics Snapshot Bar -->
-            {{ if .Params.metrics }}
-              <div style="background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-xs); padding: 12px; margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-family: var(--font-mono); font-size: 0.72rem;">
-                {{ range .Params.metrics }}
+            {{- with .Params.metrics -}}
+              <div class="case-metrics-box">
+                {{- range . -}}
                   <div>
-                    <span style="color: var(--ink-dim); display: block; font-size: 0.65rem;">{{ .label }}</span>
-                    <strong style="color: var(--ink); font-size: 0.82rem;">{{ .value }}</strong>
+                    <span class="case-metric-label">{{ .label }}</span>
+                    <strong class="case-metric-val">{{ .value }}</strong>
                   </div>
-                {{ end }}
+                {{- end -}}
               </div>
-            {{ end }}
+            {{- end -}}
           </div>
 
-          <a href="{{ .RelPermalink }}" class="nav-link" style="font-size: 0.88rem; color: var(--brand); font-weight: 600; margin-top: auto; padding: 0;">
+          <a href="{{ .RelPermalink }}" class="nav-link tone-link tone-brand">
             Read Full Executive Brief &rarr;
           </a>
         </article>
-      {{ end }}
+      {{- end -}}
     </div>
 
-    <!-- Conversion Banner -->
-    <div style="background: var(--dark-void); color: #ffffff; padding: 3rem; border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
-      <div style="max-width: 620px;">
-        <span class="label-mono" style="color: var(--brand-light);">READY TO ACHIEVE SIMILAR OPERATIONAL CLARITY?</span>
-        <h2 style="color: #ffffff; font-size: 1.75rem; margin: 8px 0 12px 0;">Request a Business Infrastructure Assessment.</h2>
-        <p style="color: var(--dark-text-muted); font-size: 0.95rem; line-height: 1.6; margin: 0;">
-          Meet with Principal Systems Architect Stephen Ajulu in a structured 20-minute consultation to evaluate your organisation's current systems and define your infrastructure roadmap.
-        </p>
+    {{- with .Params.cta -}}
+    <div class="cta-split-dark">
+      <div class="container-xs">
+        <span class="label-mono dark-eyebrow">{{ .eyebrow }}</span>
+        <h2>{{ .heading }}</h2>
+        <p>{{ .desc }}</p>
       </div>
-      <button type="button" class="btn btn-primary" data-open-booking style="padding: 0.95rem 2rem; font-size: 1rem; background: #ffffff; color: #111317; border-color: #ffffff;">
-        Request Infrastructure Assessment
+      <button type="button" class="btn btn-white-invert btn-lg" data-open-booking>
+        {{ .button_label }}
       </button>
     </div>
+    {{- end -}}
   </div>
 </section>
 {{ end }}
