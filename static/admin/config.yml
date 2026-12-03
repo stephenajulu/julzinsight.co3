@@ -1,0 +1,948 @@
+# Decap CMS Configuration for Julz Insight
+# Supports GitHub OAuth backend in production and `npx decap-server` locally.
+
+backend:
+  name: github
+  repo: julzinsight/julzinsight.co8
+  branch: repositioning-v3 # Update to `main` once merged to production
+  # For Netlify Identity / Git Gateway hosting, change `name` to `git-gateway`.
+  # For Render + GitHub OAuth proxy, set `base_url` to your OAuth proxy URL.
+
+local_backend: true
+publish_mode: editorial_workflow
+
+media_folder: "static/images"
+public_folder: "/images"
+
+site_url: "https://julzinsight.com"
+display_url: "https://julzinsight.com"
+logo_url: "/brand/logo-horizontal-light-transparent.webp"
+
+# Reusable widget anchors for consistent design-system tokens
+x-widgets:
+  tone_select: &tone_select
+    label: "Accent Tone"
+    name: "tone"
+    widget: "select"
+    required: false
+    default: "brand"
+    options:
+      - { label: "Brand Indigo (#542bff)", value: "brand" }
+      - { label: "Emerald Green (#059669)", value: "emerald" }
+      - { label: "Sky Blue (#0284c7)", value: "sky" }
+      - { label: "Amber Gold (#d97706)", value: "amber" }
+      - { label: "Violet (#7c3aed)", value: "violet" }
+      - { label: "Orange (#ea580c)", value: "orange" }
+      - { label: "Red (#dc2626)", value: "red" }
+      - { label: "Pink (#ec4899)", value: "pink" }
+      - { label: "Slate (#0f172a)", value: "slate" }
+
+  icon_select: &icon_select
+    label: "Icon"
+    name: "icon"
+    widget: "select"
+    required: false
+    default: "grid"
+    options:
+      - grid
+      - server
+      - activity
+      - shield
+      - folder
+      - chart
+      - chat
+      - zap
+      - book
+      - search
+      - file
+      - briefcase
+      - headset
+      - scan
+      - eye
+      - git
+      - sparkles
+      - users
+      - medical
+      - truck
+      - building
+
+collections:
+  # ===========================================================================
+  # 1. SINGLETON LANDING & SECTION INDEX PAGES
+  # ===========================================================================
+  - name: "site_pages"
+    label: "Core & Landing Pages"
+    files:
+      - name: "home"
+        label: "Homepage (_index.md)"
+        file: "content/_index.md"
+        fields:
+          - { label: "SEO Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string", required: false }
+          - label: "Right Section Rail"
+            name: "rail"
+            widget: "list"
+            fields:
+              - { label: "Section Anchor (#id)", name: "href", widget: "string" }
+              - { label: "Section Code", name: "sec", widget: "string" }
+              - { label: "Display Label", name: "label", widget: "string" }
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow Pill", name: "eyebrow", widget: "string" }
+              - { label: "Primary Headline", name: "headline_primary", widget: "string" }
+              - { label: "Accent Headline", name: "headline_accent", widget: "string" }
+              - { label: "Subtext", name: "subtext", widget: "text" }
+              - { label: "Primary CTA Button", name: "primary_cta", widget: "string" }
+              - { label: "Secondary CTA Button", name: "secondary_cta", widget: "string" }
+              - { label: "Secondary CTA URL", name: "secondary_url", widget: "string" }
+              - { label: "Trust Note", name: "trust_note", widget: "string" }
+              - { label: "Scroll Prompt Label", name: "scroll_label", widget: "string" }
+              - label: "4-Stat Strip"
+                name: "stats"
+                widget: "list"
+                fields:
+                  - *icon_select
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Value", name: "value", widget: "string" }
+                  - { label: "Description", name: "desc", widget: "string" }
+          - label: "Challenge Section (The Operational Drag)"
+            name: "problem"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Subtext", name: "subtext", widget: "text" }
+              - { label: "Fix Prefix", name: "fix_prefix", widget: "string" }
+              - label: "Challenge Cards"
+                name: "cards"
+                widget: "list"
+                fields:
+                  - { label: "Number", name: "number", widget: "string" }
+                  - { label: "Tag", name: "tag", widget: "string" }
+                  - *tone_select
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Pain Description", name: "desc", widget: "text" }
+                  - { label: "Unified Fix", name: "fix", widget: "text" }
+          - label: "InsightOS Dashboard Showcase"
+            name: "dashboard"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Subtext", name: "subtext", widget: "text" }
+              - { label: "Dashboard Image", name: "image", widget: "image" }
+              - { label: "Image Alt Text", name: "image_alt", widget: "text" }
+              - { label: "Bottom CTA Label", name: "cta_label", widget: "string" }
+              - { label: "Bottom CTA URL", name: "cta_url", widget: "string" }
+              - label: "Capabilities Mini-Cards"
+                name: "capabilities"
+                widget: "list"
+                fields:
+                  - *icon_select
+                  - *tone_select
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "desc", widget: "text" }
+          - label: "Six Pillars Section"
+            name: "pillars"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro (Markdown)", name: "intro", widget: "markdown" }
+              - label: "Pillar Cards"
+                name: "cards"
+                widget: "list"
+                fields:
+                  - { label: "Code", name: "code", widget: "string" }
+                  - { label: "Tag", name: "tag", widget: "string" }
+                  - *tone_select
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Bullets", name: "bullets", widget: "list" }
+                  - { label: "Link Label", name: "link_label", widget: "string" }
+                  - { label: "Link URL", name: "link_url", widget: "string" }
+              - label: "Before vs. After Comparison"
+                name: "comparison"
+                widget: "object"
+                fields:
+                  - { label: "Before Title", name: "before_title", widget: "string" }
+                  - { label: "Before Items", name: "before_items", widget: "list" }
+                  - { label: "After Title", name: "after_title", widget: "string" }
+                  - { label: "After Items", name: "after_items", widget: "list" }
+          - label: "Outcomes Header"
+            name: "outcomes"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Button Label", name: "cta_label", widget: "string" }
+              - { label: "Button URL", name: "cta_url", widget: "string" }
+              - { label: "Card Link Label", name: "read_label", widget: "string" }
+          - label: "Pricing Section Header"
+            name: "models"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Subtext", name: "subtext", widget: "text" }
+          - label: "Inline Assessment Scheduler"
+            name: "booking_section"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Subtext", name: "subtext", widget: "text" }
+              - { label: "Status Bar Left", name: "status_left", widget: "string" }
+              - { label: "Status Bar Right", name: "status_right", widget: "string" }
+              - { label: "Form Prompt", name: "form_prompt", widget: "string" }
+              - { label: "Form Link Label", name: "form_link_label", widget: "string" }
+              - { label: "Form Link URL", name: "form_link_url", widget: "string" }
+              - { label: "Timezone Label", name: "timezone_label", widget: "string" }
+          - label: "Home FAQ Preview"
+            name: "home_faq"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "CTA Title", name: "cta_title", widget: "string" }
+              - { label: "CTA Subtitle", name: "cta_subtitle", widget: "string" }
+              - { label: "CTA Label", name: "cta_label", widget: "string" }
+              - { label: "CTA URL", name: "cta_url", widget: "string" }
+
+      - name: "product"
+        label: "InsightOS™ Platform (/product/)"
+        file: "content/product/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Badge", name: "badge", widget: "string", required: false }
+          - { label: "Setup Price Summary", name: "price_setup", widget: "string", required: false }
+          - { label: "Monthly Summary", name: "price_monthly", widget: "string", required: false }
+          - { label: "Category", name: "category", widget: "string", required: false }
+          - label: "Telemetry Strip Stats"
+            name: "overview_stats"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Value", name: "value", widget: "string" }
+              - *tone_select
+              - { label: "Subtitle", name: "sub", widget: "string" }
+          - label: "Quick Jump Links"
+            name: "quick_links"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Href (#id)", name: "href", widget: "string" }
+          - { label: "Header CTA Button", name: "cta_label", widget: "string" }
+          - label: "Part 1: 8 Workspaces & 4 Controls"
+            name: "part1"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text" }
+              - label: "Core Workspaces"
+                name: "systems"
+                widget: "list"
+                fields:
+                  - { label: "Code", name: "code", widget: "string" }
+                  - *tone_select
+                  - *icon_select
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Control Eyebrow", name: "control_eyebrow", widget: "string" }
+              - { label: "Control Note", name: "control_note", widget: "string" }
+              - label: "Control Pillars"
+                name: "controls"
+                widget: "list"
+                fields:
+                  - { label: "Code", name: "code", widget: "string" }
+                  - *tone_select
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Extensions Strip Label", name: "extensions_label", widget: "string" }
+              - { label: "Extensions Tags", name: "extensions", widget: "list" }
+          - label: "Part 2: InsightOS Dashboard"
+            name: "part2"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text" }
+              - { label: "Mockup Image", name: "image", widget: "image" }
+              - { label: "Image Alt Text", name: "image_alt", widget: "text" }
+              - label: "Dashboard Callouts"
+                name: "callouts"
+                widget: "list"
+                fields:
+                  - { label: "Code", name: "code", widget: "string" }
+                  - *tone_select
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "desc", widget: "text" }
+          - label: "Part 3: InsightBox™ Hardware"
+            name: "part3"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text" }
+              - { label: "Schematics Image", name: "schematic_image", widget: "image" }
+              - { label: "Schematics Alt Text", name: "schematic_alt", widget: "text" }
+              - label: "Hardware Highlights"
+                name: "highlights"
+                widget: "list"
+                fields:
+                  - { label: "Code", name: "code", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "desc", widget: "text" }
+              - label: "Studio Gallery"
+                name: "gallery"
+                widget: "list"
+                fields:
+                  - { label: "Image", name: "image", widget: "image" }
+                  - { label: "Alt Text", name: "alt", widget: "string" }
+                  - { label: "Caption", name: "caption", widget: "string" }
+              - label: "Turnkey Readiness Block"
+                name: "readiness"
+                widget: "object"
+                fields:
+                  - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+                  - { label: "Heading", name: "heading", widget: "string" }
+                  - { label: "Intro", name: "intro", widget: "text" }
+                  - label: "Readiness Tiles"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "Code", name: "code", widget: "string" }
+                      - *tone_select
+                      - { label: "Title", name: "title", widget: "string" }
+                      - { label: "Description", name: "desc", widget: "text" }
+          - label: "Part 4: Appliance Lineup"
+            name: "lineup"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Appliance Models"
+                name: "cards"
+                widget: "list"
+                fields:
+                  - { label: "Code", name: "code", widget: "string" }
+                  - { label: "Badge (Optional)", name: "badge", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "desc", widget: "text" }
+                  - { label: "Featured / Highlighted", name: "featured", widget: "boolean", default: false }
+                  - *tone_select
+                  - { label: "Button Label", name: "cta", widget: "string" }
+                  - { label: "Spec Bullets", name: "specs", widget: "list" }
+          - label: "Bottom CTA"
+            name: "cta"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Button Label", name: "button_label", widget: "string" }
+
+      - name: "about"
+        label: "About & Founder Memo (/about/)"
+        file: "content/about/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Principles Eyebrow", name: "principles_eyebrow", widget: "string" }
+          - { label: "Principles Heading", name: "principles_heading", widget: "string" }
+          - label: "Foundational Principles"
+            name: "principles"
+            widget: "list"
+            fields:
+              - { label: "Code", name: "code", widget: "string" }
+              - { label: "Tag", name: "tag", widget: "string" }
+              - *tone_select
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+          - label: "Founder Memo"
+            name: "founder_memo"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Quote", name: "quote", widget: "string" }
+              - { label: "Paragraphs", name: "paragraphs", widget: "list" }
+              - { label: "Founder Name", name: "name", widget: "string" }
+              - { label: "Role", name: "role", widget: "string" }
+              - { label: "Specialty", name: "specialty", widget: "string" }
+              - { label: "Primary CTA", name: "primary_cta", widget: "string" }
+              - { label: "Email Button Prefix", name: "secondary_prefix", widget: "string" }
+          - label: "Bottom CTA"
+            name: "cta"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Button Label", name: "button_label", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+
+      - name: "faq"
+        label: "FAQ Hub (/faq/)"
+        file: "content/faq/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Search Placeholder", name: "search_placeholder", widget: "string" }
+          - { label: "Empty Filter Message", name: "empty_message", widget: "string" }
+          - { label: "Reset Button Label", name: "empty_reset_label", widget: "string" }
+          - label: "Topic Categories"
+            name: "categories"
+            widget: "list"
+            fields:
+              - { label: "Key", name: "key", widget: "string" }
+              - { label: "Label", name: "label", widget: "string" }
+          - label: "Ask a Question Card"
+            name: "ask_section"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Body", name: "body", widget: "text" }
+              - { label: "Response Label", name: "response_label", widget: "string" }
+              - { label: "Response Value", name: "response_value", widget: "string" }
+              - { label: "Reviewer Label", name: "reviewer_label", widget: "string" }
+              - { label: "Reviewer Value", name: "reviewer_value", widget: "string" }
+              - { label: "Booking Button Label", name: "booking_btn_label", widget: "string" }
+              - { label: "Submit Label", name: "submit_label", widget: "string" }
+          - label: "FAQ Items"
+            name: "faqs"
+            widget: "list"
+            fields:
+              - label: "Category Key"
+                name: "category"
+                widget: "select"
+                options: ["infrastructure", "services", "architecture", "security", "migration", "commercials"]
+              - { label: "Category Label", name: "category_label", widget: "string" }
+              - { label: "Show on Homepage (top 7)", name: "featured", widget: "boolean", default: false, required: false }
+              - { label: "Question", name: "question", widget: "string" }
+              - { label: "Answer (Markdown)", name: "answer", widget: "markdown" }
+
+      - name: "architecture"
+        label: "Delivery Models (/architecture/)"
+        file: "content/architecture/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - label: "Delivery Models"
+            name: "models"
+            widget: "list"
+            fields:
+              - { label: "Anchor ID", name: "id", widget: "string" }
+              - { label: "Code", name: "code", widget: "string" }
+              - { label: "Tag", name: "tag", widget: "string" }
+              - *tone_select
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Bullets", name: "bullets", widget: "list" }
+              - { label: "Best For", name: "best_for", widget: "string" }
+          - label: "Engineering Principles"
+            name: "principles"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "desc", widget: "text" }
+          - label: "Bottom CTA"
+            name: "cta"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Button Label", name: "button_label", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+
+      - name: "audit"
+        label: "5-Day Audit (/audit/)"
+        file: "content/audit/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Badge", name: "badge", widget: "string", required: false }
+          - { label: "Price", name: "price_setup", widget: "string" }
+          - { label: "Duration", name: "duration", widget: "string" }
+          - label: "Header Stats Strip"
+            name: "stats"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Value", name: "value", widget: "string" }
+              - *tone_select
+          - { label: "Deliverables Eyebrow", name: "deliverables_eyebrow", widget: "string" }
+          - { label: "Deliverables Heading", name: "deliverables_heading", widget: "string" }
+          - label: "Page Deliverables"
+            name: "deliverables"
+            widget: "list"
+            fields:
+              - { label: "Code", name: "code", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+          - label: "Audit Intake Form Copy"
+            name: "form"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text" }
+              - { label: "Submit Label", name: "submit_label", widget: "string" }
+          - label: "Dark Memo Block (Shared on Pricing)"
+            name: "memo"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text" }
+              - { label: "Fee Label", name: "fee_label", widget: "string" }
+              - { label: "Fee Amount", name: "fee_amount", widget: "string" }
+              - { label: "Fee Note", name: "fee_note", widget: "string" }
+              - { label: "Guarantee Text", name: "guarantee", widget: "text" }
+              - { label: "CTA Label", name: "cta_label", widget: "string" }
+              - label: "Deliverables"
+                name: "deliverables"
+                widget: "list"
+                fields:
+                  - { label: "Code", name: "code", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "desc", widget: "text" }
+          - { label: "Body", name: "body", widget: "markdown" }
+
+      - name: "contact"
+        label: "Contact & Assessment (/contact/)"
+        file: "content/contact/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - label: "Contact Channels"
+            name: "channels"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Display Value", name: "value", widget: "string" }
+              - { label: "Href (mailto:/tel:)", name: "href", widget: "string", required: false }
+              - { label: "Note", name: "note", widget: "string" }
+          - label: "Calendar Panel"
+            name: "calendar_panel"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text" }
+          - label: "Form Panel"
+            name: "form_panel"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text" }
+              - { label: "Submit Label", name: "submit_label", widget: "string" }
+
+      - name: "bottleneck_call"
+        label: "Infrastructure Assessment (/infrastructure-assessment/)"
+        file: "content/bottleneck-call/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - label: "Expectations Strip"
+            name: "expectations"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+          - label: "Calendar Panel"
+            name: "calendar_panel"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text" }
+          - label: "Form Panel"
+            name: "form_panel"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text" }
+              - { label: "Submit Label", name: "submit_label", widget: "string" }
+
+      - name: "pricing_page"
+        label: "Pricing Overview (/pricing/)"
+        file: "content/pricing/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown", required: false }
+
+      - name: "tco_model"
+        label: "TCO Model (/tco-model/)"
+        file: "content/software-tax-assessment/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+
+  # ===========================================================================
+  # 2. GLOBAL SITE & PRICING DATA CONFIG (data/*.yaml)
+  # ===========================================================================
+  - name: "site_data"
+    label: "Site Config & Pricing Data"
+    files:
+      - name: "site"
+        label: "Navigation, Footer, Modal & Shared Copy (data/site.yaml)"
+        file: "data/site.yaml"
+        fields:
+          - label: "Top Navigation"
+            name: "nav"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }
+          - label: "Header CTA"
+            name: "header_cta"
+            widget: "object"
+            fields:
+              - { label: "Desktop Label", name: "label", widget: "string" }
+              - { label: "Mobile Drawer Label", name: "mobile_drawer_label", widget: "string" }
+              - { label: "Fallback URL", name: "url", widget: "string" }
+          - label: "Mobile Bottom Bar"
+            name: "mobile_bar"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "string" }
+              - { label: "CTA Label", name: "cta_label", widget: "string" }
+          - label: "Booking Modal & Cal.com Settings"
+            name: "booking"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Calendar Tab Label", name: "tab_calendar_label", widget: "string" }
+              - { label: "Form Tab Label", name: "tab_form_label", widget: "string" }
+              - { label: "Calendar Intro (Markdown)", name: "calendar_intro", widget: "markdown" }
+              - { label: "Form Intro", name: "form_intro", widget: "text" }
+              - { label: "Form Title", name: "form_title", widget: "string" }
+              - { label: "Submit Label", name: "submit_label", widget: "string" }
+              - { label: "Cancel Label", name: "cancel_label", widget: "string" }
+              - { label: "Disclaimer", name: "disclaimer", widget: "text" }
+              - { label: "Cal.com Event Link", name: "cal_link", widget: "string" }
+          - label: "Shared Article & Page CTA"
+            name: "article_cta"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Body", name: "body", widget: "text" }
+              - { label: "Primary Button", name: "primary_label", widget: "string" }
+              - { label: "Secondary Button", name: "secondary_label", widget: "string" }
+              - { label: "Secondary URL", name: "secondary_url", widget: "string" }
+              - { label: "Author Eyebrow", name: "about_author_eyebrow", widget: "string" }
+              - { label: "Back to Insights Label", name: "back_insights_label", widget: "string" }
+              - { label: "Back to Top Label", name: "back_top_label", widget: "string" }
+          - label: "404 Not Found Page"
+            name: "not_found"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Body", name: "body", widget: "text" }
+              - { label: "Home Button", name: "home_label", widget: "string" }
+              - { label: "Contact Button", name: "contact_label", widget: "string" }
+          - label: "Footer"
+            name: "footer"
+            widget: "object"
+            fields:
+              - { label: "Summary", name: "summary", widget: "text" }
+              - { label: "Compliance Badge", name: "compliance_badge", widget: "string" }
+              - { label: "Footer CTA Label", name: "cta_label", widget: "string" }
+              - { label: "Footer CTA URL", name: "cta_url", widget: "string" }
+              - { label: "Copyright Name", name: "copyright_name", widget: "string" }
+
+      - name: "pricing_data"
+        label: "Pricing Tiers & Comparison Matrix (data/pricing.yaml)"
+        file: "data/pricing.yaml"
+        fields:
+          - { label: "Default Currency", name: "currency_default", widget: "string" }
+          - { label: "USD Exchange Rate", name: "currency_usd_exchange_rate", widget: "number", value_type: "float" }
+          - label: "Managed Infrastructure Tiers"
+            name: "managed_services"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Tier Code", name: "tier_code", widget: "string" }
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Most Popular", name: "popular", widget: "boolean", default: false }
+              - { label: "Tagline", name: "tagline", widget: "text" }
+              - { label: "Target Audience", name: "target_audience", widget: "text" }
+              - { label: "Setup Fee (KES)", name: "price_kes_setup", widget: "string" }
+              - { label: "Monthly Retainer (KES)", name: "price_kes_monthly", widget: "string" }
+              - { label: "Setup Fee (USD)", name: "price_usd_setup", widget: "string" }
+              - { label: "Monthly Retainer (USD)", name: "price_usd_monthly", widget: "string" }
+              - { label: "Duration", name: "duration", widget: "string" }
+              - { label: "Includes Prefix (Optional)", name: "includes_previous", widget: "string", required: false }
+              - { label: "CTA Label", name: "cta_label", widget: "string" }
+              - { label: "Core Features", name: "core_features", widget: "list" }
+              - { label: "Problems Solved", name: "solves", widget: "list" }
+          - label: "Modular Per-System Extensions"
+            name: "modular_extensions"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "CTA Label", name: "cta_label", widget: "string" }
+              - { label: "Modules List", name: "modules", widget: "list" }
+          - label: "Comparison Matrix"
+            name: "comparison_table"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Column 1", name: "col_capability", widget: "string" }
+              - { label: "Column 2", name: "col_core", widget: "string" }
+              - { label: "Column 3", name: "col_growth", widget: "string" }
+              - { label: "Column 4", name: "col_enterprise", widget: "string" }
+              - label: "Rows"
+                name: "rows"
+                widget: "list"
+                fields:
+                  - { label: "Feature", name: "feature", widget: "string" }
+                  - { label: "Subtext (Optional)", name: "subtext", widget: "string", required: false }
+                  - { label: "Core", name: "core", widget: "string" }
+                  - { label: "Growth", name: "growth", widget: "string" }
+                  - { label: "Highlight Growth Cell", name: "growth_highlight", widget: "boolean", required: false }
+                  - { label: "Enterprise", name: "enterprise", widget: "string" }
+                  - { label: "Format as Monospace SLA", name: "is_sla", widget: "boolean", required: false }
+          - label: "Advisory & CIO Tiers"
+            name: "advisory_services"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Headline", name: "headline", widget: "text" }
+              - { label: "Price (KES)", name: "price", widget: "string" }
+              - { label: "Price (USD)", name: "usd_price", widget: "string" }
+              - { label: "Engagement Type", name: "type", widget: "string" }
+              - { label: "Guarantee (Optional)", name: "guarantee", widget: "text", required: false }
+              - { label: "Duration", name: "duration", widget: "string" }
+              - { label: "Deliverables", name: "deliverables", widget: "list" }
+
+      - name: "roadmap_data"
+        label: "4-Step Rollout Roadmap (data/roadmap.yaml)"
+        file: "data/roadmap.yaml"
+        fields:
+          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - label: "Steps"
+            name: "steps"
+            widget: "list"
+            fields:
+              - { label: "Number", name: "number", widget: "string" }
+              - { label: "Timeline Pill", name: "timeline", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Deliverable", name: "deliverable", widget: "string" }
+          - { label: "Trust Section Eyebrow", name: "trust_eyebrow", widget: "string" }
+          - { label: "Trust Section Heading", name: "trust_heading", widget: "string" }
+          - label: "Trust Anchors"
+            name: "trust_anchors"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+  # ===========================================================================
+  # 3. EDITORIAL & REPEATING CONTENT COLLECTIONS
+  # ===========================================================================
+  - name: "insights"
+    label: "Insights & Essays"
+    folder: "content/insights"
+    create: true
+    slug: "{{slug}}"
+    filter: { field: "title", pattern: "^(?!Architectural Insights)" }
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Summary / Description", name: "description", widget: "text" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Author", name: "author", widget: "string", default: "Stephen Ajulu" }
+      - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string", default: "SYSTEMS ARCHITECTURE" }
+      - { label: "Category", name: "category", widget: "string", default: "INFRASTRUCTURE ECONOMICS" }
+      - { label: "Badge", name: "badge", widget: "string", default: "ESSAY", required: false }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "case_studies"
+    label: "Case Studies"
+    folder: "content/case-studies"
+    create: true
+    slug: "{{slug}}"
+    filter: { field: "title", pattern: "^(?!Organisational Outcomes)" }
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Sector", name: "sector", widget: "string", default: "ENTERPRISE OPERATIONS" }
+      - { label: "Industry", name: "industry", widget: "string", default: "Commercial Enterprise" }
+      - { label: "ROI Headline Metric", name: "roi_metric", widget: "string", required: false }
+      - { label: "Feature on Homepage", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Homepage Order", name: "featured_order", widget: "number", value_type: "int", required: false }
+      - { label: "Homepage Badge", name: "featured_badge", widget: "string", required: false }
+      - { label: "Homepage Card Title", name: "featured_title", widget: "string", required: false }
+      - { label: "Homepage Card Summary", name: "featured_summary", widget: "text", required: false }
+      - *tone_select
+      - label: "Metrics Cards"
+        name: "metrics"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Label", name: "label", widget: "string" }
+          - { label: "Value", name: "value", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "solutions"
+    label: "Solutions"
+    folder: "content/solutions"
+    create: true
+    slug: "{{slug}}"
+    filter: { field: "title", pattern: "^(?!Solutions by Business Problem)" }
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string", default: "MANAGED BUSINESS SOLUTION" }
+      - { label: "Challenge Category", name: "challenge_category", widget: "string", required: false }
+      - { label: "Challenge Summary", name: "challenge_summary", widget: "text", required: false }
+      - { label: "Solution Summary", name: "solution_summary", widget: "text", required: false }
+      - { label: "Badge", name: "badge", widget: "string", required: false }
+      - *tone_select
+      - *icon_select
+      - label: "Outcomes Strip"
+        name: "outcomes"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Label", name: "label", widget: "string" }
+          - { label: "Metric", name: "metric", widget: "string" }
+          - { label: "Description", name: "desc", widget: "text" }
+      - { label: "Before State Items", name: "before_list", widget: "list", required: false }
+      - { label: "After State Items", name: "after_list", widget: "list", required: false }
+      - label: "Architecture Pipeline"
+        name: "architecture_flow"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Step", name: "step", widget: "string" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "desc", widget: "text" }
+      - label: "Included Capabilities"
+        name: "capabilities_included"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "desc", widget: "text" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "industries"
+    label: "Industries"
+    folder: "content/industries"
+    create: true
+    slug: "{{slug}}"
+    filter: { field: "title", pattern: "^(?!Industry-Specific Operating Environments)" }
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string", default: "INDUSTRY OPERATING ENVIRONMENT" }
+      - { label: "Industry Sector", name: "industry_sector", widget: "string" }
+      - { label: "Badge", name: "badge", widget: "string", required: false }
+      - *tone_select
+      - *icon_select
+      - { label: "Key Operational Outcomes", name: "key_outcomes", widget: "list", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "services"
+    label: "Services"
+    folder: "content/services"
+    create: true
+    slug: "{{slug}}"
+    filter: { field: "title", pattern: "^(?!What We Do)" }
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+      - { label: "Display Order", name: "weight", widget: "number", value_type: "int", required: false }
+      - { label: "Setup Fee", name: "price_setup", widget: "string", required: false }
+      - { label: "Monthly Retainer", name: "price_monthly", widget: "string", required: false }
+      - { label: "Delivery Timeline", name: "duration", widget: "string", required: false }
+      - { label: "Assurance", name: "assurance", widget: "string", required: false }
+      - { label: "Category", name: "category", widget: "string", required: false }
+      - { label: "Badge", name: "badge", widget: "string", required: false }
+      - { label: "Pillars Eyebrow", name: "pillars_eyebrow", widget: "string", required: false }
+      - { label: "Pillars Heading", name: "pillars_heading", widget: "string", required: false }
+      - label: "Included Pillars"
+        name: "pillars"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Code", name: "code", widget: "string" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "desc", widget: "text" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "comparisons"
+    label: "Comparisons"
+    folder: "content/comparisons"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string", default: "EXECUTIVE COMPARISON BRIEF" }
+      - { label: "Badge", name: "badge", widget: "string", required: false }
+      - { label: "Category", name: "category", widget: "string", default: "Strategic Technology Advisory" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "pages"
+    label: "Regular Pages & Legal"
+    folder: "content"
+    create: true
+    slug: "{{slug}}"
+    filter: { field: "title", pattern: "^(?!Julz Insight — Business Infrastructure)" }
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string", default: "JULZ INSIGHT BRIEFING" }
+      - { label: "Badge", name: "badge", widget: "string", required: false }
+      - { label: "Author", name: "author", widget: "string", default: "Stephen Ajulu", required: false }
+      - { label: "Date", name: "date", widget: "datetime", required: false }
+      - { label: "Last Updated", name: "last_updated", widget: "string", required: false }
+      - { label: "Custom Layout (leave blank for standard page, or 'single' under legal type)", name: "layout", widget: "string", required: false }
+      - { label: "Type (blank or 'legal')", name: "type", widget: "string", required: false }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
