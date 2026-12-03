@@ -3,8 +3,8 @@
 
 backend:
   name: github
-  repo: julzinsight/julzinsight.co8
-  branch: repositioning-v3 # Update to `main` once merged to production
+  repo: stephenajulu/julzinsight.co3
+  branch: main
   # For Netlify Identity / Git Gateway hosting, change `name` to `git-gateway`.
   # For Render + GitHub OAuth proxy, set `base_url` to your OAuth proxy URL.
 
