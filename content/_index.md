@@ -39,7 +39,7 @@ hero:
   secondary_url: "#solution"
   trust_note: "Direct consultation with Principal Systems Architect Stephen Ajulu · Live scheduler or 2-minute diagnostic."
   scroll_label: "Scroll Down"
-  stats:
+#  stats:
     - icon: "grid"
       label: "UNIFIED PLATFORM"
       value: "AI-Ready + SSO"
