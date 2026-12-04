@@ -33,11 +33,11 @@ hero:
   eyebrow: "MANAGED BUSINESS INFRASTRUCTURE · EAST AFRICA"
   headline_primary: "Run Your Entire Business"
   headline_accent: " as One Integrated System."
-  subtext: "We build and manage AI-ready operating environments—uniting ERP, records, comms, BI, and automation behind one role-scoped dashboard."
+  subtext: "Julz Insight designs and manages AI-ready business infrastructure that unifies operations, records, communication, reporting, and automation."
   primary_cta: "Request Infrastructure Assessment"
   secondary_cta: "See How InsightOS™ Works →"
   secondary_url: "#solution"
-  trust_note: "Direct consultation with Principal Systems Architect Stephen Ajulu · Live scheduler or 2-minute diagnostic."
+  trust_note: "Consultation with Principal Systems Architect Stephen Ajulu"
   scroll_label: "Scroll Down"
 
 
