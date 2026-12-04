@@ -39,23 +39,7 @@ hero:
   secondary_url: "#solution"
   trust_note: "Direct consultation with Principal Systems Architect Stephen Ajulu · Live scheduler or 2-minute diagnostic."
   scroll_label: "Scroll Down"
-#  stats:
-    - icon: "grid"
-      label: "UNIFIED PLATFORM"
-      value: "AI-Ready + SSO"
-      desc: "Role-scoped InsightOS™ Dashboard"
-    - icon: "server"
-      label: "DEPLOYMENT MODES"
-      value: "Cloud or On-Prem"
-      desc: "Dedicated cloud, hybrid & InsightBox™"
-    - icon: "activity"
-      label: "ZERO-DOWNTIME"
-      value: "7-Week Rollout"
-      desc: "Parallel build with weekend cutover"
-    - icon: "shield"
-      label: "MANAGED RELIABILITY"
-      value: "99.9% SLA"
-      desc: "24/7 telemetry & encrypted backups"
+
 
 problem:
   eyebrow: "THE OPERATIONAL DRAG"
