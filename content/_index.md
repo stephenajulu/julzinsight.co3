@@ -28,9 +28,7 @@ rail:
   - href: "#booking"
     sec: "ASSESSMENT"
     label: "08 Assessment"
-  - href: "#faq"
-    sec: "FAQ"
-    label: "09 FAQ"
+
 
 hero:
   eyebrow: "MANAGED BUSINESS INFRASTRUCTURE · EAST AFRICA"
