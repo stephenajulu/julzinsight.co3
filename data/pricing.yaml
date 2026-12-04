@@ -22,7 +22,7 @@ managed_services:
 
   - id: "growth"
     tier_code: "LEVEL 02"
-    badge: "MOST POPULAR"
+    badge: "RECOMENDED"
     name: "Insight Growth"
     popular: true
     tagline: "For organisations requiring integrated operations and workflow automation."
