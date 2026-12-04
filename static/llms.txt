@@ -20,10 +20,10 @@ We deliver unified operational clarity, institutional continuity, workflow veloc
 
 ## Platform & Infrastructure Delivery
 
-- [InsightOS: The Business Infrastructure Platform](https://julzinsight.com/product/): Integrated single-tenant operating environment unifying enterprise operations, records, and workflows.
-- [Infrastructure Delivery Models](https://julzinsight.com/architecture/): Dedicated Cloud, Hybrid Mesh, and Turnkey On-Premises Appliances (InsightBox™) aligned with business requirements.
-- [Solutions by Business Problem](https://julzinsight.com/solutions/): Operational Visibility, Knowledge Management, Process Automation, AI Enablement, Resource Planning, Collaboration.
-- [Industry Operating Environments](https://julzinsight.com/industries/): Legal & Advisory Practices, Logistics & Fleet Distribution, Healthcare & Medical Networks, Commercial Multi-Branch Enterprises.
+- [The Complete Solution (Managed Business Infrastructure & InsightOS™)](https://julzinsight.com/solution/): Integrated single-tenant operating environment unifying enterprise operations, records, and workflows.
+- [Core Capabilities](https://julzinsight.com/solution/#capabilities): Accounts & ERP, Files & OCR, Departmental Chat & Helpdesk, Workflow Approvals, Private AI Search, and Executive BI.
+- [Infrastructure Delivery Models](https://julzinsight.com/solution/#delivery): Dedicated Cloud, Hybrid Mesh, and Turnkey On-Premises Appliances (InsightBox™) aligned with business requirements.
+- [Industry Fit](https://julzinsight.com/solution/#industries) & [5-Day Systems Audit](https://julzinsight.com/solution/#audit): Legal & Advisory, Logistics & Fleet, Healthcare & Clinics, and Multi-Branch Commercial Enterprises.
 
 ## Key Operational Standards
 

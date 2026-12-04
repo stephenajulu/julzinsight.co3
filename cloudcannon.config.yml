@@ -18,44 +18,14 @@ collections_config:
     disable_add: true
     disable_add_folder: true
 
-  product:
-    path: "content/product"
+  solution:
+    path: "content/solution"
     glob: "_index.md"
-    url: "/product/"
+    url: "/solution/"
     output: true
     icon: "developer_board"
     disable_add: true
     disable_add_folder: true
-
-  services:
-    path: "content/services"
-    glob: "**/*.md"
-    url: "/services/[slug]/"
-    output: true
-    icon: "layers"
-    schemas:
-      default:
-        path: ".cloudcannon/schemas/service.md"
-
-  solutions:
-    path: "content/solutions"
-    glob: "**/*.md"
-    url: "/solutions/[slug]/"
-    output: true
-    icon: "extension"
-    schemas:
-      default:
-        path: ".cloudcannon/schemas/solution.md"
-
-  industries:
-    path: "content/industries"
-    glob: "**/*.md"
-    url: "/industries/[slug]/"
-    output: true
-    icon: "domain"
-    schemas:
-      default:
-        path: ".cloudcannon/schemas/industry.md"
 
   case_studies:
     path: "content/case-studies"
@@ -89,7 +59,7 @@ collections_config:
 
   key_sections:
     path: "content"
-    glob: "{about,architecture,audit,bottleneck-call,contact,faq,pricing,software-tax-assessment}/_index.md"
+    glob: "{about,contact,faq}/_index.md"
     output: true
     icon: "settings"
     disable_add: true
@@ -111,7 +81,7 @@ data_config:
     comment: "Global navigation, header/footer text, booking modal copy, compliance badges, and article CTAs."
   pricing:
     path: "data/pricing.yaml"
-    comment: "Insight Core, Growth, and Enterprise pricing tiers, comparison matrix, InsightBox™ specs, and advisory tiers."
+    comment: "Insight Core, Growth, and Enterprise structured service levels and engagement investment."
   roadmap:
     path: "data/roadmap.yaml"
     comment: "4-Step Zero-Downtime 7-week rollout steps."

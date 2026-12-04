@@ -1,12 +1,11 @@
 <!-- ==========================================================================
-     SECTION 6: INFRASTRUCTURE ENGAGEMENT MODELS + MODULAR EXTENSIONS
+     STRUCTURED SERVICE LEVELS & ENGAGEMENT INVESTMENT
      ========================================================================== -->
-{{- $home := site.GetPage "/" -}}
-{{- $m := or .Params.models (and $home $home.Params.models) -}}
 {{- $pricing := hugo.Data.pricing -}}
-<section id="models" data-sec="MODELS" class="section">
-  <div class="container">
-    <div class="section-header-centered container-xs">
+{{- $m := or .Params.models $pricing.header -}}
+<section id="models" data-sec="MODELS" class="{{ if .IsHome }}section{{ else }}platform-section-block{{ end }}">
+  <div{{ if .IsHome }} class="container"{{ end }}>
+    <div class="section-header-centered container-sm">
       {{- with $m.eyebrow -}}<span class="label-mono tone-label tone-brand">{{ . }}</span>{{- end -}}
       {{- with $m.heading -}}<h2>{{ . }}</h2>{{- end -}}
       {{- with $m.subtext -}}<p class="section-subtext">{{ . }}</p>{{- end -}}
@@ -29,16 +28,6 @@
           <h3>{{ $tier.name }}</h3>
           <p class="card-summary-text">{{ $tier.tagline }}</p>
 
-          <div class="{{ if $tier.popular }}pricing-price-box-popular{{ else }}pricing-price-box{{ end }}">
-            <div class="pricing-label-mono">Deployment Setup</div>
-            <div class="pricing-setup-val">{{ $tier.price_kes_setup }}</div>
-            <div class="pricing-label-mono">Managed Retainer</div>
-            {{- $monthly := split $tier.price_kes_monthly " / " -}}
-            <div class="pricing-monthly-val">
-              {{ index $monthly 0 }}{{- if gt (len $monthly) 1 }} <span>/ {{ index $monthly 1 }}</span>{{- end -}}
-            </div>
-          </div>
-
           {{- with $tier.includes_previous -}}
           <div class="pricing-includes-prefix">{{ . }}</div>
           {{- end -}}
@@ -47,26 +36,28 @@
             <li class="feature-list-item"><span class="check-icon">✓</span><span>{{ . }}</span></li>
             {{- end -}}
           </ul>
+
+          {{- with $tier.best_for -}}
+          <div class="card-fix-note mb-md">
+            <strong>Best For:</strong> {{ . }}
+          </div>
+          {{- end -}}
         </div>
 
         <button type="button" class="btn {{ if $tier.popular }}btn-primary{{ else }}btn-outline{{ end }} btn-block" data-open-booking>
-          {{ or $tier.cta_label (printf "Scope %s" $tier.name) }}
+          {{ or $tier.cta_label (printf "Book Discovery Call →") }}
         </button>
       </div>
       {{- end -}}
     </div>
 
-    {{- with $pricing.modular_extensions -}}
+    {{- with $pricing.engagement_investment -}}
     <div class="cta-split-box">
       <div>
-        <span class="label-mono tone-label tone-brand">{{ .eyebrow }}</span>
+        {{- with .eyebrow -}}<span class="label-mono tone-label tone-brand">{{ . }}</span>{{- end -}}
         <h4>{{ .title }}</h4>
+        {{- with .subtitle -}}<p><strong>{{ . }}</strong></p>{{- end -}}
         <p>{{ .desc }}</p>
-        <div class="modular-tags-row">
-          {{- range .modules -}}
-          <span class="mono-tag modular-tag">{{ . }}</span>
-          {{- end -}}
-        </div>
       </div>
       <div>
         <button type="button" class="btn btn-primary btn-md" data-open-booking>
