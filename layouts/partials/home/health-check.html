@@ -1,0 +1,201 @@
+<!-- ==========================================================================
+     SECTION 9: LEAD MAGNET — BUSINESS INFRASTRUCTURE HEALTH CHECK™
+     ========================================================================== -->
+{{- $hc := hugo.Data.health_check -}}
+{{- if $hc -}}
+<section id="health-check" data-sec="HEALTH CHECK" class="section section-alt">
+  <div class="container">
+    <!-- Overview Showcase -->
+    <div id="hc-intro" class="hc-showcase-grid">
+      <div class="hc-copy-col">
+        <div class="product-badge-row mb-sm">
+          <span class="label-mono tone-label tone-brand">{{ $hc.eyebrow }}</span>
+          {{- with $hc.badge -}}
+          <span class="mono-tag tone-pill tone-brand">{{ . }}</span>
+          {{- end -}}
+        </div>
+
+        <h2>{{ $hc.heading }}</h2>
+        <p class="section-subtext mb-md">{{ $hc.subheadline }}</p>
+
+        <div class="hc-meta-label">{{ $hc.areas_title }}</div>
+        <ul class="hc-areas-grid mb-md">
+          {{- range $hc.areas -}}
+          <li class="hc-area-item">
+            <span class="check-icon tone-label tone-emerald" aria-hidden="true">✓</span>
+            <span>{{ .label }}</span>
+          </li>
+          {{- end -}}
+        </ul>
+
+        <div class="hc-receives-card mb-md">
+          <div class="hc-meta-label">{{ $hc.receives_title }}</div>
+          <ul class="feature-list">
+            {{- range $hc.receives -}}
+            <li class="feature-list-item">
+              <span class="check-icon tone-label tone-brand" aria-hidden="true">✓</span>
+              <span><strong>{{ .title }}</strong> — {{ .desc }}</span>
+            </li>
+            {{- end -}}
+          </ul>
+        </div>
+
+        <div class="hero-cta-row hc-actions-start">
+          <button type="button" id="hc-launch-btn" class="btn btn-primary btn-lg">
+            {{ or $hc.start_cta "Start 5-Minute Health Check →" }}
+          </button>
+          <a href="{{ "solution/#models" | relURL }}" class="btn btn-outline btn-lg">
+            Explore Service Levels
+          </a>
+        </div>
+      </div>
+
+      <div class="hc-visual-col">
+        {{- with $hc.image -}}
+        <div class="media-frame-dark">
+          <img src="{{ . | relURL }}" alt="{{ $hc.image_alt }}" loading="lazy">
+        </div>
+        {{- end -}}
+        {{- with $hc.sample_caption -}}
+        <p class="hc-sample-caption">{{ . }}</p>
+        {{- end -}}
+      </div>
+    </div>
+
+    <!-- Interactive 8-Area Assessment Wizard (Revealed on Launch) -->
+    <div id="hc-wizard" class="hc-panel is-hidden" aria-live="polite">
+      <div class="hc-wizard-top">
+        <div>
+          <span class="label-mono tone-label tone-brand">{{ $hc.eyebrow }}</span>
+          <h3 id="hc-step-title">Loading assessment...</h3>
+        </div>
+        <div class="hc-wizard-top-right">
+          <span id="hc-step-counter" class="mono-tag tone-pill tone-brand">Area 1 of 8</span>
+          <button type="button" id="hc-close-btn" class="btn btn-outline btn-sm">Close</button>
+        </div>
+      </div>
+
+      <div class="hc-progress-track" aria-hidden="true">
+        <div id="hc-progress-fill" class="hc-progress-fill"></div>
+      </div>
+
+      <div id="hc-question-stage">
+        <p id="hc-question-text" class="hc-question-prompt"></p>
+        <div id="hc-options-list" class="hc-options-stack" role="radiogroup" aria-labelledby="hc-question-text"></div>
+
+        <div class="hc-wizard-nav">
+          <button type="button" id="hc-prev-btn" class="btn btn-outline">← Previous</button>
+          <button type="button" id="hc-next-btn" class="btn btn-primary" disabled>Next Area →</button>
+        </div>
+      </div>
+
+      <!-- Lead Qualification Step (Step 9) -->
+      <form id="hc-lead-stage" class="hc-lead-stage is-hidden" novalidate>
+        <span class="label-mono tone-label tone-emerald">ASSESSMENT COMPLETE</span>
+        <h3>Personalise &amp; Unlock Your Health Check Report</h3>
+        <p class="card-summary-text mb-md">Enter your contact details below to immediately view your 0–100 Infrastructure Score, Risk Summary, Immediate Quick Wins, and Recommended Stage.</p>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="hc-user-name" class="form-label">Full Name *</label>
+            <input type="text" id="hc-user-name" name="name" required class="form-input" placeholder="e.g. Grace Wanjiku">
+          </div>
+          <div class="form-group">
+            <label for="hc-user-org" class="form-label">Organisation Name *</label>
+            <input type="text" id="hc-user-org" name="organization" required class="form-input" placeholder="e.g. Horizon Distributors Ltd">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="hc-user-email" class="form-label">Work Email *</label>
+            <input type="email" id="hc-user-email" name="email" required class="form-input" placeholder="name@company.co.ke">
+          </div>
+          <div class="form-group">
+            <label for="hc-user-size" class="form-label">Organisation Team Size</label>
+            <select id="hc-user-size" name="team_size" class="form-select">
+              <option value="1-15">1 – 15 Staff</option>
+              <option value="16-50" selected>16 – 50 Staff</option>
+              <option value="51-150">51 – 150 Staff</option>
+              <option value="150+">150+ Staff / Multi-Branch</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="hc-lead-error" class="challenge-alert-line is-hidden" role="alert">Please enter your name, organisation, and a valid work email to unlock your report.</div>
+
+        <div class="hc-wizard-nav">
+          <button type="button" id="hc-back-to-q8" class="btn btn-outline">← Back to Questions</button>
+          <button type="submit" class="btn btn-primary btn-lg">Unlock My Personalised Report →</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Personalised Report Output -->
+    <div id="hc-report" class="hc-panel is-hidden" aria-live="polite">
+      <div class="dark-showcase-panel mb-lg">
+        <div class="split-header">
+          <div>
+            <span class="label-mono dark-eyebrow">PERSONALISED INFRASTRUCTURE HEALTH REPORT</span>
+            <h3 id="hc-report-org" class="hero-headline-light">Organisation Scorecard</h3>
+          </div>
+          <span id="hc-report-maturity-badge" class="mono-tag dark-memo-tag">ASSESSED</span>
+        </div>
+
+        <div class="hc-report-kpis">
+          <div class="hc-kpi-tile">
+            <span class="dark-eyebrow label-mono">BUSINESS INFRASTRUCTURE SCORE</span>
+            <div id="hc-report-score" class="hc-score-display">--/100</div>
+          </div>
+          <div class="hc-kpi-tile">
+            <span class="dark-eyebrow label-mono">RECOMMENDED PATH</span>
+            <div id="hc-report-stage" class="hc-stage-display">--</div>
+            <p id="hc-report-stage-desc" class="hc-stage-note"></p>
+          </div>
+        </div>
+
+        <div class="dark-memo-guar-bar">
+          <div>
+            <div class="dark-memo-fee-label">OPTIONAL NEXT STEP · NO OBLIGATION</div>
+            <div class="audit-check-row">Review this scorecard with Principal Systems Architect Stephen Ajulu—your results pre-fill automatically.</div>
+          </div>
+          <button type="button" id="hc-book-qualified-btn" class="btn btn-white-invert btn-lg" data-open-booking>
+            Book Optional Discovery Call →
+          </button>
+        </div>
+      </div>
+
+      <div class="hc-report-details-grid">
+        <div class="callout-card-soft">
+          <span class="label-mono tone-label tone-brand">8-AREA MATURITY BREAKDOWN</span>
+          <h4 class="mb-sm">Score by Assessment Area</h4>
+          <div id="hc-bars-list" class="hc-bars-list"></div>
+        </div>
+
+        <div class="stack-col-lg">
+          <div class="callout-card-soft">
+            <span class="label-mono eyebrow-danger">RISK SUMMARY</span>
+            <h4 class="mb-sm">Areas Requiring Attention</h4>
+            <ul id="hc-risk-list" class="feature-list"></ul>
+          </div>
+
+          <div class="callout-card-soft">
+            <span class="label-mono eyebrow-emerald">IMMEDIATE QUICK WINS</span>
+            <h4 class="mb-sm">Actions You Can Take Now</h4>
+            <ul id="hc-wins-list" class="feature-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="hc-report-footer">
+        <a id="hc-email-report-btn" href="mailto:advisory@julzinsight.com" class="btn btn-primary">Send Copy to Advisory Desk</a>
+        <button type="button" id="hc-print-btn" class="btn btn-outline">Print / Save PDF</button>
+        <a id="hc-stage-link" href="{{ "solution/#models" | relURL }}" class="btn btn-outline">Explore Recommended Stage</a>
+        <button type="button" id="hc-retake-btn" class="btn btn-outline">Retake Assessment</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="health-check-config">{{ $hc | jsonify | safeJS }}</script>
+</section>
+{{- end -}}

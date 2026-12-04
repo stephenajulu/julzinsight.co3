@@ -216,16 +216,6 @@ collections:
               - { label: "Form Link Label", name: "form_link_label", widget: "string" }
               - { label: "Form Link URL", name: "form_link_url", widget: "string" }
               - { label: "Timezone Label", name: "timezone_label", widget: "string" }
-          - label: "Home FAQ Preview"
-            name: "home_faq"
-            widget: "object"
-            fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
-              - { label: "Heading", name: "heading", widget: "string" }
-              - { label: "CTA Title", name: "cta_title", widget: "string" }
-              - { label: "CTA Subtitle", name: "cta_subtitle", widget: "string" }
-              - { label: "CTA Label", name: "cta_label", widget: "string" }
-              - { label: "CTA URL", name: "cta_url", widget: "string" }
 
       - name: "solution"
         label: "The Solution (/solution/)"
@@ -613,6 +603,43 @@ collections:
               - { label: "Subtitle", name: "subtitle", widget: "string" }
               - { label: "Description", name: "desc", widget: "text" }
               - { label: "CTA Label", name: "cta_label", widget: "string" }
+
+      - name: "health_check_data"
+        label: "Health Check Lead Magnet (data/health_check.yaml)"
+        file: "data/health_check.yaml"
+        fields:
+          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Badge", name: "badge", widget: "string" }
+          - { label: "Heading", name: "heading", widget: "string" }
+          - { label: "Subheadline", name: "subheadline", widget: "text" }
+          - { label: "Start Button Label", name: "start_cta", widget: "string" }
+          - { label: "Preview Image", name: "image", widget: "image" }
+          - { label: "Image Alt Text", name: "image_alt", widget: "text" }
+          - { label: "Sample Caption", name: "sample_caption", widget: "string" }
+          - { label: "Areas Title", name: "areas_title", widget: "string" }
+          - { label: "Receives Title", name: "receives_title", widget: "string" }
+          - label: "What Users Receive"
+            name: "receives"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+          - label: "Assessment Areas & Questions"
+            name: "areas"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Area Label", name: "label", widget: "string" }
+              - { label: "Short Label", name: "short", widget: "string" }
+              - { label: "Question", name: "question", widget: "text" }
+              - { label: "Risk Summary Note", name: "risk_note", widget: "text" }
+              - { label: "Quick Win Action", name: "quick_win", widget: "text" }
+              - label: "Options"
+                name: "options"
+                widget: "list"
+                fields:
+                  - { label: "Option Label", name: "label", widget: "text" }
+                  - { label: "Maturity Score (0-100)", name: "score", widget: "number", value_type: "int" }
 
       - name: "roadmap_data"
         label: "4-Step Rollout Roadmap (data/roadmap.yaml)"

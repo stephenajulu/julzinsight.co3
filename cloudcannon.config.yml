@@ -82,6 +82,9 @@ data_config:
   pricing:
     path: "data/pricing.yaml"
     comment: "Insight Core, Growth, and Enterprise structured service levels and engagement investment."
+  health_check:
+    path: "data/health_check.yaml"
+    comment: "Business Infrastructure Health Check assessment areas, scored options, quick wins, and stage recommendations."
   roadmap:
     path: "data/roadmap.yaml"
     comment: "4-Step Zero-Downtime 7-week rollout steps."

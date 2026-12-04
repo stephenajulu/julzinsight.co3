@@ -1,0 +1,168 @@
+eyebrow: "BUSINESS INFRASTRUCTURE HEALTH CHECK™"
+badge: "5-MINUTE DIAGNOSTIC"
+heading: "How Resilient Is Your Business Infrastructure?"
+subheadline: "Take a 5-minute assessment and receive a personalised report identifying operational risks, bottlenecks, security gaps, and opportunities for improvement."
+start_cta: "Start 5-Minute Health Check →"
+image: "images/product/health-check-preview.png"
+image_alt: "Preview of a personalised Business Infrastructure Health Check report displaying an Infrastructure Score of 54/100, Recommended Path Insight Growth, 8 assessment area scores, Risk Summary, and Immediate Quick Wins"
+sample_caption: "Sample Personalised Report · Infrastructure Score: 54/100 · Recommended Path: Insight Growth"
+
+areas_title: "8 Assessment Areas Covered"
+receives_title: "What You Receive Immediately"
+receives:
+  - title: "Business Infrastructure Score"
+    desc: "0–100 maturity rating across every critical operational area."
+  - title: "Risk Summary"
+    desc: "Clear breakdown of bottlenecks, single points of failure & security gaps."
+  - title: "Quick Wins"
+    desc: "Practical actions your leadership and operations teams can act on right away."
+  - title: "Recommended Infrastructure Stage"
+    desc: "Direct guidance on whether Insight Core, Insight Growth, or Insight Enterprise fits best."
+  - title: "Optional Discovery Call"
+    desc: "Review your scorecard one-on-one with zero obligation."
+
+stages:
+  core:
+    name: "Insight Core"
+    badge: "FOUNDATION STAGE"
+    summary: "Best starting point to eliminate scattered files, shared passwords, and unprotected backups while establishing one secure digital workspace."
+    url: "/solution/#models"
+  growth:
+    name: "Insight Growth"
+    badge: "OPERATIONS & WORKFLOW STAGE"
+    summary: "Ideal for aligning departments around integrated ERP ledgers, structured team messaging, digital signatures, and automated approval workflows."
+    url: "/solution/#models"
+  enterprise:
+    name: "Insight Enterprise"
+    badge: "INTELLIGENCE & GOVERNANCE STAGE"
+    summary: "Built for mature multi-site teams ready for live Executive BI analytics, Private AI Knowledge Systems, enterprise credential vaults, and strict compliance archives."
+    url: "/solution/#models"
+
+areas:
+  - id: "info-docs"
+    label: "Information & Document Management"
+    short: "Documents & Records"
+    question: "Where do your active contracts, client records, receipts, and SOP manuals currently live?"
+    risk_note: "Critical records scattered across personal drives and email attachments risk permanent loss on staff turnover and slow audit preparation."
+    quick_win: "Consolidate active client contracts, financial PDFs, and SOPs into one permissioned company repository with OCR text search."
+    options:
+      - label: "Mostly across personal laptops, email attachments, and messaging apps"
+        score: 20
+      - label: "Shared cloud folders, but naming and permissions are inconsistent"
+        score: 50
+      - label: "Centralised folders with defined access rules, though paper/PDF search is manual"
+        score: 80
+      - label: "Structured central vault with OCR search, version history, and retention rules"
+        score: 100
+
+  - id: "comms-collab"
+    label: "Communication & Collaboration"
+    short: "Team Collaboration"
+    question: "How do departments and branches coordinate daily work and customer support issues?"
+    risk_note: "Mixing company operations into informal personal chat threads blurs accountability, leaks confidential files, and hides client response delays."
+    quick_win: "Move operational approvals and project updates into structured departmental channels linked directly to your existing email domain."
+    options:
+      - label: "Mostly personal messaging groups (WhatsApp) and scattered individual phone calls"
+        score: 20
+      - label: "Corporate email exists, yet fast daily coordination still happens on personal chat apps"
+        score: 50
+      - label: "Dedicated team chat channels for staff, though customer support remains in separate inboxes"
+        score: 80
+      - label: "Unified project channels paired with a tracked customer helpdesk and corporate email"
+        score: 100
+
+  - id: "workflow-approvals"
+    label: "Workflow & Approvals"
+    short: "Workflow & Approvals"
+    question: "How do expense approvals, supplier POs, leave requests, and customer handoffs move between teams?"
+    risk_note: "Manual chasing of paper signatures and inbox follow-ups stalls dispatches, introduces re-entry errors, and leaves no clear approval audit trail."
+    quick_win: "Automate your top 3 recurring handoffs (purchase approvals, onboarding checklists, invoice triggers) into logged digital workflows."
+    options:
+      - label: "Paper forms, manual email threads, or verbal WhatsApp follow-ups"
+        score: 20
+      - label: "Spreadsheets and emailed PDFs tracked manually by finance or admins"
+        score: 50
+      - label: "Some tools are digital, but teams still re-enter data between systems by hand"
+        score: 80
+      - label: "Automated multi-step approvals and digital signatures synced cleanly across tools"
+        score: 100
+
+  - id: "reporting-visibility"
+    label: "Reporting & Visibility"
+    short: "Reporting & BI"
+    question: "How quickly can leadership view live cashflow, receivables, depot stock, and branch performance?"
+    risk_note: "Waiting days for weekly spreadsheet rollups forces leadership to make pricing, credit, and procurement calls on stale numbers."
+    quick_win: "Connect branch sales, receivables, and stock counts into one single-pane executive summary refreshed automatically."
+    options:
+      - label: "End-of-month or manual Excel compilations requested across branches"
+        score: 20
+      - label: "Weekly manual reports compiled by finance from multiple exports"
+        score: 50
+      - label: "Core financial figures are accessible, though branch stock or operations lag behind"
+        score: 80
+      - label: "Real-time unified dashboards covering cashflow, inventory, and team metrics"
+        score: 100
+
+  - id: "security-access"
+    label: "Security & Access Control"
+    short: "Security & Access"
+    question: "How do employees sign into systems, manage shared vendor passwords, and lose access when leaving?"
+    risk_note: "Shared logins and multi-step offboarding leave departed staff holding active credentials to corporate accounts and files."
+    quick_win: "Enforce Single Sign-On with MFA across systems and store shared vendor/portal credentials in a role-scoped audited vault."
+    options:
+      - label: "Separate passwords per tool with shared admin/vendor logins passed around teams"
+        score: 15
+      - label: "Individual accounts exist for email, but offboarding requires manually revoking 4+ tools"
+        score: 50
+      - label: "Two-factor auth on most apps, though remote branch access or vaults remain ad-hoc"
+        score: 80
+      - label: "Centralised SSO + MFA, encrypted zero-trust access, credential vault & one-click offboarding"
+        score: 100
+
+  - id: "backup-continuity"
+    label: "Backup & Business Continuity"
+    short: "Continuity & Backups"
+    question: "What happens if an ISP fiber cut hits an office or a key server/laptop suffers ransomware or failure?"
+    risk_note: "Unverified local backups or strict cloud-only dependence means one fiber cut or hardware crash can freeze billing and client service."
+    quick_win: "Implement automated daily encrypted off-site backups with quarterly restore tests—and evaluate local/hybrid continuity for busy branches."
+    options:
+      - label: "No automated off-site backup verification, and work stops when internet drops"
+        score: 20
+      - label: "Cloud sync protects some files, though fiber cuts halt billing and operations"
+        score: 50
+      - label: "Daily backups run regularly, with basic cellular failover during ISP downtime"
+        score: 80
+      - label: "Verified immutable off-site backups paired with hybrid/on-prem local continuity"
+        score: 100
+
+  - id: "ai-readiness"
+    label: "AI Readiness"
+    short: "AI Readiness"
+    question: "Could your team safely query years of internal SOPs, contracts, and records with AI today without data leaks?"
+    risk_note: "Using public consumer AI chatbots with sensitive documents exposes client data while siloed PDFs block reliable internal retrieval."
+    quick_win: "Standardise document indexing and permissions before deploying private semantic search restricted strictly to each employee's clearance."
+    options:
+      - label: "No—staff occasionally paste snippets into public AI tools with zero oversight"
+        score: 20
+      - label: "Records are digital, but scattered formats prevent reliable cross-system search"
+        score: 50
+      - label: "Documents are organised cleanly, though private AI search is not deployed yet"
+        score: 80
+      - label: "Private semantic Q&A runs inside our isolated environment respecting role permissions"
+        score: 100
+
+  - id: "scalability"
+    label: "Scalability"
+    short: "Scalability & Economics"
+    question: "If you double headcount or open two new branches in the next 18 months, what happens to complexity and software bills?"
+    risk_note: "Compounding USD per-seat licenses and bespoke spreadsheet workarounds tax growth directly and multiply onboarding delays."
+    quick_win: "Benchmark your 3-year per-seat licensing projection against flat local-currency managed infrastructure tiers before the next renewal."
+    options:
+      - label: "Software USD costs spike per new user and spreadsheets break with every new branch"
+        score: 20
+      - label: "Additional staff push license costs up steadily and take weeks to onboard cleanly"
+        score: 50
+      - label: "Core tools handle growth well, though cross-branch reporting needs manual tuning"
+        score: 80
+      - label: "Flat, predictable infrastructure scaling with templated branch onboarding in days"
+        score: 100
