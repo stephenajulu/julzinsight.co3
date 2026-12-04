@@ -180,6 +180,22 @@ collections:
               - { label: "Button Label", name: "cta_label", widget: "string" }
               - { label: "Button URL", name: "cta_url", widget: "string" }
               - { label: "Card Link Label", name: "read_label", widget: "string" }
+          - label: "Why Choose Us (TRUST)"
+            name: "why_choose_us"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Subtext", name: "subtext", widget: "text", required: false }
+              - label: "Cards"
+                name: "cards"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "desc", widget: "text" }
+                  - { label: "Icon", name: "icon", widget: "string", required: false }
+                  - { label: "Tag", name: "tag", widget: "string", required: false }
+                  - { label: "Tone (brand/slate/accent/neutral)", name: "tone", widget: "string", required: false }
           - label: "Pricing Section Header"
             name: "models"
             widget: "object"
@@ -738,19 +754,6 @@ collections:
                   - { label: "Highlight Growth Cell", name: "growth_highlight", widget: "boolean", required: false }
                   - { label: "Enterprise", name: "enterprise", widget: "string" }
                   - { label: "Format as Monospace SLA", name: "is_sla", widget: "boolean", required: false }
-          - label: "Advisory & CIO Tiers"
-            name: "advisory_services"
-            widget: "list"
-            fields:
-              - { label: "ID", name: "id", widget: "string" }
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Headline", name: "headline", widget: "text" }
-              - { label: "Price (KES)", name: "price", widget: "string" }
-              - { label: "Price (USD)", name: "usd_price", widget: "string" }
-              - { label: "Engagement Type", name: "type", widget: "string" }
-              - { label: "Guarantee (Optional)", name: "guarantee", widget: "text", required: false }
-              - { label: "Duration", name: "duration", widget: "string" }
-              - { label: "Deliverables", name: "deliverables", widget: "list" }
 
       - name: "roadmap_data"
         label: "4-Step Rollout Roadmap (data/roadmap.yaml)"

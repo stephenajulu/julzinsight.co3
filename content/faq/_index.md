@@ -1,15 +1,15 @@
 ---
 title: "Frequently Asked Questions"
-description: "Concise answers for executive leadership evaluating AI-ready Managed Business Infrastructure, InsightOS™, modular per-system extensions, and Strategic IT Advisory."
+description: "Concise answers for executive leadership evaluating AI-ready Managed Business Infrastructure, InsightOS™, modular per-system extensions, and deployment models."
 hero_eyebrow: "EXECUTIVE CLARITY & DILIGENCE"
-search_placeholder: "Filter by topic or keyword (e.g. InsightOS, Fractional CIO, fiber cut, vault, ERP, audit)..."
+search_placeholder: "Filter by topic or keyword (e.g. InsightOS, fiber cut, vault, ERP, audit, InsightBox)..."
 empty_message: "No FAQ matched your filter—ask your specific question below and our systems team will send a direct answer."
 empty_reset_label: "Reset Topic Filter"
 categories:
   - key: "infrastructure"
     label: "Infrastructure & InsightOS™"
   - key: "services"
-    label: "Services & Fractional CIO"
+    label: "Engagement Scope & Audits"
   - key: "architecture"
     label: "Cloud, Hybrid & InsightBox™"
   - key: "security"
@@ -57,25 +57,10 @@ faqs:
     answer: "Yes. We keep your corporate email domain on established mail infrastructure and link calendars, correspondence, and notifications seamlessly into InsightOS™ with zero DNS disruption."
 
   - category: "services"
-    category_label: "Services & Fractional CIO"
+    category_label: "Engagement Scope & Audits"
     featured: true
-    question: "How are Julz Insight's three services structured?"
-    answer: "**Managed Business Infrastructure** (delivered via InsightOS™) is our keystone service. **Strategic IT Advisory** (also delivered as Strategic or Executive Technology Advisory, including **Fractional CIO**) and **Business Process Automation** act as focused entry diagnostics and workflow extensions around that core platform."
-
-  - category: "services"
-    category_label: "Services & Fractional CIO"
-    question: "What does Strategic IT Advisory / Executive Technology Advisory cover—and does it include Fractional CIO?"
-    answer: "Yes. Delivered as Strategic IT, Strategic Technology, or Executive Technology Advisory, this practice provides ongoing **Fractional CIO** leadership alongside forensic software audits, vendor diligence, cyber governance, and 12–36 month roadmapping."
-
-  - category: "services"
-    category_label: "Services & Fractional CIO"
-    question: "Can we hire Julz Insight strictly to audit a third-party vendor's ERP or cloud quote first?"
-    answer: "Yes. Within 7 to 10 business days, our Pre-Procurement Architecture Due Diligence evaluates scalability, lock-in exposure, and lifecycle cost—giving leadership a clear Proceed, Modify, or Decline memo before capital is committed."
-
-  - category: "services"
-    category_label: "Services & Fractional CIO"
-    question: "Can we automate urgent workflows before moving our full environment?"
-    answer: "Yes. Teams often start with a **Departmental Workflow Sprint** automating 3 high-friction handoffs—such as invoice matching or multi-tier purchase sign-offs—before scaling into unified infrastructure."
+    question: "How is Julz Insight's Managed Business Infrastructure engagement structured?"
+    answer: "Julz Insight centers its delivery around one cohesive service: **Managed Business Infrastructure** (InsightOS™), backed by our **5-Day Business Infrastructure & Systems Audit** diagnostic and modular per-system extensions as your operational complexity expands."
 
   - category: "architecture"
     category_label: "Cloud, Hybrid & InsightBox™"

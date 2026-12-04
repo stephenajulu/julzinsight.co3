@@ -1,6 +1,6 @@
 ---
-title: "What We Do — Three Focused Services Around One Keystone"
-description: "Julz Insight delivers Managed Business Infrastructure (productized as InsightOS™) as our keystone service, supported by Strategic IT Advisory and Business Process Automation."
+title: "What We Do — Managed Business Infrastructure"
+description: "Julz Insight delivers Managed Business Infrastructure (productized as InsightOS™) as one unified, AI-ready operating environment."
 hero_eyebrow: "MANAGED BUSINESS INFRASTRUCTURE"
 
 outcome_pillars:
@@ -43,7 +43,7 @@ capabilities:
       - "Seamless corporate email linking into unified workspaces"
   - eyebrow: "04 · AUTOMATION"
     tone: "orange"
-    title: "Business Process Automation"
+    title: "Workflow & Process Automation"
     desc: "Connect your operations, eliminate manual handoffs, and ensure approvals move swiftly between departments with zero friction."
     bullets:
       - "Automated multi-tier purchase, invoice & leave approvals"
@@ -67,9 +67,9 @@ capabilities:
       - "Automated weekly executive operational summaries"
 
 service_model:
-  eyebrow: "SERVICE MODEL · KEYSTONE & SUPPORTING ENGAGEMENTS"
-  heading: "Three Focused Services Built Around Your Operations"
-  intro: "AI-ready Managed Business Infrastructure (productized as our InsightOS™ Platform & paired with the role-scoped InsightOS Dashboard) is our keystone engagement. Strategic IT Advisory (also known as Strategic Technology Advisory / Executive Technology Advisory, providing Fractional CIO leadership) and Business Process Automation operate as structured diagnostic and orchestration entry points that lead into or extend your core environment."
+  eyebrow: "MANAGED SERVICE ENGAGEMENT"
+  heading: "One Unified Business Infrastructure Service"
+  intro: "AI-ready Managed Business Infrastructure (productized as our InsightOS™ Platform & paired with the role-scoped InsightOS Dashboard) delivers ERP, digital records, collaboration, BI telemetry, workflow automation, and private enterprise AI as a single cohesive service."
 
 cta:
   eyebrow: "EXECUTIVE INFRASTRUCTURE EVALUATION"
@@ -78,4 +78,4 @@ cta:
   button_label: "Request Infrastructure Assessment"
 ---
 
-High-performing organisations require dependable operational foundations rather than disconnected software subscriptions. Julz Insight organises its practice around **three focused services**.
+High-performing organisations require dependable operational foundations rather than disconnected software subscriptions. Julz Insight delivers one end-to-end service: **Managed Business Infrastructure**.

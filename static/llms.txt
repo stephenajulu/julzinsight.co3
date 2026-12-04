@@ -3,12 +3,10 @@
 
 Julz Insight is a Managed Business Infrastructure firm headquartered in Nairobi, Kenya. Led by Principal Systems Architect Stephen Ajulu, Julz Insight designs, deploys, manages, and continuously improves AI-ready unified business operating environments paired with the role-scoped InsightOS™ Dashboard.
 
-## Core Services (1 Keystone + 2 Supporting Services)
+## Core Service & Modular Extensions
 
-1. **Managed Business Infrastructure (Keystone Service · AI-Ready · InsightOS™):** End-to-end engineering of custom, AI-ready workplaces paired with the role-scoped InsightOS™ Dashboard after SSO login.
-2. **Strategic IT Advisory (Strategic / Executive Technology Advisory · Fractional CIO):** Supporting Fractional CIO leadership, 5-day systems audits, vendor diligence, and cyber governance.
-3. **Business Process Automation:** Supporting orchestration service automating approvals, reconciliations, and private AI workflows.
-4. **Modular Per-System Extensions (Any Tier):** Custom vertical systems billed per system—including hospital EMR/EHR/HMIS, manufacturing BOM/MES, libraries, legal case ops, fleet logistics, marketing analytics, and defense / air-gapped enclaves.
+1. **Managed Business Infrastructure (Unified Service · AI-Ready · InsightOS™):** End-to-end engineering of custom, AI-ready workplaces paired with the role-scoped InsightOS™ Dashboard after SSO login.
+2. **Modular Per-System Extensions (Any Tier):** Custom vertical systems billed per system—including hospital EMR/EHR/HMIS, manufacturing BOM/MES, libraries, legal case ops, fleet logistics, marketing analytics, and defense / air-gapped enclaves.
 
 ## Core Positioning
 

@@ -11,12 +11,12 @@
     </div>
 
     {{- with $d.image -}}
-    <div class="media-frame-dark container-lg mb-lg">
+    <div class="media-frame-dark container-lg mx-auto mb-lg">
       <img src="{{ . | relURL }}" alt="{{ $d.image_alt }}" loading="lazy">
     </div>
     {{- end -}}
 
-    <div class="container-lg">
+    <div class="container-lg mx-auto">
       <div class="mini-feature-grid">
         {{- range $d.capabilities -}}
         {{- $tone := or .tone "brand" -}}

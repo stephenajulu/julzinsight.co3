@@ -1510,6 +1510,7 @@ dialog.booking-modal::backdrop {
 .container-md { max-width: 960px; }
 .container-lg { max-width: 1080px; }
 .container-xl { max-width: 1140px; }
+.mx-auto { margin-left: auto; margin-right: auto; }
 
 .is-hidden { display: none; }
 .sr-only {
@@ -1680,6 +1681,11 @@ dialog.booking-modal::backdrop {
   max-width: 800px;
   margin: 0 auto 3rem auto;
   text-align: center;
+}
+
+.section-header-centered .section-subtext {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .section-subtext {

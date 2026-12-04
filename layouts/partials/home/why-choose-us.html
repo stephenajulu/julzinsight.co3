@@ -1,0 +1,33 @@
+<!-- ==========================================================================
+     SECTION 6: WHY ORGANISATIONS CHOOSE JULZ INSIGHT (TRUST)
+     ========================================================================== -->
+{{- $w := .Params.why_choose_us -}}
+{{- if $w -}}
+<section id="why-us" data-sec="TRUST" class="section section-white border-b-hairline">
+  <div class="container">
+    <div class="section-header-centered container-sm">
+      {{- with $w.eyebrow -}}<span class="label-mono tone-label tone-brand">{{ . }}</span>{{- end -}}
+      {{- with $w.heading -}}<h2>{{ . }}</h2>{{- end -}}
+      {{- with $w.subtext -}}<p class="section-subtext">{{ . }}</p>{{- end -}}
+    </div>
+
+    <div class="grid-3">
+      {{- range $w.cards -}}
+      {{- $tone := or .tone "brand" -}}
+      <div class="card-elevated card-accent-top tone-{{ $tone }}">
+        <div>
+          <div class="card-top">
+            <div class="card-icon-badge tone-label" aria-hidden="true">
+              {{ partial "icon.html" (or .icon "shield") }}
+            </div>
+            {{- with .tag -}}<span class="mono-tag tone-pill">{{ . }}</span>{{- end -}}
+          </div>
+          <h3>{{ .title }}</h3>
+          <p class="card-summary-text">{{ .desc }}</p>
+        </div>
+      </div>
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{- end -}}

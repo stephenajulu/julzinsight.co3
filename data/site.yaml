@@ -114,10 +114,10 @@ footer:
   links_capabilities:
     - label: "Managed Business Infrastructure"
       url: "/services/managed-business-infrastructure/"
-    - label: "Strategic IT Advisory"
-      url: "/services/strategic-technology-advisory/"
-    - label: "Business Process Automation"
-      url: "/services/workflow-automation/"
+    - label: "InsightOS™ Platform"
+      url: "/product/"
+    - label: "5-Day Systems Audit"
+      url: "/audit/"
     - label: "Infrastructure Assessment"
       url: "/contact/"
   links_company:
