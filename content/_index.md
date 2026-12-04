@@ -166,7 +166,7 @@ pillars:
     - code: "05 · APPLIED AI"
       tag: "AI-READY"
       tone: "violet"
-      title: "Federated Enterprise AI"
+      title: "Enterprise AI Search"
       bullets:
         - "Private semantic Q&A on SOPs & PDFs"
         - "Role-scoped answers by clearance"
