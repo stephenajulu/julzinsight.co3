@@ -259,11 +259,4 @@ booking_section:
   form_link_url: "/contact/"
   timezone_label: "Timezone: Africa/Nairobi (EAT)"
 
-home_faq:
-  eyebrow: "FREQUENTLY ASKED QUESTIONS"
-  heading: "Key Answers Before We Speak."
-  cta_title: "Have deeper technical, industry, or compliance questions?"
-  cta_subtitle: "Explore sorted FAQs or submit your specific question directly."
-  cta_label: "View All FAQs & Ask a Question →"
-  cta_url: "/faq/"
 ---
