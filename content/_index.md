@@ -41,7 +41,7 @@ hero:
   primary_cta: "Request Infrastructure Assessment"
   secondary_cta: "Explore the Solution →"
   secondary_url: "#solution"
-  trust_note: "Cloud, hybrid and on-premises infrastructure | Nairobi-based engineering | Built for organisational control"
+  trust_note: "Direct Consultation with Lead System Architect, Stephen Ajulu"
   scroll_label: "Scroll Down"
 
 
