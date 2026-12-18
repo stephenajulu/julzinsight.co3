@@ -1,7 +1,7 @@
 ---
 title: "Julz Insight — Business Infrastructure. Managed."
 description: "Julz Insight provides Managed Business Infrastructure for high-performing organisations. We design, deploy, manage, and continuously improve unified operating environments."
-hero_eyebrow: "MANAGED BUSINESS INFRASTRUCTURE · EAST AFRICA"
+hero_eyebrow: "MANAGED BUSINESS INFRASTRUCTURE & SYSTEMS"
 
 rail:
   - href: "#hero"
@@ -34,14 +34,14 @@ rail:
 
 
 hero:
-  eyebrow: "MANAGED BUSINESS INFRASTRUCTURE · EAST AFRICA"
-  headline_primary: "Run Your Entire Business"
-  headline_accent: " as One Integrated System."
-  subtext: "Julz Insight designs and manages AI-ready business infrastructure that unifies operations, records, communication, reporting, and automation."
+  eyebrow: "MANAGED BUSINESS INFRASTRUCTURE & SYSTEMS"
+  headline_primary: "The Infrastructure Behind"
+  headline_accent: " Better-Run Organizations."
+  subtext: "We architect, design, and manage the digital systems that power your organisation, connecting operations, people, information and intelligence in one resilient environment you control"
   primary_cta: "Request Infrastructure Assessment"
-  secondary_cta: "See How InsightOS™ Works →"
+  secondary_cta: "Explore the Solution →"
   secondary_url: "#solution"
-  trust_note: "Consultation with Principal Systems Architect Stephen Ajulu"
+  trust_note: "Cloud, hybrid and on-premises infrastructure | Nairobi-based engineering | Built for organisational control"
   scroll_label: "Scroll Down"
 
 
@@ -90,13 +90,25 @@ problem:
 
 dashboard:
   eyebrow: "AI-READY MANAGED INFRASTRUCTURE · ROLE-SCOPED VIEW"
-  heading: "InsightOS™ Dashboard: One Pane After Login."
-  subtext: "After SSO login, staff see only the live widgets and apps tied to their role—Finance sees ledgers and approvals; Operations sees inventory and SOPs."
+  heading: "Your Organisation. One Connected Digital Environment."
+  subtext: "InsightOS brings your organisation's essential business systems together through a unified, role-based experience. From documents and communication to operations, automation and intelligence, your teams access what they need without navigating disconnected systems. "
   image: "images/product/insightos-dashboard-mockup.png"
   image_alt: "InsightOS dark-mode Dashboard showing SSO role-scoped access for Finance Officer, Financial Telemetry (KES 28.4M), Infrastructure Health, AI Command Bar, and 12 core system icons"
   cta_label: "Explore the Full Solution & InsightBox™ →"
   cta_url: "/solution/#insightos"
   capabilities:
+    - icon:
+      tone: "access"
+      title: "One Access Point"
+      desc: "Secure access to connected business applications."
+    - icon:
+      tone: "connected"
+      title: "One Connected Environment"
+      desc: "Integrated systems and coordinated workflows."
+    - icon:
+      tone: "managed"
+      title: "One Managed Service"
+      desc: "Infrastructure, monitoring, and ongoing support."
     - icon: "folder"
       tone: "brand"
       title: "Records & Document Retention"
