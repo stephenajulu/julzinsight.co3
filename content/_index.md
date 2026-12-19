@@ -1,6 +1,6 @@
 ---
 title: "Julz Insight — Business Infrastructure. Managed."
-description: "Julz Insight provides Managed Business Infrastructure for high-performing organisations. We design, integrate, and manage the digital infrastructure that keeps your organisation connected, efficient, secure, and ready to grow. From essential business systems to intelligent automation, everything works together under one accountable partner."
+description: "Julz Insight provides Managed Business Infrastructure for high-performing organisations. We bring your business systems, information, workflows, and infrastructure together into one reliable, secure, and professionally managed environment."
 hero_eyebrow: "MANAGED BUSINESS INFRASTRUCTURE & SYSTEMS"
 
 rail:
@@ -37,7 +37,7 @@ hero:
   eyebrow: "MANAGED BUSINESS INFRASTRUCTURE & SYSTEMS"
   headline_primary: "The Infrastructure Behind"
   headline_accent: " Better-Run Organizations."
-  subtext: "We design, integrate, and manage the digital infrastructure that keeps your organisation connected, efficient, secure, and ready to grow. From essential business systems to intelligent automation, everything works together under one accountable partner."
+  subtext: "We bring your business systems, information, workflows, and infrastructure together into one reliable, secure, and professionally managed environment."
   primary_cta: "Request Infrastructure Assessment"
   secondary_cta: "Explore the Solution →"
   secondary_url: "#solution"
