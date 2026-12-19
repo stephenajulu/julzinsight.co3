@@ -1,6 +1,6 @@
 ---
 title: "Julz Insight — Business Infrastructure. Managed."
-description: "Julz Insight provides Managed Business Infrastructure for high-performing organisations. We design, deploy, manage, and continuously improve unified operating environments."
+description: "We design, integrate, and manage the digital infrastructure that keeps your organisation connected, efficient, secure, and ready to grow. From essential business systems to intelligent automation, everything works together under one accountable partner."
 hero_eyebrow: "MANAGED BUSINESS INFRASTRUCTURE & SYSTEMS"
 
 rail:
