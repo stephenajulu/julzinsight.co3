@@ -83,9 +83,9 @@ problem:
       fix: "Stronger safeguards, dependable recovery arrangements, and infrastructure designed for resilience."
 
 dashboard:
-  eyebrow: "AI-READY MANAGED INFRASTRUCTURE · ROLE-SCOPED VIEW"
-  heading: "Your Organisation. One Connected Digital Environment."
-  subtext: "InsightOS brings your organisation's essential business systems together through a unified, role-based experience. From documents and communication to operations, automation and intelligence, your teams access what they need without navigating disconnected systems. "
+  eyebrow: "ONE DASHBOARD. YOUR ENTIRE DIGITAL WORKSPACE."
+  heading: "InsightOS™ Unified Dashboard"
+  subtext: "InsightOS is our proprietary dashboard that brings your organisation's essential business applications and services together through one unified interface. One place to access your systems. A simpler, more connected way to work."
   image: "images/product/insightos-dashboard-mockup.png"
   image_alt: "InsightOS dark-mode Dashboard showing SSO role-scoped access for Finance Officer, Financial Telemetry (KES 28.4M), Infrastructure Health, AI Command Bar, and 12 core system icons"
   cta_label: "Explore the Full Solution & InsightBox™ →"
